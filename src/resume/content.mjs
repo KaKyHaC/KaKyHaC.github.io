@@ -13,6 +13,12 @@ export const verifiedMetrics = {
         label: 'Google Play downloads',
         source: 'https://play.google.com/store/apps/details?id=com.dvbarannik.tictactoy',
         checkedAt: '2026-10-24'
+    },
+    aiQuotasDownloads: {
+        display: '11,000+',
+        label: 'Open VSX downloads',
+        source: 'https://open-vsx.org/extension/kakyhac/ai-quota-monitor',
+        checkedAt: '2026-12-22'
     }
 };
 
@@ -150,7 +156,8 @@ export const projects = {
         { id: 'pro-klimat', lead: 'Shipped an Astro-based commercial HVAC platform', text: 'with interactive service configuration, quote calculators, persistent theming, structured SEO and edge deployment.' }
     ],
     aiSecondary: [
-        { id: 'klinik-bangsar-south', lead: 'Delivered a multilingual clinic web platform', text: 'with WCAG 2.1 AA accessibility, appointment workflows, structured healthcare metadata and responsive performance.' }
+        { id: 'klinik-bangsar-south', lead: 'Delivered a multilingual clinic web platform', text: 'with WCAG 2.1 AA accessibility, appointment workflows, structured healthcare metadata and responsive performance.' },
+        { id: 'ai-quota-monitor', lead: 'Published a compact IDE extension for Codex & Antigravity quota tracking', text: `reaching ${verifiedMetrics.aiQuotasDownloads.display} Open VSX downloads (MIT, 15 languages) with sidebar cards, status bar pins and daily budget carry-over.` }
     ]
 };
 

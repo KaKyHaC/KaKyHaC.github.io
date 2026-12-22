@@ -6,6 +6,29 @@
  */
 export default [
     {
+        id: 'ai-quota-monitor',
+        domain: 'web',
+        title: 'AI Quotas: Codex & Antigravity',
+        role: 'Автор та розробник',
+        company: 'Solo Project',
+        date: 'Грудень 2026',
+        description: 'Компактне розширення для VS Code та Antigravity IDE без сторонніх рантайм-залежностей для моніторингу квот OpenAI Codex і Antigravity. Показує тижневі та 5-годинні ліміти з таймерами скидання, розраховує денний бюджет із перенесенням залишку та сповіщає про витрати. Open-source (MIT), 15 мов інтерфейсу, понад 11 000 завантажень на Open VSX.',
+        tasks: [
+            'Реалізував опитування локальних CLI OpenAI Codex та Antigravity (agy) з автовизначенням джерел, ручним режимом та індикаторами актуальності.',
+            'Створив алгоритм денного бюджету з перенесенням невикористаної квоти та закріплювані індикатори у статус-барі зі сповіщеннями.',
+            'Побудував легку архітектуру на VS Code Extension API без зовнішніх залежностей із картками у сайдбарі та локалізацією на 15 мов.',
+            'Опублікував та підтримую open-source реліз (MIT) на Open VSX із понад 11 000 завантажень.'
+        ],
+        technologies: ['TypeScript', 'VS Code Extension API', 'Antigravity IDE', 'OpenAI Codex CLI', 'Open VSX', 'i18n (15 Languages)', 'MIT License'],
+        tags: ['Open VSX · 11K+ Downloads', 'TypeScript', 'AI Dev Tooling', 'VS Code API', '15 Languages'],
+        imagePlaceholder: 'AQ',
+        imageColor: 'linear-gradient(135deg, #10B981, #059669)',
+        icon: 'images/projects/ai_quotas_icon.png',
+        banner: 'images/projects/ai_quotas_banner.png',
+        liveLink: 'https://open-vsx.org/extension/kakyhac/ai-quota-monitor',
+        githubLink: 'https://github.com/KaKyHaC/ai-quota-monitor'
+    },
+    {
         id: 'esmee-bionics',
         domain: 'web',
         title: 'ESMEE — Платформа біонічного протезування',
