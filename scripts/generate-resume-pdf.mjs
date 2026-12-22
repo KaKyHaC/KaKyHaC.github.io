@@ -122,6 +122,13 @@ async function main() {
             'public/Dmytro_Barannik_Android_Developer_CV.pdf'
         );
 
+        // 3. AI-First Product Engineer CV
+        await renderResumeToPdf(
+            browser,
+            'src/resume/ai.html',
+            'public/Dmytro_Barannik_AI_Product_Engineer_CV.pdf'
+        );
+
         // Keep the old Staff URL working; the canonical broad CV has a neutral title.
         fs.copyFileSync(path.join(publicDir, 'Dmytro_Barannik_Software_Engineer_CV.pdf'), path.join(publicDir, 'Dmytro_Barannik_Staff_Engineer_CV.pdf'));
         fs.copyFileSync(path.join(publicDir, 'Dmytro_Barannik_Android_Developer_CV.pdf'), path.join(publicDir, 'Dmytro_Barannik_CV.pdf'));

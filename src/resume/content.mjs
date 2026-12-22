@@ -18,12 +18,14 @@ export const verifiedMetrics = {
 
 export const summaries = {
     android: 'Android developer delivering Kotlin and Java applications since 2017 across streaming, healthcare, connected devices and independently published products. Combines hands-on feature development with legacy modernization, release ownership, code review and mentoring.',
-    software: 'Software engineer delivering production applications since 2017, with commercial depth in Android and Flutter and hands-on work across web, C++ and IoT. Turns product requirements and research ideas into maintained software, from architecture and implementation to review, release and support.'
+    software: 'Software engineer delivering production applications since 2017, with commercial depth in Android and Flutter and hands-on work across web, C++ and IoT. Turns product requirements and research ideas into maintained software, from architecture and implementation to review, release and support.',
+    ai: 'Software and product engineer delivering production mobile and web applications since 2017, now building 0-to-1 products with AI coding agents daily. Combines spec-driven prompting, custom skills and MCP workflows with hands-on architecture, security-minded code review and release ownership.'
 };
 
 export const focusLines = {
     android: 'Kotlin · Jetpack Compose · Coroutines & Flow · Android TV · Media · Device integration',
-    software: 'Android & Flutter · Web & Edge · Modern C++ · IoT · Applied research'
+    software: 'Android & Flutter · Web & Edge · Modern C++ · IoT · Applied research',
+    ai: 'AI Coding Agents (Antigravity, Codex, Cursor) · MCP & Skills · Next.js / Astro / TypeScript · Android (Kotlin)'
 };
 
 export const proofPoints = {
@@ -36,6 +38,11 @@ export const proofPoints = {
         [verifiedMetrics.googlePlayDownloads.display, 'Google Play downloads'],
         ['PhD + patent', 'Applied research'],
         ['Mobile · Web · C++ · IoT', 'Engineering range']
+    ],
+    ai: [
+        [verifiedMetrics.googlePlayDownloads.display, 'Google Play downloads'],
+        ['Web · Mobile · AI', 'Shipped 0-to-1 products'],
+        ['PhD + B2 EN', 'Research & security']
     ]
 };
 
@@ -51,6 +58,11 @@ export const independentWork = {
         { lead: 'Built and published a multi-product Android portfolio', text: `with ${verifiedMetrics.googlePlayDownloads.display} cumulative downloads, covering product design, implementation, Firebase services, monetization and Google Play delivery.` },
         { lead: 'Released consumer products with real-time and AI features', text: 'including online multiplayer and a Gemini-powered personal CRM that proposes structured contact and event updates for explicit user confirmation.' },
         { lead: 'Applied AI-assisted development in daily delivery', text: 'for task decomposition, implementation and test drafting; reviewed generated changes and validated them through builds, automated tests and manual checks.' }
+    ],
+    aiBullets: [
+        { lead: 'Shipped People Notes: AI Agent CRM', text: 'with offline-first sync, Play Billing and Gemini integration that parses user requests into structured contact and event updates for review before saving.' },
+        { lead: 'Published a portfolio of indie mobile products', text: `reaching ${verifiedMetrics.googlePlayDownloads.display} cumulative Google Play downloads, owning UI/UX, Firebase backends, monetization and store releases.` },
+        { lead: 'Built daily AI-first engineering workflows', text: 'using Google Antigravity IDE, OpenAI Codex, Cursor and Gemini with custom SKILL.md modules, subagents, MCP integrations and build/test verification.' }
     ]
 };
 
@@ -101,7 +113,7 @@ export const androidSkills = [
     ['Data & integration', 'Room, Retrofit, OkHttp, REST, WebSockets, Firebase, WorkManager, Play Billing'],
     ['Media & devices', 'ExoPlayer, Android Auto, CameraX/Camera2, BLE, Wi-Fi Direct, NDK/JNI'],
     ['Quality & delivery', 'JUnit, Mockito, Robolectric, debugging, code review, CI/CD, Google Play releases'],
-    ['AI-assisted delivery', 'Task decomposition, implementation and test drafting, code review, build and behavior validation']
+    ['AI-assisted delivery', 'Google Antigravity IDE, OpenAI Codex, Cursor, Gemini, spec-driven decomposition, code review and test verification']
 ];
 
 export const softwareSkills = [
@@ -111,6 +123,13 @@ export const softwareSkills = [
     ['Architecture & data', 'Clean Architecture, MVVM/MVI, REST, WebSockets, Room, Firebase, SQLite'],
     ['Quality & delivery', 'JUnit, Mockito, Robolectric, code review, CI/CD, release ownership, technical mentoring'],
     ['AI-assisted delivery', 'Task decomposition, implementation and test drafting, code review, build and behavior validation']
+];
+
+export const aiSkills = [
+    ['AI & agentic SDLC', 'Google Antigravity IDE, OpenAI Codex, Cursor, Gemini, MCP servers, custom skills (SKILL.md), subagents, spec-driven delivery, evals'],
+    ['Web & full-stack', 'TypeScript, JavaScript, Next.js, React, Astro, Node.js, REST, PostgreSQL, Firestore, Cloudflare Pages, Tailwind/CSS'],
+    ['Mobile & releases', 'Kotlin, Jetpack Compose, Android SDK, Flutter/Dart, Firebase, Room, Google Play Console & Billing'],
+    ['Security & quality', 'Human-in-the-loop AI code review, prompt-injection awareness, PhD in info security, JUnit, CI/CD, Git Flow']
 ];
 
 export const projects = {
@@ -125,6 +144,13 @@ export const projects = {
     softwareSecondary: [
         { id: 'pro-klimat', lead: 'Built an Astro-based commercial HVAC platform', text: 'with service configuration, quote calculators, persistent theming, structured search metadata and edge deployment.' },
         { id: 'lora-iot-network', lead: 'Developed ESP32/LoRa telemetry firmware', text: 'with sensor acquisition, radio communication, MQTT integration and embedded C++ components.' }
+    ],
+    aiPrimary: [
+        { id: 'esmee-bionics', lead: 'Built a modular medical product platform', text: 'in Next.js and React with accessible product pathways, patient inquiry flows, structured metadata and Cloudflare Pages delivery.' },
+        { id: 'pro-klimat', lead: 'Shipped an Astro-based commercial HVAC platform', text: 'with interactive service configuration, quote calculators, persistent theming, structured SEO and edge deployment.' }
+    ],
+    aiSecondary: [
+        { id: 'klinik-bangsar-south', lead: 'Delivered a multilingual clinic web platform', text: 'with WCAG 2.1 AA accessibility, appointment workflows, structured healthcare metadata and responsive performance.' }
     ]
 };
 

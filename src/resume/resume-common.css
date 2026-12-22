@@ -17,6 +17,12 @@ body.software {
     --accent-line: #9fb2d0;
 }
 
+body.ai {
+    --accent: #4c2d7a;
+    --accent-soft: #f2eef9;
+    --accent-line: #b49fd6;
+}
+
 body {
     margin: 0;
     color: var(--text);
