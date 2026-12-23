@@ -1,4 +1,5 @@
 import './style.css';
+import './portfolio.css';
 import { loadNamespace, getLang, setLang } from './i18n/index.js';
 import { $, $$ } from './utils/dom.js';
 import { trackSocialClick } from './analytics.js';
@@ -6,14 +7,13 @@ import { enrichProject } from './project-data.js';
 import { applyCopy } from './modules/copy.js';
 import { observeReveals } from './modules/reveals.js';
 import { initCvModal } from './modules/cv-modal.js';
-import { initSidebar } from './modules/sidebar.js';
+import { initNavigation } from './modules/navigation.js';
 import { initTheme } from './modules/theme.js';
 import { renderProfile } from './sections/profile.js';
 import { renderDirections } from './sections/directions.js';
 import {
   initProjectsState,
   setProjects,
-  renderProjectFilters,
   renderProjects,
   syncUrl,
   setActiveDomain,
@@ -48,7 +48,6 @@ async function renderAll() {
     ['copy', () => applyCopy()],
     ['profile', () => data.ui && renderProfile(data.ui)],
     ['directions', () => renderDirections()],
-    ['filters', () => renderProjectFilters()],
     ['projects', () => renderProjects()],
     ['experience', () => data.experience && renderExperience(data.experience)],
     ['timeline intro', () => data.experience && renderTimelineIntro(data.experience)],
@@ -70,7 +69,7 @@ async function renderAll() {
 
 document.addEventListener('DOMContentLoaded', async () => {
   initProjectsState();
-  initSidebar();
+  initNavigation();
   initTheme();
   initCvModal();
 
@@ -83,15 +82,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   $('#clear-filter-btn')?.addEventListener('click', () => {
-    setActiveDomain('all');
     setActiveCompany(null);
     setSearchQuery('');
     const input = $('#project-search');
     if (input) input.value = '';
     sessionStorage.removeItem('portfolioFilters');
+    setActiveDomain('all');
     syncUrl();
-    renderProjectFilters();
-    renderProjects();
   });
 
   $$('.social-links a').forEach(a => a.addEventListener('click', () => trackSocialClick(a.title.toLowerCase())));
@@ -107,7 +104,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     sessionStorage.removeItem('portfolioScroll');
     requestAnimationFrame(() => scrollTo(0, saved));
   } else if (location.hash) {
-    const target = $(location.hash);
+    const target = document.getElementById(location.hash.slice(1));
     if (target) {
       requestAnimationFrame(() => {
         document.documentElement.style.scrollBehavior = 'auto';

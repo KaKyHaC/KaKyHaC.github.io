@@ -2,11 +2,12 @@
  * Projects data — English
  * Fields NOT translated: id, company, tags, technologies, imagePlaceholder,
  *   imageColor, icon, banner, playStoreLink, githubLink
- * Fields translated: title, role, date, description, tasks[]
+ * Fields translated: title, role, date, summary, description, tasks[]
  */
 export default [
     {
         id: 'ai-quota-monitor',
+        summary: "Built an editor extension that reads local CLI quotas and calculates a daily budget with unused capacity carried forward.",
         domain: 'web',
         title: 'AI Quotas: Codex & Antigravity',
         role: 'Creator & Solo Developer',
@@ -30,6 +31,7 @@ export default [
     },
     {
         id: 'esmee-bionics',
+        summary: "Designed a path from comparing bionic hands to contacting the manufacturer, with Next.js pages served at the edge.",
         domain: 'web',
         title: 'ESMEE — Bionic Prosthetics Platform',
         role: 'Lead Web Architect & UI/UX Engineer',
@@ -52,6 +54,7 @@ export default [
     },
     {
         id: 'pro-klimat',
+        summary: "Built an HVAC configurator and quote calculators with Astro Islands. The site scored 100 for Lighthouse Performance.",
         domain: 'web',
         title: 'ProKlimat — HVAC Platform',
         role: 'Lead Frontend Engineer & UI/UX Architect',
@@ -75,6 +78,7 @@ export default [
     },
     {
         id: 'klinik-bangsar-south',
+        summary: "Built a modular clinic portal with Vite and designed patient enquiry flows around data privacy.",
         domain: 'web',
         title: 'Klinik Bangsar South — Medical Portal',
         role: 'Lead Frontend Engineer & UI/UX Architect',
@@ -98,6 +102,7 @@ export default [
     },
     {
         id: 'libpolycodec',
+        summary: "Designed a C++20 compression pipeline with interchangeable modules, SIMD acceleration and explicit memory management.",
         domain: 'systems',
         title: 'LibPolyCodec: Data Compression Library',
         role: 'C++ Software Architect',
@@ -120,6 +125,7 @@ export default [
     },
     {
         id: 'lucky-loot-boxes',
+        summary: "Modelled item rarity and connected the probability engine to animated openings and automatic rolls.",
         domain: 'mobile',
         title: 'Lucky Loot Boxes',
         role: 'Solo Android Developer',
@@ -141,6 +147,7 @@ export default [
     },
     {
         id: 'lora-iot-network',
+        summary: "Designed sensor nodes for environmental and perimeter monitoring and tuned LoRa radio parameters for telemetry.",
         domain: 'iot',
         title: 'Distributed IoT LoRa Sensor Network',
         role: 'IoT Firmware Engineer',
@@ -163,6 +170,7 @@ export default [
     },
     {
         id: 'megogo',
+        summary: "Migrated screens to Jetpack Compose and implemented channel access checks, playback entry and deep links.",
         domain: 'mobile',
         title: 'Megogo Mobile/ATV App',
         role: 'Android Developer',
@@ -183,6 +191,7 @@ export default [
     },
     {
         id: 'tic-tac-toe',
+        summary: "Designed a three-player board with custom win conditions and five levels of AI difficulty.",
         domain: 'mobile',
         title: 'Tic-Tac-Toe: 3 Player Game',
         role: 'Solo Android Developer',
@@ -205,6 +214,7 @@ export default [
     },
     {
         id: 'people-notes',
+        summary: "Built a personal CRM with Firestore sync and a Gemini assistant that proposes updates to contact records.",
         domain: 'mobile',
         title: 'People Notes: AI Agent CRM',
         role: 'Solo Android Developer',
@@ -227,6 +237,7 @@ export default [
     },
     {
         id: 'portfolio-showcase',
+        summary: "Built a bilingual portfolio with automatic language detection, modular translations and searchable project pages.",
         title: 'Dmytro Barannik — Portfolio & Showcase',
         role: 'Product Architect & Lead Engineer',
         company: 'Solo Project',
@@ -250,6 +261,7 @@ export default [
     },
     {
         id: 'resistance-multiplayer',
+        summary: "Synchronized multiplayer game state in real time with Firestore and added anonymous sign-in through Firebase Auth.",
         domain: 'mobile',
         title: 'Resistance: Multiplayer Game',
         role: 'Solo Android Developer',
@@ -272,6 +284,7 @@ export default [
     },
     {
         id: 'symmetry',
+        summary: "Connected CameraX inspection photos to Room records and mapped inspection locations and gas leaks with Google Maps.",
         domain: 'mobile',
         title: 'Symmetry',
         role: 'Android Developer',
@@ -291,6 +304,7 @@ export default [
     },
     {
         id: 'epic-clicker',
+        summary: "Took the game from balancing hero abilities and designing interactions to release on Google Play.",
         domain: 'mobile',
         title: 'Brainrot Clicker: Aura Farming',
         role: 'Solo Android Developer',
@@ -313,6 +327,7 @@ export default [
     },
     {
         id: 'smart-home',
+        summary: "Led the Android team, mentored developers and reviewed connected-home code for security and memory use.",
         domain: 'mobile',
         title: 'Smart Home',
         role: 'Lead Android Developer',
@@ -333,6 +348,7 @@ export default [
     },
     {
         id: 'healthcare',
+        summary: "Integrated telehealth features into an MVVM application and documented test plans for medical software reviews.",
         domain: 'mobile',
         title: 'Healthcare',
         role: 'Android Developer',
@@ -352,6 +368,7 @@ export default [
     },
     {
         id: 'car-plate',
+        summary: "Connected a C++ recognition library to Android Camera2 via JNI for real-time licence plate recognition.",
         domain: 'systems',
         title: 'Car Plate Recognition',
         role: 'Android Developer',
@@ -371,6 +388,7 @@ export default [
     },
     {
         id: 'music-streaming-2020',
+        summary: "Developed backend microservices and navigation components for a music streaming service.",
         domain: 'mobile',
         title: 'Music Streaming',
         role: 'Android Developer',
@@ -391,6 +409,7 @@ export default [
     },
     {
         id: 'image-compression',
+        summary: "Built a Kotlin and Spring backend for processing images while preserving data embedded in their pixels.",
         domain: 'systems',
         title: 'Image Compression & Steganography',
         role: 'Android Developer',
@@ -410,6 +429,7 @@ export default [
     },
     {
         id: 'music-platform-2019',
+        summary: "Organized the music client around MVVM and Clean Architecture, with Dagger 2 managing dependencies.",
         domain: 'mobile',
         title: 'Music Streaming Platform',
         role: 'Android Developer',
@@ -430,6 +450,7 @@ export default [
     },
     {
         id: 'card-game-calculator',
+        summary: "Extended score tracking in Flutter and integrated subscriptions and AdMob monetization.",
         domain: 'mobile',
         title: 'Card Game Score Calculator',
         role: 'Flutter Developer',
@@ -449,6 +470,7 @@ export default [
     },
     {
         id: 'media-streaming-2018',
+        summary: "Combined ExoPlayer and VLC in one Android player to support a wider range of video formats.",
         domain: 'mobile',
         title: 'Media Streaming Service',
         role: 'Android Developer',
@@ -468,6 +490,7 @@ export default [
     },
     {
         id: 'liftapp-remote',
+        summary: "Built a Wi-Fi Direct protocol to configure installed elevator displays over a local wireless connection.",
         domain: 'iot',
         title: 'LiftApp Remote Setup',
         role: 'Android Developer',
@@ -486,6 +509,7 @@ export default [
     },
     {
         id: 'liftapp-bootloader',
+        summary: "Automated software installation and startup so elevator tablets launch LiftApp on boot.",
         domain: 'iot',
         title: 'LiftApp Bootloader',
         role: 'Android Developer',
@@ -504,6 +528,7 @@ export default [
     },
     {
         id: 'resistance-local',
+        summary: "Implemented the game loop with Dart and BLoC and designed transitions for light and dark themes.",
         domain: 'mobile',
         title: 'Resistance: Local Game',
         role: 'Flutter Developer / Solo Developer',
@@ -525,6 +550,7 @@ export default [
     },
     {
         id: 'liftapp',
+        summary: "Decoded FT232 signals with a native C++ library to drive an always-on Android elevator display.",
         domain: 'systems',
         title: 'LiftApp',
         role: 'Android Developer',

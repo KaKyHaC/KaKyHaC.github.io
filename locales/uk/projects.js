@@ -2,11 +2,12 @@
  * Projects data — Ukrainian
  * Fields NOT translated: id, company, tags, technologies, imagePlaceholder,
  *   imageColor, icon, banner, playStoreLink, githubLink
- * Fields translated: title, role, date, description, tasks[]
+ * Fields translated: title, role, date, summary, description, tasks[]
  */
 export default [
     {
         id: 'ai-quota-monitor',
+        summary: "Створив розширення для редактора, яке зчитує ліміти з локальних CLI й переносить залишок у розрахунок денного бюджету.",
         domain: 'web',
         title: 'AI Quotas: Codex & Antigravity',
         role: 'Автор та розробник',
@@ -30,6 +31,7 @@ export default [
     },
     {
         id: 'esmee-bionics',
+        summary: "Спроєктував шлях від порівняння біонічних кистей до звернення до виробника. Сторінки Next.js розгорнув на Cloudflare Pages.",
         domain: 'web',
         title: 'ESMEE — Платформа біонічного протезування',
         role: 'Провідний веб-архітектор та UI/UX інженер',
@@ -52,6 +54,7 @@ export default [
     },
     {
         id: 'pro-klimat',
+        summary: "Розробив конфігуратор кліматичного обладнання й калькулятори вартості на Astro Islands. Сайт отримав 100 балів за швидкодію в Lighthouse.",
         domain: 'web',
         title: 'ProKlimat — Кліматичний сервіс',
         role: 'Провідний фронтенд-інженер та UI/UX архітектор',
@@ -75,6 +78,7 @@ export default [
     },
     {
         id: 'klinik-bangsar-south',
+        summary: "Розробив модульний портал клініки на Vite та спроєктував обробку звернень із захистом даних пацієнтів.",
         domain: 'web',
         title: 'Klinik Bangsar South — Медичний портал',
         role: 'Провідний фронтенд-інженер та UI/UX архітектор',
@@ -98,6 +102,7 @@ export default [
     },
     {
         id: 'libpolycodec',
+        summary: "Спроєктував конвеєр стиснення на C++20 зі змінними модулями, SIMD-прискоренням і явним керуванням пам’яттю.",
         domain: 'systems',
         title: 'LibPolyCodec: Бібліотека стиснення даних',
         role: 'Архітектор C++ програмного забезпечення',
@@ -120,6 +125,7 @@ export default [
     },
     {
         id: 'lucky-loot-boxes',
+        summary: "Розробив модель рідкісності предметів і поєднав її з анімаціями відкриття та автоматичними розіграшами.",
         domain: 'mobile',
         title: 'Lucky Loot Boxes',
         role: 'Самостійний Android-розробник',
@@ -141,6 +147,7 @@ export default [
     },
     {
         id: 'lora-iot-network',
+        summary: "Спроєктував сенсорні вузли для моніторингу довкілля й охорони периметра та налаштував параметри LoRa для телеметрії.",
         domain: 'iot',
         title: 'Розподілена IoT LoRa сенсорна мережа',
         role: 'Інженер вбудованого ПЗ IoT',
@@ -163,6 +170,7 @@ export default [
     },
     {
         id: 'megogo',
+        summary: "Переніс екрани на Jetpack Compose, реалізував перевірку доступу до каналів, запуск відтворення та глибокі посилання.",
         domain: 'mobile',
         title: 'Megogo Mobile/ATV застосунок',
         role: 'Android-розробник',
@@ -183,6 +191,7 @@ export default [
     },
     {
         id: 'tic-tac-toe',
+        summary: "Спроєктував ігрове поле для трьох гравців із власними умовами перемоги та п’ятьма рівнями складності ШІ.",
         domain: 'mobile',
         title: 'Tic-Tac-Toe: Гра для 3 гравців',
         role: 'Самостійний Android-розробник',
@@ -205,6 +214,7 @@ export default [
     },
     {
         id: 'people-notes',
+        summary: "Створив персональну CRM із синхронізацією через Firestore та асистентом Gemini, який пропонує зміни до записів про контакти.",
         domain: 'mobile',
         title: 'People Notes: AI Agent CRM',
         role: 'Самостійний Android-розробник',
@@ -227,6 +237,7 @@ export default [
     },
     {
         id: 'portfolio-showcase',
+        summary: "Розробив двомовне портфоліо з автовизначенням мови, модульними перекладами та пошуком за проєктами.",
         title: 'Дмитро Баранник — Портфоліо та вітрина',
         role: 'Продуктовий архітектор та Lead Engineer',
         company: 'Solo Project',
@@ -250,6 +261,7 @@ export default [
     },
     {
         id: 'resistance-multiplayer',
+        summary: "Реалізував синхронізацію стану гри через Firestore у реальному часі та анонімний вхід через Firebase Auth.",
         domain: 'mobile',
         title: 'Resistance: Мультиплеєр',
         role: 'Самостійний Android-розробник',
@@ -272,6 +284,7 @@ export default [
     },
     {
         id: 'symmetry',
+        summary: "Поєднав знімки інспекцій із CameraX із записами Room та позначив місця перевірок і витоків газу на Google Maps.",
         domain: 'mobile',
         title: 'Symmetry',
         role: 'Android-розробник',
@@ -291,6 +304,7 @@ export default [
     },
     {
         id: 'epic-clicker',
+        summary: "Пройшов шлях від балансування здібностей героїв і проєктування взаємодій до випуску гри в Google Play.",
         domain: 'mobile',
         title: 'Brainrot Clicker: Aura Farming',
         role: 'Самостійний Android-розробник',
@@ -313,6 +327,7 @@ export default [
     },
     {
         id: 'smart-home',
+        summary: "Керував Android-командою, навчав розробників та перевіряв безпеку коду й використання пам’яті в застосунку для розумного дому.",
         domain: 'mobile',
         title: 'Розумний Дім',
         role: 'Lead Android Developer',
@@ -333,6 +348,7 @@ export default [
     },
     {
         id: 'healthcare',
+        summary: "Інтегрував функції телемедицини в застосунок на MVVM і підготував плани тестування медичного ПЗ.",
         domain: 'mobile',
         title: 'Healthcare',
         role: 'Android-розробник',
@@ -352,6 +368,7 @@ export default [
     },
     {
         id: 'car-plate',
+        summary: "Інтегрував бібліотеку C++ з Android Camera2 через JNI для розпізнавання номерних знаків у реальному часі.",
         domain: 'systems',
         title: 'Розпізнавання автомобільних номерів',
         role: 'Android-розробник',
@@ -371,6 +388,7 @@ export default [
     },
     {
         id: 'music-streaming-2020',
+        summary: "Розробив серверні мікросервіси й компоненти навігації для сервісу потокової музики.",
         domain: 'mobile',
         title: 'Music Streaming',
         role: 'Android-розробник',
@@ -391,6 +409,7 @@ export default [
     },
     {
         id: 'image-compression',
+        summary: "Розробив серверну частину на Kotlin і Spring для обробки зображень зі збереженням вбудованих у пікселі даних.",
         domain: 'systems',
         title: 'Стиснення та стеганографія зображень',
         role: 'Android-розробник',
@@ -410,6 +429,7 @@ export default [
     },
     {
         id: 'music-platform-2019',
+        summary: "Побудував музичний клієнт на MVVM і Clean Architecture з керуванням залежностями через Dagger 2.",
         domain: 'mobile',
         title: 'Платформа потокової музики',
         role: 'Android-розробник',
@@ -430,6 +450,7 @@ export default [
     },
     {
         id: 'card-game-calculator',
+        summary: "Розширив можливості підрахунку очок на Flutter, інтегрував підписки та монетизацію через AdMob.",
         domain: 'mobile',
         title: 'Калькулятор очок карткових ігор',
         role: 'Flutter-розробник',
@@ -449,6 +470,7 @@ export default [
     },
     {
         id: 'media-streaming-2018',
+        summary: "Об’єднав ExoPlayer і VLC в одному Android-програвачі для підтримки ширшого спектра відеоформатів.",
         domain: 'mobile',
         title: 'Сервіс медіастрімінгу',
         role: 'Android-розробник',
@@ -468,6 +490,7 @@ export default [
     },
     {
         id: 'liftapp-remote',
+        summary: "Розробив протокол Wi-Fi Direct для локального бездротового налаштування встановлених дисплеїв ліфтів.",
         domain: 'iot',
         title: 'LiftApp Дистанційне налаштування',
         role: 'Android-розробник',
@@ -486,6 +509,7 @@ export default [
     },
     {
         id: 'liftapp-bootloader',
+        summary: "Автоматизував інсталяцію ПЗ та запуск LiftApp під час завантаження планшетів у ліфтах.",
         domain: 'iot',
         title: 'LiftApp Завантажувач',
         role: 'Android-розробник',
@@ -504,6 +528,7 @@ export default [
     },
     {
         id: 'resistance-local',
+        summary: "Реалізував ігровий цикл на Dart і BLoC та спроєктував переходи для світлої й темної тем.",
         domain: 'mobile',
         title: 'Resistance: Локальна гра',
         role: 'Flutter-розробник / Самостійний розробник',
@@ -525,6 +550,7 @@ export default [
     },
     {
         id: 'liftapp',
+        summary: "Реалізував декодування сигналів FT232 у нативній бібліотеці C++ для цілодобової роботи Android-дисплея ліфта.",
         domain: 'systems',
         title: 'LiftApp',
         role: 'Android-розробник',

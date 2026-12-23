@@ -353,9 +353,6 @@ export function renderProfile(ui) {
       return `
       <article class="profile-note profile-note-${s.kind}${s.isWide ? ' profile-note-wide' : ''} reveal"
                style="--card-color:${s.color};--card-rgb:${s.rgb}"
-               tabindex="0"
-               role="region"
-               aria-expanded="false"
                aria-label="${safe(s.title)}"
                data-card-kind="${s.kind}">
         <div class="profile-note-flipper">
@@ -377,22 +374,22 @@ export function renderProfile(ui) {
               ${s.tags.map(t => `<span class="profile-note-tag">${safe(t)}</span>`).join('')}
             </div>
             <div class="profile-note-front-footer">
-              <span class="front-flip-hint">
+              <button type="button" class="front-flip-hint">
                 <i class="fas fa-cube flip-hint-cube" aria-hidden="true"></i>
                 <span>${safe(b.frontHint || (uk ? 'Клікніть для 3D-схеми' : 'Click to flip 3D blueprint'))}</span>
-              </span>
+              </button>
               <span class="front-flip-arrow" aria-hidden="true"><i class="fas fa-sync-alt"></i></span>
             </div>
           </div>
 
           <!-- BACK FACE (Single Focused Hero Accent) -->
-          <div class="profile-note-face profile-note-back" aria-hidden="true">
+          <div class="profile-note-face profile-note-back" inert>
             <div class="profile-note-top">
               <div class="profile-note-badge">
                 <i class="${b.icon || 'fas fa-microchip'}" aria-hidden="true"></i>
                 <span>${safe(b.badge || 'BLUEPRINT')}</span>
               </div>
-              <button type="button" class="profile-note-close-btn" aria-label="${uk ? 'Повернутися' : 'Flip back'}">
+              <button type="button" class="profile-note-close-btn">
                 <span>${uk ? 'Назад' : 'Back'}</span>
                 <i class="fas fa-undo-alt" aria-hidden="true"></i>
               </button>
@@ -439,31 +436,17 @@ export function renderProfile(ui) {
 
   const cards = $$('.profile-note');
 
-  function flipCard(card, shouldFlip) {
-    const isCurrentlyFlipped = card.classList.contains('is-flipped');
-    const targetState = typeof shouldFlip === 'boolean' ? shouldFlip : !isCurrentlyFlipped;
-
-    if (targetState) {
-      // Focus mode: unflip any other flipped cards
-      cards.forEach(c => {
-        if (c !== card && c.classList.contains('is-flipped')) {
-          flipCard(c, false);
-        }
-      });
-      card.classList.add('is-flipped');
-      card.setAttribute('aria-expanded', 'true');
-      const back = card.querySelector('.profile-note-back');
-      const front = card.querySelector('.profile-note-front');
-      if (back) back.setAttribute('aria-hidden', 'false');
-      if (front) front.setAttribute('aria-hidden', 'true');
-    } else {
-      card.classList.remove('is-flipped');
-      card.setAttribute('aria-expanded', 'false');
-      const back = card.querySelector('.profile-note-back');
-      const front = card.querySelector('.profile-note-front');
-      if (back) back.setAttribute('aria-hidden', 'true');
-      if (front) front.setAttribute('aria-hidden', 'false');
+  function flipCard(card, showBack = !card.classList.contains('is-flipped'), moveFocus = true) {
+    if (showBack && moveFocus) {
+      cards.filter(other => other !== card && other.classList.contains('is-flipped'))
+        .forEach(other => flipCard(other, false, false));
     }
+    const front = card.querySelector('.profile-note-front');
+    const back = card.querySelector('.profile-note-back');
+    card.classList.toggle('is-flipped', showBack);
+    front.inert = showBack;
+    back.inert = !showBack;
+    if (moveFocus) (showBack ? back : front).querySelector('button').focus({ preventScroll: true });
   }
 
   cards.forEach(card => {
@@ -496,6 +479,7 @@ export function renderProfile(ui) {
 
     // 3D tilt + spotlight
     card.addEventListener('mousemove', e => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
@@ -524,14 +508,11 @@ export function renderProfile(ui) {
   if (params.has('flip')) {
     const idx = parseInt(params.get('flip'), 10);
     if (!isNaN(idx) && cards[idx]) {
-      setTimeout(() => flipCard(cards[idx], true), 50);
+      setTimeout(() => flipCard(cards[idx], true, false), 50);
     }
   } else if (params.has('flip_all')) {
     setTimeout(() => {
-      cards.forEach(c => {
-        c.classList.add('is-flipped');
-        c.setAttribute('aria-expanded', 'true');
-      });
+      cards.forEach(c => flipCard(c, true, false));
     }, 50);
   }
 

@@ -2,7 +2,6 @@ import { $, $$, safe } from '../utils/dom.js';
 import { copy } from '../modules/copy.js';
 import { getLang } from '../i18n/index.js';
 import { getCompanyConfig } from '../companies.js';
-import { setActiveCompany, syncUrl, renderProjects } from './projects.js';
 
 export const toMonthIndex = value => {
   const match = String(value || '').match(/^(\d{2})\.(\d{4})$/);
@@ -22,8 +21,6 @@ export function renderTimelineIntro(experience) {
   introEl.innerHTML = `
     <div class="timeline-intro-copy">
       <p class="eyebrow">${uk ? 'Кар’єрна хронологія' : 'Career timeline'}</p>
-      <h3>${uk ? 'Ролі, у яких відповідальність зростала разом зі складністю задач.' : 'Roles where responsibility grew with the complexity of the work.'}</h3>
-      <p>${uk ? 'Комерційна розробка, власні продукти й академічна робота показані як одна послідовна практика.' : 'Commercial engineering, independent products and academic work shown as one continuous practice.'}</p>
     </div>
     <div class="timeline-stats">
       <div><strong>2017</strong><span>${uk ? 'початок кар’єри' : 'career started'}</span></div>
@@ -182,11 +179,4 @@ export function renderExperience(data) {
       if (item.open) activate();
     });
   });
-
-  $$('.company-projects').forEach(b => b.addEventListener('click', () => {
-    setActiveCompany(b.dataset.company);
-    syncUrl();
-    renderProjects();
-    $('#projects')?.scrollIntoView({ behavior: 'smooth' });
-  }));
 }

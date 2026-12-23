@@ -254,7 +254,7 @@ export default [
     "skill": "Kotlin Multiplatform",
     "category": "android_core_and_ui",
     "description": "Technology for writing shared Kotlin code that can compile across multiple platforms (iOS, Android, Web, Desktop).",
-    "usage": "Listed in your resume as one of the core technologies you use for sharing business logic between different platforms."
+    "usage": "I use a shared Kotlin module for business rules and models, with platform-specific code for device services and UI."
   },
   {
     "skill": "Flutter",

@@ -13,7 +13,7 @@ const labels = {
     back: 'All projects',
     context: 'Context',
     work: 'Work & decisions',
-    results: 'Results & constraints',
+    website: 'Website',
     tech: 'Technologies',
     links: 'Links',
     role: 'Role',
@@ -27,7 +27,7 @@ const labels = {
     back: 'Усі проєкти',
     context: 'Контекст',
     work: 'Робота та рішення',
-    results: 'Результати й обмеження',
+    website: 'Сайт',
     tech: 'Технології',
     links: 'Посилання',
     role: 'Роль',
@@ -41,7 +41,7 @@ const labels = {
 
 function externalLinks(p, l) {
   return [
-    ['liveLink', 'fas fa-globe', 'Website'],
+    ['liveLink', 'fas fa-globe', l.website],
     ['playStoreLink', 'fab fa-google-play', 'Google Play'],
     ['githubLink', 'fab fa-github', 'GitHub']
   ]
@@ -103,6 +103,12 @@ async function render() {
   const p = all.find(x => x.id === id);
   const l = labels[getLang()];
 
+  document.documentElement.lang = getLang();
+  const uk = getLang() === 'uk';
+  $('#nav-back-link').setAttribute('aria-label', l.back);
+  $('#theme-toggle').setAttribute('aria-label', uk ? 'Змінити тему' : 'Toggle theme');
+  $('#lang-toggle').setAttribute('aria-label', uk ? 'EN · English' : 'UA · Українська');
+  $('#nav-progress-bar').setAttribute('aria-label', uk ? 'Прогрес читання' : 'Reading progress');
   $('#back-label').textContent = l.back;
   $('#footer-contact').textContent = l.contact;
   $('#lang-toggle').textContent = getLang() === 'en' ? 'UA' : 'EN';
@@ -136,41 +142,36 @@ async function render() {
   }
 
   const next = all[(all.indexOf(p) + 1) % all.length];
+  const links = externalLinks(p, l);
   $('#project-root').innerHTML = `
     <article class="project-page">
       <header class="project-hero">
-        <div class="project-domains" style="margin-bottom:20px">
-          ${p.domains.map(d => `<span class="project-domain domain-${d}">${(DOMAIN_META[d] && DOMAIN_META[d][getLang()]) || d}</span>`).join('')}
+        <div class="project-overview">
+          <div class="project-domains">
+            ${p.domains.map(d => `<span class="project-domain domain-${d}">${DOMAIN_META[d]?.[getLang()] || d}</span>`).join('')}
+          </div>
+          <h1>${safe(p.title)}</h1>
+          <p class="project-lead">${safe(p.summary || p.description)}</p>
         </div>
-        <h1>${safe(p.title)}</h1>
-        <p class="project-lead">${safe(p.description)}</p>
+        <div class="project-media" data-id="${p.id}">
+          ${p.banner ? `<img src="/${p.banner}" alt="" fetchpriority="high">` : `<div class="fallback" style="background:${p.imageColor}">${safe(p.title)}</div>`}
+        </div>
         <div class="project-facts">
+          <div class="project-fact"><span>${l.role}</span><strong>${safe(p.role)}</strong></div>
+          <div class="project-fact"><span>${l.period}</span><strong>${safe(p.date)}</strong></div>
           <div class="project-fact">
-            <span>${l.role}</span>
-            <strong>${safe(p.role)}</strong>
-          </div>
-          <div class="project-fact">
-            <span>${l.period}</span>
-            <strong>${safe(p.date)}</strong>
-          </div>
-          <div class="project-fact">
-            <span>${l.directions}</span>
-            <div class="project-domains" style="margin-top:6px">
-              ${p.domains.map(d => `<span class="project-domain domain-${d}">${(DOMAIN_META[d] && DOMAIN_META[d][getLang()]) || d}</span>`).join('')}
-            </div>
+            <span>${uk ? 'Команда' : 'Team'}</span>
+            <strong>${p.company === 'Solo Project' && uk ? 'Власний проєкт' : safe(p.company)}</strong>
           </div>
         </div>
       </header>
-      <div class="project-media">
-        ${p.banner ? `<img src="/${p.banner}" alt="${safe(p.title)}">` : `<div class="fallback" style="background:${p.imageColor}">${safe(p.title)}</div>`}
-      </div>
       <div class="project-content">
         <aside class="project-aside">
           <h3>${l.tech}</h3>
           <div class="tag-list">
             ${p.technologies.map(t => `<span>${safe(t)}</span>`).join('')}
           </div>
-          ${externalLinks(p, l) ? `<h3>${l.links}</h3><div class="external-links">${externalLinks(p, l)}</div>` : ''}
+          ${links ? `<h3>${l.links}</h3><div class="external-links">${links}</div>` : ''}
         </aside>
         <div>
           <section class="project-section">
@@ -183,16 +184,13 @@ async function render() {
             <h2>${l.work}</h2>
             <ul>${p.tasks.map(t => `<li>${safe(t)}</li>`).join('')}</ul>
           </section>
-          <section class="project-section">
-            <p class="eyebrow">03</p>
-            <h2>${l.results}</h2>
-            <p>${getLang() === 'uk' ? 'Сторінка містить лише підтверджені відомості з опису проєкту. Додаткові метрики та обмеження не вказані, якщо вони не були задокументовані.' : 'This page includes only confirmed information from the project record. Additional metrics and constraints are omitted when they were not documented.'}</p>
-          </section>
         </div>
       </div>
       <aside class="project-next">
-        <p class="eyebrow">${l.next}</p>
-        <h2><a href="${projectUrl(next)}">${safe(next.title)} →</a></h2>
+        <a href="${projectUrl(next)}">
+          <div><p class="eyebrow">${l.next}</p><h2>${safe(next.title)} ↗</h2></div>
+          ${next.banner ? `<img src="/${next.banner}" loading="lazy" alt="">` : ''}
+        </a>
       </aside>
     </article>
   `;
@@ -219,7 +217,7 @@ $('#theme-toggle')?.addEventListener('click', () => {
 
 // Scroll to top when clicking the project title in sticky topbar
 $('#nav-scrolled-title')?.addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0 });
 });
 
 // Smart back-button: return to previous page position if came from home page
@@ -236,7 +234,7 @@ $('#nav-back-link')?.addEventListener('click', e => {
 });
 
 // Clean up invalid lingering hash if present (e.g., #about)
-if (location.hash && !$(location.hash)) {
+if (location.hash && !document.getElementById(location.hash.slice(1))) {
   history.replaceState(null, '', location.pathname + location.search);
 }
 

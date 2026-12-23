@@ -10,12 +10,12 @@ const guilloche = `
     <circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="22"/>
   </svg>`;
 
-const seal = (label) => `
+const seal = (label, index) => `
   <div class="edu-seal" aria-hidden="true">
     <svg viewBox="0 0 100 100">
-      <defs><path id="edu-seal-arc" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0"/></defs>
+      <defs><path id="edu-seal-arc-${index}" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0"/></defs>
       <circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="28"/>
-      <text><textPath href="#edu-seal-arc">${safe(label)} · ${safe(label)} ·</textPath></text>
+      <text><textPath href="#edu-seal-arc-${index}">${safe(label)} · ${safe(label)} ·</textPath></text>
     </svg>
     <i class="fas fa-graduation-cap"></i>
   </div>`;
@@ -24,13 +24,13 @@ function card({ size, index, front, back, label, c }) {
   return `
     <article class="edu-card edu-card-${size} edu-lvl-${index + 1} reveal" style="--i:${index}">
       <span class="edu-node" aria-hidden="true">0${index + 1}</span>
-      <button type="button" class="edu-flip" aria-pressed="false" aria-label="${safe(label)} — ${c.educationFlip}">
+      <button type="button" class="edu-flip" aria-pressed="false" title="${safe(label)} — ${c.educationFlip}">
         <span class="edu-inner">
           <span class="edu-face edu-front"><span class="edu-glare" aria-hidden="true"></span>${front}
-            <span class="edu-hint" aria-hidden="true"><i class="fas fa-sync-alt"></i> ${c.educationDiploma}</span>
+            <span class="edu-hint"><i aria-hidden="true" class="fas fa-sync-alt"></i> ${c.educationDiploma}</span>
           </span>
           <span class="edu-face edu-back" aria-hidden="true">${guilloche}${back}
-            <span class="edu-hint" aria-hidden="true"><i class="fas fa-undo-alt"></i> ${c.educationFlipBack}</span>
+            <span class="edu-hint"><i aria-hidden="true" class="fas fa-undo-alt"></i> ${c.educationFlipBack}</span>
           </span>
         </span>
       </button>
@@ -63,7 +63,7 @@ export function renderEducation(data) {
       <span class="edu-back-title">${title}</span>
       ${d.educational_program ? `<span class="edu-row"><b>${c.educationProgram}</b>${safe(d.educational_program)}</span>` : ''}
       <span class="edu-row"><b>${safe(d.institution)}</b>${safe(d.graduation_details)}</span>
-      ${seal(c.educationVerified)}`;
+      ${seal(c.educationVerified, index)}`;
     return card({ size: 'lg', index, front, back, label: d.level, c });
   }).join('');
 

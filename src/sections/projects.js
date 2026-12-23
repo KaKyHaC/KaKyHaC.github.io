@@ -3,7 +3,7 @@ import { copy } from '../modules/copy.js';
 import { getLang } from '../i18n/index.js';
 import { getCompanyConfig } from '../companies.js';
 import { trackProjectView } from '../analytics.js';
-import { DOMAIN_META, DOMAIN_ORDER, projectUrl } from '../project-data.js';
+import { DOMAIN_META, projectUrl } from '../project-data.js';
 import { observeReveals } from '../modules/reveals.js';
 import { getActiveDomain, setGlobalDomain, subscribeDomain, initDomain } from '../modules/domain.js';
 
@@ -44,18 +44,36 @@ export function initProjectsState() {
   });
 
   if (!isSubscribed) {
-    subscribeDomain(domain => {
-      $$('#domain-filters .filter-chip').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.domain === domain);
-      });
-      renderProjects();
-    });
+    subscribeDomain(renderProjects);
     isSubscribed = true;
   }
+
+  const container = $('#projects-container');
+  const setView = mode => {
+    container.classList.toggle('compact', mode === 'list');
+    for (const view of ['list', 'grid']) {
+      $('#' + view + '-view').setAttribute('aria-pressed', String(view === mode));
+    }
+    localStorage.setItem('projectView', mode);
+  };
+  $('#list-view').addEventListener('click', () => setView('list'));
+  $('#grid-view').addEventListener('click', () => setView('grid'));
+  setView(localStorage.getItem('projectView') === 'list' ? 'list' : 'grid');
+
+  document.addEventListener('click', event => {
+    const company = event.target.closest('button[data-company]');
+    if (!company) return;
+    activeCompany = company.dataset.company;
+    searchInput.value = searchQuery = '';
+    setActiveDomain('all');
+    syncUrl();
+    $('#projects').scrollIntoView();
+  });
 }
 
 export function setProjects(list) {
   projects = list;
+  $('#work-total').textContent = projects.length;
 }
 
 export function getProjects() {
@@ -106,30 +124,8 @@ export function filteredProjects() {
   return projects.filter(p =>
     (activeDomain === 'all' || p.domains.includes(activeDomain)) &&
     (!activeCompany || getCompanyConfig(p.company).shortName === getCompanyConfig(activeCompany).shortName) &&
-    (!q || [p.title, p.description, p.role, ...p.technologies, ...p.tags].join(' ').toLowerCase().includes(q))
+    (!q || [p.title, p.company, p.summary, p.description, p.role, ...p.technologies, ...p.tags].join(' ').toLowerCase().includes(q))
   );
-}
-
-export function renderProjectFilters() {
-  const c = copy();
-  const lang = getLang();
-  const activeDomain = getActiveDomain();
-  const filtersEl = $('#domain-filters');
-  if (!filtersEl) return;
-
-  filtersEl.innerHTML = DOMAIN_ORDER.map(key => {
-    const isActive = key === activeDomain;
-    if (key === 'all') {
-      return `<button type="button" class="filter-chip filter-chip-all ${isActive ? 'active' : ''}" data-domain="all"><span>${c.filters.all}</span></button>`;
-    }
-    const meta = DOMAIN_META[key] || {};
-    const label = meta[lang] || key;
-    return `<button type="button" class="filter-chip filter-chip-${key} ${isActive ? 'active' : ''}" data-domain="${key}" aria-label="${safe(label)}" title="${safe(label)}"><i class="${safe(meta.icon || 'fas fa-tag')}" aria-hidden="true"></i><span class="filter-chip-label">${safe(label)}</span></button>`;
-  }).join('');
-
-  $$('#domain-filters .filter-chip').forEach(btn => btn.addEventListener('click', () => {
-    setGlobalDomain(btn.dataset.domain, { source: 'projects' });
-  }));
 }
 
 export function renderProjects() {
@@ -137,7 +133,7 @@ export function renderProjects() {
   const activeDomain = getActiveDomain();
   const list = filteredProjects();
   const countEl = $('#project-count');
-  if (countEl) countEl.textContent = c.filters.found(list.length);
+  if (countEl) countEl.textContent = [activeCompany, c.filters.found(list.length)].filter(Boolean).join(' · ');
 
   const clearBtn = $('#clear-filter-btn');
   if (clearBtn) {
@@ -149,18 +145,20 @@ export function renderProjects() {
 
   container.innerHTML = list.length ? list.map(p => `
     <a class="project-card reveal" href="${projectUrl(p)}" data-project="${safe(p.title)}">
-      <div class="project-cover">
+      <div class="project-cover" data-id="${p.id}">
         ${p.banner ? `<img src="/${p.banner}" alt="" loading="lazy">` : `<div class="project-fallback" style="background:${p.imageColor}">${safe(p.title)}</div>`}
       </div>
       <div class="project-body">
-        <span class="project-meta">${safe(p.role)} · ${safe(p.date)}</span>
+        <span class="project-meta">${safe(p.date)}</span>
         <h3>${safe(p.title)}</h3>
-        <p>${safe(p.description)}</p>
+        <span class="project-role">${safe(p.role)}</span>
+        <p>${safe(p.summary || p.description)}</p>
+        <span class="stack">${p.technologies.slice(0, 4).map(safe).join(' · ')}</span>
         <div class="project-footer">
           <div class="project-domains">
             ${p.domains.map(d => `<span class="project-domain domain-${d}">${(DOMAIN_META[d] && DOMAIN_META[d][getLang()]) || d}</span>`).join('')}
           </div>
-          <span aria-label="${c.project}">↗</span>
+          <span aria-hidden="true">↗</span>
         </div>
       </div>
     </a>
@@ -168,7 +166,7 @@ export function renderProjects() {
     <div class="empty-state">${c.filters.empty}<br><a href="#contact" class="text-link">${c.nav.contact} →</a></div>
   `;
 
-  $$('[data-project]').forEach(a => a.addEventListener('click', () => {
+  $$('#projects-container [data-project]').forEach(a => a.addEventListener('click', () => {
     trackProjectView(a.dataset.project);
     sessionStorage.setItem('portfolioScroll', String(scrollY));
   }));

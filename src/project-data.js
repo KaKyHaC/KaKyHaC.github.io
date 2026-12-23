@@ -26,6 +26,9 @@ export function enrichProject(project){
 
 export function parseProjectDate(date=''){
   const months={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+  const ukrainian = ['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'];
+  const localized = date.toLowerCase().match(/([а-яіїє]{3})[а-яіїє.]*\s+(\d{4})/u);
+  if (localized && ukrainian.includes(localized[1])) return Number(localized[2])*100+ukrainian.indexOf(localized[1])+1;
   const match=date.toLowerCase().match(/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\s+(\d{4})/);
   if(match)return Number(match[2])*100+months[match[1]];
   const year=date.match(/\d{4}/);return year?Number(year[0])*100:0;

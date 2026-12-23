@@ -109,7 +109,7 @@ export function renderResearch(data) {
 
       return `
         <article class="ledger-item" data-id="${p.id}">
-          <div class="ledger-row" role="button" tabindex="0" aria-expanded="false" aria-controls="ledger-drawer-${p.id}">
+          <div class="ledger-row">
             <div class="ledger-col-meta">
               <span class="ledger-id">#${p.id}</span>
               ${showYearBadge ? `<span class="ledger-year-pill">${p.year}</span>` : ''}
@@ -120,8 +120,8 @@ export function renderResearch(data) {
               <div class="ledger-authors-preview">${authorsPreview}</div>
             </div>
             <div class="ledger-col-actions">
-              ${p.doi ? `<a href="https://doi.org/${p.doi}" target="_blank" rel="noopener" class="ledger-doi-pill" title="DOI: ${safe(p.doi)}" onclick="event.stopPropagation()"><span>DOI</span> <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>` : ''}
-              <span class="ledger-expand-icon" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+              ${p.doi ? `<a href="https://doi.org/${p.doi}" target="_blank" rel="noopener" class="ledger-doi-pill" title="DOI: ${safe(p.doi)}" onclick="event.stopPropagation()"><span>DOI</span> <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>` : ''}
+              <button class="ledger-expand-icon" type="button" aria-label="${safe(p.title)}" aria-expanded="false" aria-controls="ledger-drawer-${p.id}"><i class="fas fa-chevron-down" aria-hidden="true"></i></button>
             </div>
           </div>
           <div id="ledger-drawer-${p.id}" class="ledger-drawer" hidden>
@@ -138,7 +138,7 @@ export function renderResearch(data) {
                 <button type="button" class="ledger-copy-citation-btn" data-citation="${safe(citation)}">
                   <i class="fas fa-quote-right" aria-hidden="true"></i> <span>${safe(rl.copyCitation || 'Copy citation')}</span>
                 </button>
-                ${p.doi ? `<a href="https://doi.org/${p.doi}" target="_blank" rel="noopener" class="ledger-doi-drawer-btn"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> <span>${safe(rl.viewDoi || 'Open DOI')} (${safe(p.doi)})</span></a>` : ''}
+                ${p.doi ? `<a href="https://doi.org/${p.doi}" target="_blank" rel="noopener" class="ledger-doi-drawer-btn"><i class="fas fa-external-link-alt" aria-hidden="true"></i> <span>${safe(rl.viewDoi || 'Open DOI')} (${safe(p.doi)})</span></a>` : ''}
               </div>
             </div>
           </div>
@@ -182,21 +182,16 @@ export function renderResearch(data) {
     listEl.querySelectorAll('.ledger-row').forEach(row => {
       const item = row.closest('.ledger-item');
       const drawer = item?.querySelector('.ledger-drawer');
+      const button = row.querySelector('.ledger-expand-icon');
       const toggle = () => {
-        const isExpanded = row.getAttribute('aria-expanded') === 'true';
-        row.setAttribute('aria-expanded', String(!isExpanded));
+        const isExpanded = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', String(!isExpanded));
         row.classList.toggle('is-expanded', !isExpanded);
         if (drawer) drawer.hidden = isExpanded;
       };
       row.addEventListener('click', e => {
         if (e.target.closest('a')) return;
         toggle();
-      });
-      row.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          toggle();
-        }
       });
     });
 
@@ -255,7 +250,7 @@ export function renderResearch(data) {
         <p class="flagship-desc">${safe(patent.description)}</p>
         <div class="flagship-project-link">
           <a href="/projects/libpolycodec/" class="skills-project-tag">
-            <i class="fas fa-microchip" aria-hidden="true"></i> <span>LibPolyCodec Case Study</span> <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            <i class="fas fa-microchip" aria-hidden="true"></i> <span>${uk ? 'Проєкт LibPolyCodec' : 'LibPolyCodec case study'}</span> <i class="fas fa-external-link-alt" aria-hidden="true"></i>
           </a>
         </div>
       </article>
@@ -287,21 +282,21 @@ export function renderResearch(data) {
       <div class="research-toolbar">
         <label class="research-search">
           <i class="fas fa-search" aria-hidden="true"></i>
-          <input type="search" id="research-search-input" placeholder="${safe(rl.searchPlaceholder || 'Search publications, topics, authors, or venues…')}" value="${safe(researchSearchQuery)}" autocomplete="off">
+          <input type="search" id="research-search-input" aria-label="${uk ? 'Пошук публікацій' : 'Search publications'}" placeholder="${safe(rl.searchPlaceholder || 'Search publications, topics, authors, or venues…')}" value="${safe(researchSearchQuery)}" autocomplete="off">
         </label>
         <div class="research-filter-pills">
-          <div class="research-years-pills" role="tablist" aria-label="${uk ? 'Фільтр за роками' : 'Filter by year'}">
+          <div class="research-years-pills" role="group" aria-label="${uk ? 'Фільтр за роками' : 'Filter by year'}">
             ${yearChips.map(chip => {
               const isActive = activeResearchYear === chip.id;
-              return `<button type="button" class="research-chip ${isActive ? 'active' : ''}" data-year="${chip.id}"><span>${chip.label}</span> <span class="research-chip-count">${chip.count}</span></button>`;
+              return `<button type="button" aria-pressed="${isActive}" class="research-chip ${isActive ? 'active' : ''}" data-year="${chip.id}"><span>${chip.label}</span> <span class="research-chip-count">${chip.count}</span></button>`;
             }).join('')}
           </div>
-          <div class="research-publisher-pills" role="tablist" aria-label="${uk ? 'Фільтр видавництв' : 'Filter by publisher'}">
+          <div class="research-publisher-pills" role="group" aria-label="${uk ? 'Фільтр видавництв' : 'Filter by publisher'}">
             ${['all', 'IEEE', 'Springer', 'Journal'].map(pub => {
               const label = pub === 'all' ? (rl.allPublishers || 'All venues') : pub;
               const count = publisherCounts[pub] || 0;
               const isActive = activeResearchPublisher === pub;
-              return `<button type="button" class="research-chip ${isActive ? 'active' : ''}" data-pub="${pub}"><span>${label}</span> <span class="research-chip-count">${count}</span></button>`;
+              return `<button type="button" aria-pressed="${isActive}" class="research-chip ${isActive ? 'active' : ''}" data-pub="${pub}"><span>${label}</span> <span class="research-chip-count">${count}</span></button>`;
             }).join('')}
           </div>
         </div>
@@ -341,7 +336,11 @@ export function renderResearch(data) {
   $$('.research-years-pills .research-chip').forEach(btn => {
     btn.addEventListener('click', () => {
       activeResearchYear = btn.dataset.year;
-      $$('.research-years-pills .research-chip').forEach(b => b.classList.toggle('active', b.dataset.year === activeResearchYear));
+      $$('.research-years-pills .research-chip').forEach(b => {
+        const selected = b.dataset.year === activeResearchYear;
+        b.classList.toggle('active', selected);
+        b.setAttribute('aria-pressed', String(selected));
+      });
       renderPubsList();
     });
   });
@@ -349,7 +348,11 @@ export function renderResearch(data) {
   $$('.research-publisher-pills .research-chip').forEach(btn => {
     btn.addEventListener('click', () => {
       activeResearchPublisher = btn.dataset.pub;
-      $$('.research-publisher-pills .research-chip').forEach(b => b.classList.toggle('active', b.dataset.pub === activeResearchPublisher));
+      $$('.research-publisher-pills .research-chip').forEach(b => {
+        const selected = b.dataset.pub === activeResearchPublisher;
+        b.classList.toggle('active', selected);
+        b.setAttribute('aria-pressed', String(selected));
+      });
       renderPubsList();
     });
   });

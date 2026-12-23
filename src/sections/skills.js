@@ -6,10 +6,8 @@ import { getProjects } from './projects.js';
 import { getActiveDomain, setGlobalDomain, subscribeDomain } from '../modules/domain.js';
 
 let activeSkillCategory = null;
-let cachedData = null;
-let cachedDetails = null;
-let cachedUi = null;
-let isSubscribed = false;
+let unsubscribe;
+
 
 export const SKILL_ICONS = {
   programming_languages: 'fas fa-code',
@@ -258,10 +256,6 @@ export function getProjectsForSkill(skillName, usageText) {
 export const sanitizeSkillId = str => 'skill-entry-' + String(str).toLowerCase().replace(/[^a-z0-9_-]/g, '-').replace(/-+/g, '-');
 
 export function renderSkills(data, details, ui) {
-  cachedData = data;
-  cachedDetails = details;
-  cachedUi = ui;
-
   const categories = data.skills_profile.categories;
   const uk = getLang() === 'uk';
   const lang = getLang();
@@ -318,7 +312,7 @@ export function renderSkills(data, details, ui) {
             </div>
           </div>
         </div>
-        <div class="skills-overview-badges" role="list">
+        <div class="skills-overview-badges">
           ${items.map(skillName => {
             const pCount = (matchedProjectsMap.get(skillName) || []).length;
             const targetId = sanitizeSkillId(skillName);
@@ -414,11 +408,11 @@ export function renderSkills(data, details, ui) {
     const domainChipsHtml = DOMAIN_ORDER.map(key => {
       const isActive = key === activeDomain;
       if (key === 'all') {
-        return `<button type="button" class="filter-chip filter-chip-all ${isActive ? 'active' : ''}" data-skill-domain="all"><span>${ui.skillsUi?.allDomains || (uk ? 'Усі спеціалізації' : 'All Specializations')}</span></button>`;
+        return `<button type="button" class="filter-chip filter-chip-all ${isActive ? 'active' : ''}" aria-pressed="${isActive}" data-skill-domain="all"><span>${ui.skillsUi?.allDomains || (uk ? 'Усі спеціалізації' : 'All Specializations')}</span></button>`;
       }
       const meta = DOMAIN_META[key] || {};
       const label = meta[lang] || key;
-      return `<button type="button" class="filter-chip filter-chip-${key} ${isActive ? 'active' : ''}" data-skill-domain="${key}" aria-label="${safe(label)}" title="${safe(label)}"><i class="${safe(meta.icon || 'fas fa-tag')}" aria-hidden="true"></i><span class="filter-chip-label">${safe(label)}</span></button>`;
+      return `<button type="button" class="filter-chip filter-chip-${key} ${isActive ? 'active' : ''}" aria-pressed="${isActive}" data-skill-domain="${key}" aria-label="${safe(label)}" title="${safe(label)}"><i class="${safe(meta.icon || 'fas fa-tag')}" aria-hidden="true"></i><span class="filter-chip-label">${safe(label)}</span></button>`;
     }).join('');
 
     const currentVisibleKeys = allOrderedCategories.filter(key => categories[key] && isCatInDomain(key));
@@ -433,7 +427,7 @@ export function renderSkills(data, details, ui) {
         const isActive = key === activeSkillCategory;
         const icon = SKILL_ICONS[key] || 'fas fa-code';
         const title = ui.skills[key] || key;
-        return `<button type="button" role="tab" class="skills-tab-btn ${isActive ? 'active' : ''}" data-category="${key}" aria-selected="${isActive}">
+        return `<button type="button" aria-controls="skills-sheet" class="skills-tab-btn ${isActive ? 'active' : ''}" data-category="${key}" aria-pressed="${isActive}">
           <span class="skills-tab-icon"><i class="${icon}" aria-hidden="true"></i></span>
           <span class="skills-tab-title">${safe(title)}</span>
           <span class="skills-tab-count">${items.length}</span>
@@ -455,7 +449,7 @@ export function renderSkills(data, details, ui) {
 
     container.innerHTML = `
       <div class="skills-filter-toolbar">
-        <div class="filter-row" role="toolbar" aria-label="${ui.skillsUi?.filterDomainAria || (uk ? 'Фільтрація компетенцій за доменом' : 'Filter competencies by technical domain')}">
+        <div class="filter-row" role="group" aria-label="${ui.skillsUi?.filterDomainAria || (uk ? 'Фільтрація компетенцій за доменом' : 'Filter competencies by technical domain')}">
           ${domainChipsHtml}
         </div>
       </div>
@@ -465,11 +459,11 @@ export function renderSkills(data, details, ui) {
             <span class="eyebrow">${ui.skillsUi?.totalCategories || (uk ? 'Категорії' : 'Categories')}</span>
             <span class="skills-total-badge" id="skills-total-badge">${currentVisibleKeys.length}</span>
           </div>
-          <nav class="skills-tabs" role="tablist" aria-label="${uk ? 'Категорії компетенцій' : 'Competency categories'}">
+          <nav class="skills-tabs" role="group" aria-label="${uk ? 'Категорії компетенцій' : 'Competency categories'}">
             ${groupsHtml}
           </nav>
         </div>
-        <div class="skills-sheet" id="skills-sheet" role="tabpanel" aria-live="polite"></div>
+        <div class="skills-sheet" id="skills-sheet" role="region" aria-label="${uk ? 'Навички' : 'Skills'}" aria-live="polite"></div>
       </div>
     `;
 
@@ -479,6 +473,7 @@ export function renderSkills(data, details, ui) {
       btn.addEventListener('click', () => {
         const nextDomain = btn.dataset.skillDomain;
         setGlobalDomain(nextDomain, { source: 'skills' });
+        $(`[data-skill-domain="${nextDomain}"]`)?.focus({ preventScroll: true });
       });
     });
 
@@ -489,7 +484,7 @@ export function renderSkills(data, details, ui) {
         $$('.skills-tab-btn').forEach(b => {
           const isCurrent = b.dataset.category === activeSkillCategory;
           b.classList.toggle('active', isCurrent);
-          b.setAttribute('aria-selected', String(isCurrent));
+          b.setAttribute('aria-pressed', String(isCurrent));
         });
         updateSheet();
       });
@@ -498,17 +493,10 @@ export function renderSkills(data, details, ui) {
 
   renderContainer();
 
-  if (!isSubscribed) {
-    subscribeDomain(() => {
-      if (!cachedData || !cachedDetails || !cachedUi) return;
-      const cats = cachedData.skills_profile.categories;
-      const allOrdered = SKILL_CATEGORY_GROUPS.flatMap(g => g.categories);
-      const visible = allOrdered.filter(key => cats[key] && isCatInDomain(key));
-      if (!activeSkillCategory || !visible.includes(activeSkillCategory)) {
-        activeSkillCategory = visible[0] || allOrdered[0];
-      }
-      renderContainer();
-    });
-    isSubscribed = true;
-  }
+  unsubscribe?.();
+  unsubscribe = subscribeDomain(() => {
+    const visible = allOrderedCategories.filter(key => categories[key] && isCatInDomain(key));
+    if (!visible.includes(activeSkillCategory)) activeSkillCategory = visible[0] || allOrderedCategories[0];
+    renderContainer();
+  });
 }

@@ -16,7 +16,7 @@ const firebaseConfig = {
 let analytics = null;
 try {
   const app = initializeApp(firebaseConfig);
-  if (typeof window !== 'undefined') analytics = getAnalytics(app);
+  if (typeof window !== 'undefined' && !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) analytics = getAnalytics(app);
 } catch (error) {
   console.warn('[Analytics] Initialization skipped', error);
 }
