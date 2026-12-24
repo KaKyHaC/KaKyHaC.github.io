@@ -7,7 +7,7 @@ import { loadNamespace, getLang, setLang } from './i18n/index.js';
 import { $, $$ } from './utils/dom.js';
 import { trackSocialClick } from './analytics.js';
 import { enrichProject } from './project-data.js';
-import { applyCopy } from './modules/copy.js';
+import { applyCopy, observeSearchFields } from './modules/copy.js';
 import { observeReveals } from './modules/reveals.js';
 import { initCvModal } from './modules/cv-modal.js';
 import { initHeroRibbon } from './modules/ribbon.js';
@@ -70,6 +70,7 @@ async function renderAll() {
     }
   });
 
+  observeSearchFields();
   connectHighlights();
   observeReveals();
 }

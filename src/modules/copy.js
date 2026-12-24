@@ -31,6 +31,7 @@ export const COPY = {
     },
     filters: {
       all: 'All',
+      compactSearch: 'Projects or technologies…',
       search: 'Search projects and technologies…',
       reset: 'Reset filters',
       found: n => `${n} project${n === 1 ? '' : 's'}`,
@@ -106,6 +107,7 @@ export const COPY = {
     },
     filters: {
       all: 'Усі',
+      compactSearch: 'Проєкти чи технології…',
       search: 'Пошук за проєктами й технологіями…',
       reset: 'Скинути фільтри',
       found: n => `${n} ${({ one: 'проєкт', few: 'проєкти' })[new Intl.PluralRules('uk').select(n)] || 'проєктів'}`,
@@ -159,6 +161,21 @@ export const COPY = {
 };
 
 export const copy = () => COPY[getLang()];
+
+const searchSizes = new ResizeObserver(entries => {
+  const { filters, researchHub } = copy();
+  for (const { target, contentRect } of entries) {
+    const projects = target.id === 'project-search';
+    const full = projects ? filters.search : researchHub.searchPlaceholder;
+    const compact = projects ? filters.compactSearch : target.getAttribute('aria-label') + '…';
+    target.placeholder = contentRect.width < (projects ? 310 : 390) ? compact : full;
+  }
+});
+
+export function observeSearchFields() {
+  searchSizes.disconnect();
+  $$('#project-search, #research-search-input').forEach(input => searchSizes.observe(input));
+}
 
 export function updateThemeLabel() {
   const light = document.documentElement.dataset.theme === 'light';

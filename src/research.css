@@ -174,3 +174,7 @@
   .degree-track button { font-size:11px; }
   .degree-track .master span { transform:translateX(5px); }
 }
+
+@media (max-width: 768px) {
+  .research-search input, #archive-year { font-size: 16px; }
+}
