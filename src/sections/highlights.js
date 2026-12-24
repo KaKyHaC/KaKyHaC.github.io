@@ -2,6 +2,51 @@ import '../highlights.css';
 
 let previous;
 
+function careerCursor(panel, rows) {
+  const axis = panel.querySelector('.career-axis');
+  const label = axis.querySelector('time');
+  const start = Number(axis.dataset.start);
+  const span = Number(axis.dataset.months);
+  let month, position, target, frame;
+
+  function draw() {
+    position += (target-position)*.28;
+    if (Math.abs(target-position) < .0003) position = target;
+    axis.style.setProperty('--cursor', position*100+'%');
+    // Bars use half-open month intervals, including the entire final month.
+    const next = start + Math.min(span-1, Math.floor(position*span));
+    if (next !== month) {
+      month = next;
+      const year = Math.floor(month/12);
+      const mm = String(month%12+1).padStart(2,'0');
+      label.dateTime = year+'-'+mm;
+      label.textContent = mm+'-'+year;
+      for (const row of rows) {
+        row.classList.toggle('scroll-current', month >= +row.dataset.from && month < +row.dataset.until);
+      }
+    }
+    frame = position === target ? 0 : requestAnimationFrame(draw);
+  }
+
+  return progress => {
+    if (progress == null) {
+      if (position == null) return;
+      cancelAnimationFrame(frame);
+      frame = 0;
+      position = month = undefined;
+      axis.classList.remove('active');
+      rows.forEach(row=>row.classList.remove('scroll-current'));
+      return;
+    }
+    target = Math.max(0,Math.min(1,progress));
+    if (position == null) {
+      position = target;
+      axis.classList.add('active');
+    }
+    if (!frame) draw();
+  };
+}
+
 // Keep the page's native scroll position as the only timeline.
 export function connectHighlights() {
   previous?.abort();
@@ -17,6 +62,7 @@ export function connectHighlights() {
     if (!panel) return;
     const items = [...panel.querySelectorAll(itemSelector)];
     if (!items.length) return;
+    const cursor = panel.matches('.gantt') ? careerCursor(panel, items) : null;
     const host = panel.parentElement;
     const skills = panel.matches('.spectrum-lines');
     const vertical = !panel.matches('.trend-panel');
@@ -24,6 +70,7 @@ export function connectHighlights() {
     let lines = [], lineWidth = 0;
 
     function show(item) {
+      if (cursor) return cursor(item);
       if (current === item) return;
       current?.classList.remove('scroll-current');
       current = item;
@@ -35,6 +82,12 @@ export function connectHighlights() {
       const box = host.getBoundingClientRect();
       if (box.bottom < 0 || box.top > innerHeight) {
         show(null);
+        return;
+      }
+      if (cursor) {
+        const progress = travel ? (top-box.top)/travel :
+          (innerHeight-box.top)/(innerHeight+box.height);
+        show(progress);
         return;
       }
       if (!travel && vertical) {
@@ -116,15 +169,19 @@ export function connectHighlights() {
       },{signal});
       if (controls.matches('.project-mode') || controls.querySelector('.searching,.expanded,.spectrum-line[hidden]')) release();
     }
-    if (panel.matches('.gantt')) {
-      panel.addEventListener('toggle',release,{capture:true,signal});
+    if (cursor) {
+      panel.addEventListener('toggle',()=>{
+        if (panel.querySelector('[open]')) return release();
+        manual = false;
+        measure();
+      },{capture:true,signal});
       if (panel.querySelector('[open]')) release();
     }
     tracks.push({measure,sync,panel});
     signal.addEventListener('abort',()=>show(null));
   }
 
-  track('#career-chart .gantt','.career-row',.62);
+  track('#career-chart .gantt','.career-row',.8);
   track('.spectrum-lines','.spectrum-pair',.8, pair => {
     document.querySelectorAll('.spectrum-line.auto-open').forEach(row=>{
       row.classList.remove('auto-open');

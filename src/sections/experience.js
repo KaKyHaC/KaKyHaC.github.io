@@ -66,7 +66,7 @@ export function renderExperience(data) {
   const bars = plotted.map(({exp,company,index,start:from,endBoundary}) => {
     const name = company.shortName === 'DᎥᗰᗩᒪᎥᑎᗩ' ? 'Dimalina' : company.shortName;
     const work = related(exp);
-    return `<details class="career-row" data-company-key="${safe(exp.company_name)}" data-index="${index}" style="--company-color:${company.color}" ${expanded.has(String(index))?'open':''}>
+    return `<details class="career-row" data-from="${from}" data-until="${endBoundary}" data-company-key="${safe(exp.company_name)}" data-index="${index}" style="--company-color:${company.color}" ${expanded.has(String(index))?'open':''}>
       <summary class="tenure" data-experience-index="${index}">
         <span class="tenure-team">${companyMark(company)}${safe(name)}</span>
         <span class="tenure-scale"><i style="left:${(from-start)/span*100}%;width:${(endBoundary-from)/span*100}%"></i></span>
@@ -88,7 +88,12 @@ export function renderExperience(data) {
   if (chart) {
     chart.innerHTML = `<div class="gantt" style="--years:${years.length}">
       <div class="years" aria-hidden="true">${years.map(y=>`<span>${y}</span>`).join('')}</div>
-      ${bars}
+      <div class="career-periods">
+        ${bars}
+        <div class="career-axis" data-start="${start}" data-months="${span}" aria-hidden="true">
+          <time></time>
+        </div>
+      </div>
     </div>`;
   }
 }

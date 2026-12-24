@@ -63,3 +63,30 @@
   .scroll-single .auto-open .skill-node span { font-size:12px }
   .scroll-single .auto-open .line-toggle { min-height:44px }
 }
+
+.career-periods { position:relative }
+.career-axis { display:none }
+@media(prefers-reduced-motion:no-preference) {
+  .career-periods { padding-bottom:34px }
+  .career-axis.active {
+    display:block; position:absolute; inset:0 var(--dates) 30px var(--names);
+    pointer-events:none; color:var(--accent-copy);
+  }
+  .career-axis::before {
+    content:""; position:absolute; top:0; bottom:0; left:var(--cursor);
+    border-left:2px dashed; transform:translateX(-50%);
+    filter:drop-shadow(0 0 2px var(--bg));
+  }
+  .career-axis time {
+    position:absolute; left:var(--cursor); top:100%; transform:translateX(-50%);
+    border-radius:6px; padding:5px 9px;
+    background:var(--accent); color:var(--accent-ink);
+    font:700 12px/1.25 ui-monospace,monospace;
+    white-space:nowrap;
+  }
+}
+@media(max-width:850px) {
+  .career-axis.active { right:20px }
+  .career-axis time { left:min(var(--cursor),100% - 12px); font-size:11px; padding-inline:6px }
+  .career-periods .tenure-date { position:relative; z-index:1; width:fit-content; background:var(--bg-soft) }
+}
