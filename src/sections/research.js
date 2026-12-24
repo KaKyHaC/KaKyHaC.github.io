@@ -1,10 +1,7 @@
 import { $, $$, safe } from '../utils/dom.js';
 import { copy } from '../modules/copy.js';
 import { getLang } from '../i18n/index.js';
-
-let activeResearchYear = '2026';
-let activeResearchPublisher = 'all';
-let researchSearchQuery = '';
+import '../research.css';
 
 export function getApaCitation(p) {
   const authorsStr = (p.authors || []).join(', ');
@@ -15,6 +12,10 @@ export function getApaCitation(p) {
 }
 
 export function renderResearch(data) {
+  let activeResearchYear = 'all';
+  let activeResearchPublisher = 'all';
+  let researchSearchQuery = '';
+  const t = data.timeline;
   const uk = getLang() === 'uk';
   const c = copy();
   const rl = c.researchHub || {};
@@ -45,17 +46,14 @@ export function renderResearch(data) {
   }));
   const peak = Math.max(1,...activity.map(item=>item.count));
   const recentYears = activity.filter(item=>item.year>2020).map(item=>String(item.year)).reverse();
-  const olderPubsCount = allPubs.filter(p => p.year <= 2020).length;
   const yearChips = [
     {
       id: '2014-2020',
       label: '2014–2020',
-      count: olderPubsCount
     },
     {
       id: 'all',
       label: rl.allYears || 'All years',
-      count: allPubs.length
     }
   ];
 
@@ -219,77 +217,58 @@ export function renderResearch(data) {
     });
   };
 
+  const milestones = [
+    { work: diss, tone: 'thesis', label: 'PhD', topic: t.thesisTopic,
+      meta: [diss.type, diss.author, diss.institution, diss.specialty],
+      project: 'image-compression', link: t.images },
+    { work: patent, tone: 'patent', label: t.patent, topic: t.patentTopic,
+      meta: [patent.type, patent.patent_number, patent.issue_date, patent.bulletin, patent.authors.join(', ')],
+      project: 'libpolycodec', link: 'LibPolyCodec' },
+    { work: monograph, tone: 'book', label: t.book, topic: t.bookTopic,
+      meta: [monograph.publisher, monograph.authors.join(', ')] }
+  ];
+
+  const entry = ({ work, tone, label, topic, meta, project, link }) => `
+    <details class="study ${tone}" name="research-entries">
+      <summary>
+        <time>${work.year}</time>
+        <strong>${safe(label)}${work === patent ? ` <small>${safe(work.patent_number)}</small>` : ''}</strong>
+        <span>${safe(topic)}</span>
+        ${project ? `<a href="/projects/${project}/">${safe(link)} ↗</a>` : ''}
+      </summary>
+      <div class="study-body">
+        ${meta.length ? `<h4>${safe(work.title)}</h4><p>${safe(meta.join(' · '))}</p>` : ''}
+        <p>${safe(work.description)}</p>
+      </div>
+    </details>`;
+
   container.innerHTML = `
-    <div class="research-flagships-heading">
-      <span class="eyebrow">${safe(rl.coreMilestones || 'Core Research Milestones')}</span>
-      <div class="research-metrics-ribbon">
-        <span><i class="fas fa-graduation-cap"></i> <strong>PhD</strong> 2025</span>
-        <span><i class="fas fa-certificate"></i> <strong>1</strong> ${uk ? 'Патент' : 'Patent'}</span>
-        <span><i class="fas fa-book"></i> <strong>1</strong> ${uk ? 'Монографія' : 'Monograph'}</span>
-        <span><i class="fas fa-file-alt"></i> <strong>${allPubs.length}</strong> ${uk ? 'Публікацій' : 'Publications'}</span>
+    <div class="publication-trend reveal">
+      <div class="trend-total"><strong>${allPubs.length}</strong> ${safe(t.total)}
+        <small>${safe(t.browse)}</small>
+      </div>
+      <div class="activity" role="group" aria-label="${uk?'Публікації за роками':'Publications by year'}">
+        ${activity.map(({year,count}, i) => {
+          const milestone = milestones.find(m => m.work.year === year);
+          return `<button type="button" data-year="${year}" aria-controls="publication-archive" aria-pressed="false"
+            class="${milestone?.tone || ''}" style="--share:${100*count/peak}%;--step:${i}"
+            aria-label="${year} · ${safe(t.total)} — ${count}${milestone ? ' · '+safe(milestone.label) : ''}" ${count?'':'disabled'}>
+            ${milestone ? `<span class="trend-marker">${safe(milestone.label)}</span>` : ''}
+            <span class="trend-bar"><b>${count}</b></span>
+            <time><span>${String(year).slice(0,2)}</span>${String(year).slice(2)}</time>
+          </button>`;
+        }).join('')}
       </div>
     </div>
-    <div class="research-flagships-grid">
-      <article class="flagship-card flagship-phd reveal">
-        <div class="flagship-header">
-          <div class="flagship-icon"><i class="fas fa-graduation-cap" aria-hidden="true"></i></div>
-          <span class="flagship-badge">${safe(rl.phdBadge || 'PhD Dissertation')} · 2025</span>
-        </div>
-        <h3 class="flagship-title">${safe(diss.title)}</h3>
-        <p class="flagship-institution"><i class="fas fa-university" aria-hidden="true"></i> ${safe(diss.institution)}</p>
-        <p class="flagship-specialty">${safe(diss.specialty)}</p>
-        <p class="flagship-desc">${safe(diss.description)}</p>
-        <div class="flagship-project-link">
-          <a href="/projects/image-compression/" class="skills-project-tag">${uk?'Споріднений проєкт · Обробка зображень':'Related work · Image processing'} ↗</a>
-        </div>
-      </article>
-
-      <article class="flagship-card flagship-patent reveal">
-        <div class="flagship-header">
-          <div class="flagship-icon"><i class="fas fa-award" aria-hidden="true"></i></div>
-          <span class="flagship-badge">${safe(rl.patentBadge || 'Utility Model Patent')} · ${patent.year || ''}</span>
-        </div>
-        <div class="patent-print"><strong>${safe(patent.patent_number)}</strong>
-          <span>${safe(patent.issue_date)} · ${safe(patent.bulletin)}</span></div>
-        <h3 class="flagship-title">${safe(patent.title)}</h3>
-        <p class="flagship-authors">${safe(patent.authors.join(', '))}</p>
-        <p class="flagship-desc">${safe(patent.description)}</p>
-        <div class="flagship-project-link">
-          <a href="/projects/libpolycodec/" class="skills-project-tag">
-            <i class="fas fa-microchip" aria-hidden="true"></i> <span>${uk ? 'Проєкт LibPolyCodec' : 'LibPolyCodec case study'}</span> <i class="fas fa-external-link-alt" aria-hidden="true"></i>
-          </a>
-        </div>
-      </article>
-
-      <article class="flagship-card flagship-monograph reveal">
-        <div class="flagship-header">
-          <div class="flagship-icon"><i class="fas fa-book" aria-hidden="true"></i></div>
-          <span class="flagship-badge">${safe(rl.monographBadge || 'Academic Monograph')} · ${monograph.year || ''}</span>
-        </div>
-        <h3 class="flagship-title">${safe(monograph.title)}</h3>
-        <p class="flagship-publisher"><i class="fas fa-building" aria-hidden="true"></i> ${safe(monograph.publisher)}</p>
-        <p class="flagship-authors">${safe((monograph.authors || []).join(', '))}</p>
-        <p class="flagship-desc">${safe(monograph.description)}</p>
-      </article>
+    <div class="studies" role="group" aria-label="${safe(rl.coreMilestones)}">
+      ${milestones.map(entry).join('')}
     </div>
-
-    ${awards.length ? `
-    <div class="research-awards-block reveal">
-      <span class="eyebrow">${safe(rl.awardsTitle || 'Academic Honors & Activities')}</span>
-      <div class="research-awards-grid">
-        ${awards.map(a => `
-          <div class="research-award-card">
-            <div class="research-award-top">
-              <span class="research-award-role"><i class="fas fa-medal"></i> ${safe(a.role)}</span>
-              <span class="research-award-year">${a.year || ''}</span>
-            </div>
-            <h4 class="research-award-title">${safe(a.title)}</h4>
-            ${a.description ? `<p class="research-award-desc">${safe(a.description)}</p>` : ''}
-          </div>
-        `).join('')}
-      </div>
-    </div>` : ''}
-    <div class="research-archive-block reveal">
+    ${awards.length ? `<h3 class="eyebrow study-honors">${safe(rl.awardsTitle)}</h3>
+      ${awards.map(work => entry({work, tone:'honor', label:work.role,
+        topic:work.title, meta:[]})).join('')}` : ''}
+    <details id="publication-archive">
+      <summary><span>${safe(t.explore.replace('{n}',allPubs.length))} →</span><span>${safe(t.close)} ↑</span></summary>
+    <div class="research-archive-block">
       <div class="research-archive-header">
         <div>
           <span class="eyebrow">${uk ? 'Реєстр наукових праць' : 'Scientific Works Registry'}</span>
@@ -297,16 +276,10 @@ export function renderResearch(data) {
           <p class="research-archive-subtitle">${safe(rl.archiveSubtitle || '68 peer-reviewed publications across 12 years of research.')}</p>
         </div>
         <div class="research-archive-count-badge">
-          <i class="fas fa-file-alt"></i> <span id="research-count-label">11 / 68</span>
+          <i class="fas fa-file-alt"></i> <span id="research-count-label" role="status"></span>
         </div>
       </div>
 
-      <p class="activity-caption">${uk?'Оберіть рік, щоб переглянути публікації':'Select a year to browse publications'}</p>
-      <div class="activity" role="group" aria-label="${uk?'Публікації за роками':'Publications by year'}">
-        ${activity.map(({year,count})=>`<button type="button" data-year="${year}" aria-pressed="${activeResearchYear === String(year)}"
-          style="--share:${100*count/peak}%" ${count?'':'disabled'}>
-          <span><b>${count}</b></span><small>${year}</small></button>`).join('')}
-      </div>
       <div class="research-toolbar">
         <label class="research-search">
           <i class="fas fa-search" aria-hidden="true"></i>
@@ -314,14 +287,14 @@ export function renderResearch(data) {
         </label>
         <div class="research-filter-pills">
           <div class="research-years-pills" role="group" aria-label="${uk ? 'Фільтр за роками' : 'Filter by year'}">
-            ${yearChips.map(chip => {
-              const isActive = activeResearchYear === chip.id;
-              return `<button type="button" aria-pressed="${isActive}" class="research-chip ${isActive ? 'active' : ''}" data-year="${chip.id}"><span>${chip.label}</span> <span class="research-chip-count">${chip.count}</span></button>`;
-            }).join('')}
+            <select id="archive-year" aria-label="${uk ? 'Рік публікації' : 'Publication year'}">
+              ${[...yearChips].reverse().map(({id,label})=>`<option value="${id}">${safe(label)}</option>`).join('')}
+              ${activity.filter(a=>a.count).reverse().map(({year})=>`<option>${year}</option>`).join('')}
+            </select>
           </div>
           <div class="research-publisher-pills" role="group" aria-label="${uk ? 'Фільтр видавництв' : 'Filter by publisher'}">
             ${['all', 'IEEE', 'Springer', 'Journal'].map(pub => {
-              const label = pub === 'all' ? (rl.allPublishers || 'All venues') : pub;
+              const label = pub === 'all' ? (rl.allPublishers || 'All venues') : pub === 'Journal' ? t.journals : pub;
               const count = publisherCounts[pub] || 0;
               const isActive = activeResearchPublisher === pub;
               return `<button type="button" aria-pressed="${isActive}" class="research-chip ${isActive ? 'active' : ''}" data-pub="${pub}"><span>${label}</span> <span class="research-chip-count">${count}</span></button>`;
@@ -332,11 +305,25 @@ export function renderResearch(data) {
 
       <div id="research-pubs-list" class="research-pubs-list" aria-live="polite"></div>
     </div>
-
-
+    </details>
   `;
 
-  renderPubsList();
+  const archive = $('#publication-archive');
+  const yearSelect = $('#archive-year');
+  const bars = $$('.activity button');
+  const syncYear = () => {
+    yearSelect.value = activeResearchYear;
+    bars.forEach(bar => bar.setAttribute('aria-pressed',
+      String(archive.open && bar.dataset.year === activeResearchYear)));
+  };
+  archive.addEventListener('toggle', () => {
+    if (archive.open) {
+      renderPubsList();
+    } else {
+      resetFilters('all');
+    }
+    syncYear();
+  });
 
   const searchInput = $('#research-search-input');
   if (searchInput) {
@@ -346,26 +333,40 @@ export function renderResearch(data) {
     });
   }
 
-  $$('.research-years-pills .research-chip, .activity button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      activeResearchYear = btn.dataset.year;
-      $$('.research-years-pills .research-chip, .activity button').forEach(b => {
-        const selected = b.dataset.year === activeResearchYear;
-        b.classList.toggle('active', selected);
-        b.setAttribute('aria-pressed', String(selected));
-      });
-      renderPubsList();
-    });
+  yearSelect.addEventListener('change', () => {
+    activeResearchYear = yearSelect.value;
+    syncYear();
+    renderPubsList();
   });
+
+  function resetFilters(year) {
+    activeResearchYear = year;
+    activeResearchPublisher = 'all';
+    searchInput.value = researchSearchQuery = '';
+    syncPublishers();
+  }
+
+  bars.forEach(bar => bar.addEventListener('click', () => {
+    resetFilters(bar.dataset.year);
+    if (archive.open) renderPubsList();
+    archive.open = true;
+    syncYear();
+    yearSelect.focus({preventScroll:true});
+    archive.scrollIntoView({block:'start'});
+  }));
+
+  function syncPublishers() {
+    $$('.research-publisher-pills .research-chip').forEach(b => {
+      const selected = b.dataset.pub === activeResearchPublisher;
+      b.classList.toggle('active', selected);
+      b.setAttribute('aria-pressed', String(selected));
+    });
+  }
 
   $$('.research-publisher-pills .research-chip').forEach(btn => {
     btn.addEventListener('click', () => {
       activeResearchPublisher = btn.dataset.pub;
-      $$('.research-publisher-pills .research-chip').forEach(b => {
-        const selected = b.dataset.pub === activeResearchPublisher;
-        b.classList.toggle('active', selected);
-        b.setAttribute('aria-pressed', String(selected));
-      });
+      syncPublishers();
       renderPubsList();
     });
   });

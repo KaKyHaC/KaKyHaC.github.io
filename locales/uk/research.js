@@ -1,5 +1,18 @@
 /** Research & Publications — Ukrainian */
 export default {
+  "timeline": {
+    "book": "Монографія",
+    "patent": "Патент",
+    "thesisTopic": "Структурна стеганографія · ХНУРЕ",
+    "patentTopic": "Стиснення відео",
+    "bookTopic": "Структурно-комбінаторне кодування",
+    "images": "Обробка зображень",
+    "total": "Публікацій",
+    "browse": "Оберіть рік для перегляду",
+    "explore": "Усі публікації ({n})",
+    "close": "Закрити архів",
+    "journals": "Журнали"
+  },
   "academic_profiles": {
     "Scopus": "https://www.scopus.com/authid/detail.uri?authorId=57193610360",
     "ORCID": "https://orcid.org/0000-0002-7074-9864",

@@ -109,43 +109,6 @@ body:has(#preview[open]) { overflow:hidden; }
   .tenure-team { font-size:11px; gap:4px; }
 }
 
-/* Publication history */
-.activity {
-  display:grid; grid-template-columns:repeat(13,minmax(0,1fr)); gap:6px;
-  margin:20px 0 26px; padding:16px 0 0;
-  background:repeating-linear-gradient(0deg,var(--line) 0 1px, transparent 1px 32px);
-}
-.activity button {
-  display:flex; flex-direction:column; justify-content:end; align-items:center; position:relative;
-  height:178px; background:none; padding:0; border:0; color:var(--muted); cursor:pointer;
-}
-.activity button:disabled { cursor:default; }
-.activity span {
-  height:calc(var(--share) * .7); min-height:2px; width:min(72%,44px); position:relative;
-  border-radius:5px 5px 0 0; background:color-mix(in srgb,var(--muted) 55%,var(--surface)); transition:background .2s;
-}
-.activity b { position:absolute; top:-24px; left:0; width:100%; font:600 13px ui-monospace,monospace; }
-.activity small { font-size:12px; margin-top:10px; }
-.activity button:is(:hover,[aria-pressed=true]) span { background:var(--accent); }
-.activity button:is(:hover,[aria-pressed=true]) { color:var(--accent-copy); }
-.activity button[aria-pressed=true] small { text-decoration:underline; text-underline-offset:4px; }
-.flagship-patent { background:linear-gradient(145deg,#38bdf813,transparent 68%),var(--surface); }
-.patent-print {
-  display:grid; gap:4px; margin-bottom:18px; padding:14px 16px;
-  border:1px dashed #38bdf87a; border-radius:10px; font:13px ui-monospace,monospace;
-  background:repeating-linear-gradient(115deg,transparent 0 6px,#38bdf811 6px 7px);
-}
-.patent-print strong { font-size:clamp(20px,2vw,28px); letter-spacing:.035em; }
-.patent-print span { color:var(--muted); }
-.research-award-card { position:relative; padding-left:92px; overflow:hidden; }
-.research-award-card::before {
-  content:'✦'; position:absolute; top:24px; left:22px; width:46px; height:46px;
-  display:grid; place-items:center; border:3px double var(--accent-copy); border-radius:50%;
-  color:var(--accent-copy); font-size:26px; background:rgba(var(--accent-rgb),.08);
-}
-.research-award-card:first-child { background:linear-gradient(140deg,rgba(var(--accent-rgb),.09),transparent),var(--surface); }
-.research-award-year { font:700 20px ui-monospace,monospace; }
-.research-award-title { font-size:18px; line-height:1.35; }
 .edu-title { font:800 clamp(22px,2vw,32px)/1.15 Manrope,sans-serif; }
 .edu-card .edu-back { border:5px double color-mix(in srgb,var(--accent-copy) 46%,var(--line)); padding:24px 22px 56px; }
 .edu-back-title { font:600 21px/1.25 Georgia,serif; letter-spacing:-.02em; }
@@ -162,13 +125,6 @@ body:has(#preview[open]) { overflow:hidden; }
 .contact #contact-copy { max-width:54ch; font-size:17px; min-height:3.3em; }
 .copy-address { min-height:52px; }
 @media(max-width:720px){
-  .activity { gap:3px; }
-  .activity button { height:158px; }
-  .activity small { font:10px monospace; writing-mode:vertical-rl; transform:rotate(180deg); }
-  .activity b { font-size:10px; }
-  .research-award-card { padding:18px; }
-  .research-award-card::before { display:none; }
-  .research-award-year { font-size:15px; }
   .contact .reprise { width:76%; top:0; right:-28%; opacity:.35; }
   .intent button { min-height:38px; font-size:13px; }
   .copy-address { width:100%; }
@@ -176,7 +132,6 @@ body:has(#preview[open]) { overflow:hidden; }
 .contact .reprise { left:52%; right:auto; width:65%; }
 #preview > img[src*="ai_quotas"] { object-fit:contain; background:#1e1e1e; }
 @media(max-width:720px) { .contact .reprise { left:64%; width:68%; } }
-.activity-caption { font-size:13px; color:var(--muted); margin:24px 0 0; }
 @media(max-height:550px){.project-toolbar{position:relative;top:auto}}
 @media(prefers-reduced-motion:no-preference){
   #preview[open] { animation:arrive .25s ease-out; }

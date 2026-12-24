@@ -1,5 +1,18 @@
 /** Research & Publications data — English */
 export default {
+  "timeline": {
+    "book": "Monograph",
+    "patent": "Patent",
+    "thesisTopic": "Structural steganography · NURE",
+    "patentTopic": "Video compression",
+    "bookTopic": "Structural and combinatorial coding",
+    "images": "Image processing",
+    "total": "Publications",
+    "browse": "Select a year to browse",
+    "explore": "Explore all {n} publications",
+    "close": "Close archive",
+    "journals": "Journal"
+  },
   "academic_profiles": {
     "Scopus": "https://www.scopus.com/authid/detail.uri?authorId=57193610360",
     "ORCID": "https://orcid.org/0000-0002-7074-9864",
