@@ -214,8 +214,8 @@ export default {
                 color: 'var(--domain-android)',
                 rgb: 'var(--domain-android-rgb)',
                 icon: 'fas fa-rocket',
-                metric: 'завантажень шести застосунків',
-                metricLabel: 'Власні продукти в Google Play',
+                metric: '25 000+',
+                metricLabel: 'завантажень 6 застосунків',
                 title: 'Продуктовий цикл & Інді-масштаб',
                 points: [
                     {

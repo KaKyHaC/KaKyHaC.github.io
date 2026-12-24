@@ -278,6 +278,9 @@ html { scroll-padding-top: 80px; }
 .front-flip-hint { min-height: 32px; text-align: left; }
 .ledger-expand-icon { font-size: 12px; }
 .profile-note-index { opacity: 1; }
+.profile-note-product .profile-note-metric-group { align-items: center; row-gap: 6px; }
+.profile-note-product .profile-note-metric { white-space: nowrap; }
+.profile-note-product .profile-note-metric-label { flex: 1 1 145px; line-height: 1.35; text-wrap: balance; }
 .profile-note-back { overflow-y: auto; }
 [data-theme=light] .profile-note-scope .profile-note-face { --card-color: #805200; }
 [data-theme=light] .profile-note-agentic .profile-note-face { --card-color: #155e75; }

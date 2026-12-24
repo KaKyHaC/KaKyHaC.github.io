@@ -214,8 +214,8 @@ export default {
                 color: 'var(--domain-android)',
                 rgb: 'var(--domain-android-rgb)',
                 icon: 'fas fa-rocket',
-                metric: 'downloads across 6 apps',
-                metricLabel: 'Publishing my own products',
+                metric: '25,000+',
+                metricLabel: 'downloads across 6 apps',
                 title: 'Product Ownership & Indie Scale',
                 points: [
                     {
