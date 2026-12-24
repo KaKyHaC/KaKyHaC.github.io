@@ -109,6 +109,15 @@ body:has(#preview[open]) { overflow:hidden; }
   .tenure-team { font-size:11px; gap:4px; }
 }
 
+#contact { overflow-anchor:none; }
+#contact.contact-sticky {
+  min-height:calc(100svh - var(--contact-top) + var(--contact-travel));
+}
+.contact-sticky .contact {
+  position:sticky;
+  top:var(--contact-top);
+}
+.contact .reprise path { animation:none; stroke-dasharray:none; }
 .contact {
   position:relative; isolation:isolate; display:grid;
   grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); column-gap:6%;
