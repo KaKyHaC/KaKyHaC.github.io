@@ -140,7 +140,7 @@ function renderAgenticIllustration(b, color, rgb) {
   <div class="profile-back-visual profile-visual-agentic">
     <div class="visual-header">
       <span class="visual-title"><i class="fas fa-network-wired" aria-hidden="true"></i> ${safe(lbl.title || 'Parallel Swarm Topology & Quality Gate')}</span>
-      <span class="visual-live-tag"><span class="live-dot live-agent"></span> 4x PARALLEL</span>
+      <span class="visual-live-tag"><span class="live-dot live-agent"></span> 4 ${getLang() === 'uk' ? 'ЗАВДАННЯ' : 'TASKS'}</span>
     </div>
     <div class="visual-svg-wrap">
       <svg viewBox="0 0 430 124" fill="none" xmlns="http://www.w3.org/2000/svg" class="blueprint-svg swarm-svg">
@@ -187,14 +187,14 @@ function renderAgenticIllustration(b, color, rgb) {
           <rect width="128" height="48" rx="8" fill="rgba(34, 197, 94, 0.16)" stroke="#22c55e" stroke-width="2"/>
           <rect x="8" y="6" width="112" height="18" rx="4" fill="rgba(34, 197, 94, 0.25)" stroke="#22c55e" stroke-width="1"/>
           <text x="64" y="18" font-size="8.8" fill="#4ade80" font-weight="900" text-anchor="middle" font-family="monospace">AST &amp; TDD GATE</text>
-          <text x="64" y="37" font-size="9.5" fill="#86efac" font-weight="800" text-anchor="middle" font-family="monospace">✓ 100% VERIFIED</text>
+          <text x="64" y="37" font-size="9.5" fill="#86efac" font-weight="800" text-anchor="middle" font-family="monospace">CODE REVIEW</text>
         </g>
       </svg>
     </div>
     <div class="visual-chips">
-      <span class="blueprint-chip verified"><i class="fas fa-check-double"></i> ${safe(lbl.verified || '100% Verified · 0 Drift')}</span>
-      <span class="blueprint-chip"><i class="fas fa-bolt"></i> 8x Velocity</span>
-      <span class="blueprint-chip"><i class="fas fa-shield-alt"></i> Zero Hallucinations</span>
+      <span class="blueprint-chip verified"><i class="fas fa-check-double"></i> ${safe(lbl.verified || 'Code review')}</span>
+      <span class="blueprint-chip"><i class="fas fa-bolt"></i> CI/CD</span>
+      <span class="blueprint-chip"><i class="fas fa-shield-alt"></i> AST · TDD</span>
     </div>
   </div>`;
 }

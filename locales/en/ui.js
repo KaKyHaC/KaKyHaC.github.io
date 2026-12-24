@@ -68,43 +68,43 @@ export default {
                 rgb: 'var(--accent-rgb)',
                 icon: 'fas fa-sitemap',
                 metric: '9+',
-                metricLabel: 'years of systems architecture',
-                title: 'End-to-End Enterprise Software Architecture',
+                metricLabel: 'years building software',
+                title: 'Architecture across platforms',
                 points: [
                     {
-                        lead: 'Omnichannel Platforms',
-                        text: 'Architecting fluid multi-platform frontends across Android (Jetpack Compose), iOS, Desktop (Compose Multiplatform), and modern web with deterministic MVI state.'
+                        lead: 'Client applications',
+                        text: 'I use Jetpack Compose on Android, Compose Multiplatform for shared interfaces and MVI to make state changes predictable.'
                     },
                     {
-                        lead: 'Shared Core & Reusable SDKs',
-                        text: 'Engineering single-source-of-truth business logic with Kotlin Multiplatform and C++, cutting development budgets by up to 40% and eliminating platform logic drift.'
+                        lead: 'Shared code',
+                        text: 'I put shared business rules in Kotlin Multiplatform modules and performance-sensitive code in C++ libraries.'
                     },
                     {
-                        lead: 'Cloud, Data Sync & IoT',
-                        text: 'Building high-load serverless APIs, offline-first local databases (Room/SQLite), and telemetry bridges for connected hardware (ESP32/BLE).'
+                        lead: 'Data and devices',
+                        text: 'I connect ESP32 and BLE devices to cloud APIs and use Room and SQLite for offline access.'
                     },
                     {
-                        lead: 'Enterprise Reliability & Velocity',
-                        text: 'Enforcing zero crashes, automated CI/CD verification gates, and fast feature turnaround for high-growth digital products.'
+                        lead: 'Release quality',
+                        text: 'I automate builds and tests in CI/CD and investigate crashes after release.'
                     }
                 ],
                 tags: ['Enterprise Architecture', 'Mobile · Desktop · Web', 'KMP & SDK Core', 'Cloud & IoT'],
                 back: {
-                    badge: 'ENTERPRISE PRODUCT TOPOLOGY',
+                    badge: 'SYSTEM ARCHITECTURE',
                     flipLabel: '3D Ecosystem',
                     flipAria: 'Flip card to view 360-degree software and product ecosystem architecture',
-                    frontHint: '3D Map: Mobile, Desktop, Web, Shared SDK & Cloud Backend',
+                    frontHint: 'Explore the client, SDK and cloud layers',
                     icon: 'fas fa-network-wired',
-                    title: '360° Digital Product Architecture',
+                    title: 'From device to cloud',
                     subtitle: 'From user-facing clients and shared SDK engines to scalable cloud services and IoT',
                     callouts: [
                         {
                             lead: 'Single Source of Truth (KMP & C++)',
-                            text: 'Up to 40% development savings and guaranteed behavioral parity across iOS, Android, Desktop, and Web.'
+                            text: 'I estimate potential savings of up to 40% when several clients can reuse the same business logic. The actual share depends on the platform-specific work.'
                         },
                         {
                             lead: 'Offline-First Resilience',
-                            text: 'Instant UI responsiveness with SQLite/Room local caching and background sync with zero data loss.'
+                            text: 'The interface reads from SQLite or Room while background jobs synchronize pending changes.'
                         },
                         {
                             lead: 'End-to-End Scalability',
@@ -161,49 +161,49 @@ export default {
                 color: 'var(--domain-iot)',
                 rgb: 'var(--domain-iot-rgb)',
                 icon: 'fas fa-robot',
-                metric: '8x',
-                metricLabel: 'velocity via parallel swarms',
-                title: 'Agentic AI & Swarm Orchestration',
+                metric: '4',
+                metricLabel: 'parallel tasks',
+                title: 'Leading AI-assisted development',
                 points: [
                     {
-                        lead: 'Autonomous Swarm Leadership',
-                        text: 'Directing autonomous coding agent swarms (Antigravity, Gemini, Claude, Codex) with explicit architectural guardrails and zero-drift directives.'
+                        lead: 'Delegation',
+                        text: 'I split a change into independent tasks and set ownership boundaries for Codex, Claude, Gemini and Antigravity.'
                     },
                     {
-                        lead: 'Spec-Driven Engineering',
-                        text: 'Formulating formal technical specifications, strict type contracts, and comprehensive acceptance criteria before executing code generation.'
+                        lead: 'Before implementation',
+                        text: 'I define API contracts, failure cases and acceptance criteria before generating code.'
                     },
                     {
-                        lead: 'Zero-Trust Verification Loops',
-                        text: 'Enforcing automated AST/linter validations, contract test suites, and strict human-in-the-loop gates to eliminate hallucinations completely.'
+                        lead: 'Review',
+                        text: 'I check proposed changes against the specification, run static analysis and contract tests, and review the final diff myself.'
                     }
                 ],
-                tags: ['Autonomous Swarms', 'Spec-Driven Dev', 'Zero-Trust TDD'],
+                tags: ['Codex · Claude · Gemini', 'AST', 'TDD', 'CI/CD'],
                 back: {
-                    badge: 'PARALLEL SWARM PIPELINE',
-                    flipLabel: '3D Swarm',
-                    flipAria: 'Flip card to view parallel agentic swarm workflow',
-                    frontHint: '3D Topology: 4x Parallel Swarm & Quality Gate',
+                    badge: 'ENGINEERING WORKFLOW',
+                    flipLabel: 'Workflow',
+                    flipAria: 'View the parallel workflow',
+                    frontHint: 'See how I review parallel changes',
                     icon: 'fas fa-network-wired',
-                    title: 'Parallel Multi-Agent Swarm Orchestration',
-                    subtitle: 'Orchestrator dispatches 4 parallel worker agents directly into an AST & TDD quality gate',
+                    title: 'One specification, four workstreams',
+                    subtitle: 'Implementation, tests, AST analysis and continuous integration feed into one review.',
                     callouts: [
                         {
-                            lead: 'Contract Decomposition',
-                            text: 'Strict type contracts and formal acceptance specs prior to codegen.'
+                            lead: 'Task boundaries',
+                            text: 'Each task has a type contract and acceptance criteria.'
                         },
                         {
-                            lead: '4x Parallel Swarm',
-                            text: 'Simultaneous code, test suites, AST linting, and CI pipelines.'
+                            lead: 'Parallel execution',
+                            text: 'My 8× speed estimate applies to parallel tasks only. It does not predict delivery time for a whole product.'
                         },
                         {
-                            lead: 'Zero-Hallucination Gate',
-                            text: '100% test pass on verification loops with zero drift.'
+                            lead: 'Human review',
+                            text: 'I review test failures, edge cases and architectural changes before merging.'
                         }
                     ],
                     diagramLabels: {
-                        title: 'Parallel Swarm Topology & Quality Gate',
-                        verified: '100% Verified · 0 Drift'
+                        title: 'Parallel checks',
+                        verified: 'Code review'
                     }
                 }
             },
@@ -214,8 +214,8 @@ export default {
                 color: 'var(--domain-android)',
                 rgb: 'var(--domain-android-rgb)',
                 icon: 'fas fa-rocket',
-                metric: '25k+',
-                metricLabel: 'downloads · 6 published apps',
+                metric: 'downloads across 6 apps',
+                metricLabel: 'Publishing my own products',
                 title: 'Product Ownership & Indie Scale',
                 points: [
                     {
@@ -311,23 +311,23 @@ export default {
                 icon: 'fas fa-microscope',
                 metric: 'PhD',
                 metricLabel: '1 patent · 68 peer-reviewed pubs',
-                title: 'Applied Research & Deep Tech',
+                title: 'Applied research and teaching',
                 points: [
                     {
-                        lead: 'Academic Status & Teaching',
-                        text: 'PhD in Electronic Communications (NURE, 2025). Associate Professor at the Department of Combating Cybercrime (KhNUIA), lecturing on cybersecurity.'
+                        lead: 'Teaching',
+                        text: 'I earned my PhD at NURE in 2025 and teach cybersecurity as an associate professor at KhNUIA.'
                     },
                     {
-                        lead: 'Patented Video Compression',
-                        text: 'Inventor of a patented non-equilibrium positional video stream coding method optimized for severe bandwidth constraints and noisy tactical links.'
+                        lead: 'Video compression',
+                        text: 'I co-authored Ukrainian utility model patent UA 144599 for a method of coding video streams.'
                     },
                     {
-                        lead: 'Scopus Publications',
-                        text: 'Published 68+ academic papers, including Q3 Scopus-indexed research on combinatorial data compression, cryptographic resilience, and streaming protocols.'
+                        lead: 'Publications',
+                        text: 'The archive includes 68 publications on data compression, information security and streaming protocols, including articles in Scopus Q3 journals.'
                     },
                     {
-                        lead: 'State Honors & Recognition',
-                        text: 'Awarded the prestigious Cabinet of Ministers of Ukraine Scholarship for Young Scientists (2025) for exceptional contributions to applied defense tech.'
+                        lead: 'Recognition',
+                        text: 'In 2025 I received a Cabinet of Ministers of Ukraine scholarship for young scientists.'
                     }
                 ],
                 tags: ['PhD in Telecom', 'Positional Video Patent', 'Scopus Q3', 'Cybercrime Dept'],
@@ -338,7 +338,7 @@ export default {
                     frontHint: '3D Radar: LibPolyCodec performance and reliability benchmark',
                     icon: 'fas fa-certificate',
                     title: 'LibPolyCodec vs. Standard Codecs',
-                    subtitle: 'High-performance C++20 engine for low-bandwidth streaming and UAV avionics',
+                    subtitle: 'Project measurements for specific configurations. Performance varies with the processor, data and memory policy.',
                     callouts: [
                         {
                             lead: 'SIMD Hardware Acceleration',
@@ -395,11 +395,23 @@ export default {
         testing_and_debugging: 'Testing & Profiling',
         monetization_analytics_and_devops: 'DevOps & Product Growth',
         systems_and_cpp: 'Systems & C++20',
-        modern_web_and_edge: 'Modern Web & Edge (AI)',
+        modern_web_and_edge: 'Modern Web & Edge',
         iot_and_embedded: 'IoT & Embedded',
         cybersecurity_and_research: 'Cybersecurity & R&D',
         inferred_game_dev_and_publishing: 'Game Dev & Publishing',
         ai_orchestration_and_agentic_engineering: 'AI Orchestration & Agents',
+    },
+    expertise: {
+        shortSearch: 'Search',
+        projectLabel: 'Project', previousProject: 'Previous project', nextProject: 'Next project',
+        stack: 'Project stack', used: 'Related skills', open: 'Open case study',
+        lineHelp: 'Expand a category or select an icon to explore a skill.',
+        bySkill: 'By technology', byProject: 'By project', selectProject: 'Select project',
+        search: 'Search skills or projects', filter: 'Engineering disciplines', all: 'All',
+        skills: 'Skills', groups: 'Categories', projects: 'Projects', related: 'Related projects',
+        empty: 'No matches with these filters.', reset: 'Clear filters', close: 'Close',
+        nearby: 'Related skills', about: 'Technology overview', ble: 'BLE integration at CHI Software',
+        example: 'Example: a streaming app can share subscription checks and use native players for playback.'
     },
     skillsGroups: {
         core: 'Core & Leadership',

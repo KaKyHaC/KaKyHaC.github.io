@@ -1,5 +1,7 @@
 import './style.css';
 import './portfolio.css';
+import './explore.css';
+import './expertise.css';
 import { loadNamespace, getLang, setLang } from './i18n/index.js';
 import { $, $$ } from './utils/dom.js';
 import { trackSocialClick } from './analytics.js';
@@ -9,6 +11,7 @@ import { observeReveals } from './modules/reveals.js';
 import { initCvModal } from './modules/cv-modal.js';
 import { initNavigation } from './modules/navigation.js';
 import { initTheme } from './modules/theme.js';
+import { renderContact } from './sections/contact.js';
 import { renderProfile } from './sections/profile.js';
 import { renderDirections } from './sections/directions.js';
 import {
@@ -17,11 +20,11 @@ import {
   renderProjects,
   syncUrl,
   setActiveDomain,
-  setActiveCompany,
+  resetFacets,
   setSearchQuery
 } from './sections/projects.js';
 import { renderExperience, renderTimelineIntro } from './sections/experience.js';
-import { renderSkills } from './sections/skills.js';
+import { renderSkillMap } from './sections/skill-map.js';
 import { renderResearch } from './sections/research.js';
 import { renderEducation } from './sections/education.js';
 
@@ -46,12 +49,14 @@ async function renderAll() {
 
   const renderers = [
     ['copy', () => applyCopy()],
+    ['contact', renderContact],
     ['profile', () => data.ui && renderProfile(data.ui)],
     ['directions', () => renderDirections()],
     ['projects', () => renderProjects()],
     ['experience', () => data.experience && renderExperience(data.experience)],
     ['timeline intro', () => data.experience && renderTimelineIntro(data.experience)],
-    ['skills', () => data.skills && data.skillsDetails && data.ui && renderSkills(data.skills, data.skillsDetails, data.ui)],
+    ['skills', () => data.skills && data.skillsDetails && data.ui &&
+      renderSkillMap(data.skillsDetails, data.skills.skills_profile.categories, data.ui.skills, data.ui.expertise)],
     ['research', () => data.research && renderResearch(data.research)],
     ['education', () => data.education && renderEducation(data.education)]
   ];
@@ -82,7 +87,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   $('#clear-filter-btn')?.addEventListener('click', () => {
-    setActiveCompany(null);
+    resetFacets();
     setSearchQuery('');
     const input = $('#project-search');
     if (input) input.value = '';
@@ -92,18 +97,37 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   $$('.social-links a').forEach(a => a.addEventListener('click', () => trackSocialClick(a.title.toLowerCase())));
-  $('.dialog-close')?.addEventListener('click', () => $('#skill-dialog')?.close());
+  $('#skill-dialog .dialog-close')?.addEventListener('click', () => $('#skill-dialog')?.close());
   $('#skill-dialog')?.addEventListener('click', e => {
     if (e.target === $('#skill-dialog')) $('#skill-dialog')?.close();
   });
 
   await renderAll();
 
-  const saved = Number(sessionStorage.getItem('portfolioScroll'));
-  if (saved) {
-    sessionStorage.removeItem('portfolioScroll');
-    requestAnimationFrame(() => scrollTo(0, saved));
-  } else if (location.hash) {
+  function restoreCatalogue() {
+    const { portfolioReturn, ...state } = history.state || {};
+    if (!portfolioReturn) return false;
+    history.replaceState(state, '');
+    requestAnimationFrame(() => {
+      if (portfolioReturn.skills) {
+        const selector = portfolioReturn.skills.name ? '#tech-panel a' : '.expert-results a';
+        const link = $$(selector).find(a => a.href === portfolioReturn.href);
+        scrollTo({ top: portfolioReturn.y, behavior: 'instant' });
+        link?.focus({preventScroll:true});
+        link?.scrollIntoView({block:'nearest', behavior:'instant'});
+        return;
+      }
+      const card = $$('.project-card').find(a => a.href === portfolioReturn.href);
+      const control = portfolioReturn.preview ? card?.parentElement.querySelector('.quick') : card;
+      scrollTo({ top: portfolioReturn.y, behavior: 'instant' });
+      control?.focus({ preventScroll: true });
+    });
+    return true;
+  }
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) restoreCatalogue();
+  });
+  if (!restoreCatalogue() && location.hash) {
     const target = document.getElementById(location.hash.slice(1));
     if (target) {
       requestAnimationFrame(() => {

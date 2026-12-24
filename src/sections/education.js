@@ -50,8 +50,9 @@ export function renderEducation(data) {
       honours && `<span class="edu-badge"><i class="fas fa-award" aria-hidden="true"></i>${c.educationHonours}</span>`,
       d.research_focus && `<span class="edu-badge"><i class="fas fa-flask" aria-hidden="true"></i>${c.educationDegreeBadge}</span>`
     ].filter(Boolean).join('');
+    const duration = Number(d.end_year) - Number(d.start_year);
     const front = `
-      <span class="edu-date">${safe(d.start_year)} — ${safe(d.end_year)}<span class="edu-dur">${Number(d.end_year) - Number(d.start_year)} ${c.educationYears}</span></span>
+      <span class="edu-date">${safe(d.start_year)} — ${safe(d.end_year)}<span class="edu-dur">${duration} ${duration === 1 && document.documentElement.lang === 'en' ? 'yr' : c.educationYears}</span></span>
       <span class="edu-title">${title}</span>
       <span class="edu-specialty">${safe(d.specialty)}</span>
       ${d.educational_program ? `<span class="edu-program"><b>${c.educationProgram}</b>${safe(d.educational_program)}</span>` : ''}

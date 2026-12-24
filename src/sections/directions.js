@@ -2,7 +2,7 @@ import { $, $$, safe } from '../utils/dom.js';
 import { copy } from '../modules/copy.js';
 import { getLang } from '../i18n/index.js';
 import { DOMAIN_META, DOMAIN_ORDER } from '../project-data.js';
-import { getProjects, setActiveCompany, syncUrl } from './projects.js';
+import { getProjects, syncUrl } from './projects.js';
 import { getActiveDomain, setGlobalDomain, subscribeDomain } from '../modules/domain.js';
 
 // Shared 32-unit grid for the eight catalogue controls.
@@ -61,7 +61,6 @@ export function renderDirections() {
     const btn = event.target.closest('button');
     if (!btn) return;
     if (!btn.dataset.domain) return showArchitecture();
-    setActiveCompany(null);
     setGlobalDomain(btn.dataset.domain, { source: 'projects' });
     syncUrl();
   };

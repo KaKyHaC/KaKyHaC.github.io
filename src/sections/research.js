@@ -38,14 +38,15 @@ export function renderResearch(data) {
   const allPubs = data.publications || [];
   const awards = data.awards_and_honors || [];
 
-  const recentYears = ['2026', '2025', '2024', '2023', '2022', '2021'];
+  const first = Math.min(...allPubs.map(p => p.year));
+  const latest = Math.max(...allPubs.map(p => p.year));
+  const activity = Array.from({length: latest-first+1},(_,i)=>({
+    year: first+i, count: allPubs.filter(p=>Number(p.year)===first+i).length
+  }));
+  const peak = Math.max(1,...activity.map(item=>item.count));
+  const recentYears = activity.filter(item=>item.year>2020).map(item=>String(item.year)).reverse();
   const olderPubsCount = allPubs.filter(p => p.year <= 2020).length;
   const yearChips = [
-    ...recentYears.map(yr => ({
-      id: yr,
-      label: yr,
-      count: allPubs.filter(p => String(p.year) === yr).length
-    })),
     {
       id: '2014-2020',
       label: '2014–2020',
@@ -225,7 +226,7 @@ export function renderResearch(data) {
         <span><i class="fas fa-graduation-cap"></i> <strong>PhD</strong> 2025</span>
         <span><i class="fas fa-certificate"></i> <strong>1</strong> ${uk ? 'Патент' : 'Patent'}</span>
         <span><i class="fas fa-book"></i> <strong>1</strong> ${uk ? 'Монографія' : 'Monograph'}</span>
-        <span><i class="fas fa-file-alt"></i> <strong>68</strong> ${uk ? 'Публікацій' : 'Publications'}</span>
+        <span><i class="fas fa-file-alt"></i> <strong>${allPubs.length}</strong> ${uk ? 'Публікацій' : 'Publications'}</span>
       </div>
     </div>
     <div class="research-flagships-grid">
@@ -238,6 +239,9 @@ export function renderResearch(data) {
         <p class="flagship-institution"><i class="fas fa-university" aria-hidden="true"></i> ${safe(diss.institution)}</p>
         <p class="flagship-specialty">${safe(diss.specialty)}</p>
         <p class="flagship-desc">${safe(diss.description)}</p>
+        <div class="flagship-project-link">
+          <a href="/projects/image-compression/" class="skills-project-tag">${uk?'Споріднений проєкт · Обробка зображень':'Related work · Image processing'} ↗</a>
+        </div>
       </article>
 
       <article class="flagship-card flagship-patent reveal">
@@ -245,8 +249,10 @@ export function renderResearch(data) {
           <div class="flagship-icon"><i class="fas fa-award" aria-hidden="true"></i></div>
           <span class="flagship-badge">${safe(rl.patentBadge || 'Utility Model Patent')} · ${patent.year || ''}</span>
         </div>
+        <div class="patent-print"><strong>${safe(patent.patent_number)}</strong>
+          <span>${safe(patent.issue_date)} · ${safe(patent.bulletin)}</span></div>
         <h3 class="flagship-title">${safe(patent.title)}</h3>
-        <p class="flagship-patent-num"><i class="fas fa-stamp" aria-hidden="true"></i> <strong>${safe(patent.patent_number)}</strong> (${safe(patent.issue_date)})</p>
+        <p class="flagship-authors">${safe(patent.authors.join(', '))}</p>
         <p class="flagship-desc">${safe(patent.description)}</p>
         <div class="flagship-project-link">
           <a href="/projects/libpolycodec/" class="skills-project-tag">
@@ -267,6 +273,22 @@ export function renderResearch(data) {
       </article>
     </div>
 
+    ${awards.length ? `
+    <div class="research-awards-block reveal">
+      <span class="eyebrow">${safe(rl.awardsTitle || 'Academic Honors & Activities')}</span>
+      <div class="research-awards-grid">
+        ${awards.map(a => `
+          <div class="research-award-card">
+            <div class="research-award-top">
+              <span class="research-award-role"><i class="fas fa-medal"></i> ${safe(a.role)}</span>
+              <span class="research-award-year">${a.year || ''}</span>
+            </div>
+            <h4 class="research-award-title">${safe(a.title)}</h4>
+            ${a.description ? `<p class="research-award-desc">${safe(a.description)}</p>` : ''}
+          </div>
+        `).join('')}
+      </div>
+    </div>` : ''}
     <div class="research-archive-block reveal">
       <div class="research-archive-header">
         <div>
@@ -279,6 +301,12 @@ export function renderResearch(data) {
         </div>
       </div>
 
+      <p class="activity-caption">${uk?'Оберіть рік, щоб переглянути публікації':'Select a year to browse publications'}</p>
+      <div class="activity" role="group" aria-label="${uk?'Публікації за роками':'Publications by year'}">
+        ${activity.map(({year,count})=>`<button type="button" data-year="${year}" aria-pressed="${activeResearchYear === String(year)}"
+          style="--share:${100*count/peak}%" ${count?'':'disabled'}>
+          <span><b>${count}</b></span><small>${year}</small></button>`).join('')}
+      </div>
       <div class="research-toolbar">
         <label class="research-search">
           <i class="fas fa-search" aria-hidden="true"></i>
@@ -305,22 +333,7 @@ export function renderResearch(data) {
       <div id="research-pubs-list" class="research-pubs-list" aria-live="polite"></div>
     </div>
 
-    ${awards.length ? `
-    <div class="research-awards-block reveal">
-      <span class="eyebrow">${safe(rl.awardsTitle || 'Academic Honors & Activities')}</span>
-      <div class="research-awards-grid">
-        ${awards.map(a => `
-          <div class="research-award-card">
-            <div class="research-award-top">
-              <span class="research-award-role"><i class="fas fa-medal"></i> ${safe(a.role)}</span>
-              <span class="research-award-year">${a.year || ''}</span>
-            </div>
-            <h4 class="research-award-title">${safe(a.title)}</h4>
-            ${a.description ? `<p class="research-award-desc">${safe(a.description)}</p>` : ''}
-          </div>
-        `).join('')}
-      </div>
-    </div>` : ''}
+
   `;
 
   renderPubsList();
@@ -333,10 +346,10 @@ export function renderResearch(data) {
     });
   }
 
-  $$('.research-years-pills .research-chip').forEach(btn => {
+  $$('.research-years-pills .research-chip, .activity button').forEach(btn => {
     btn.addEventListener('click', () => {
       activeResearchYear = btn.dataset.year;
-      $$('.research-years-pills .research-chip').forEach(b => {
+      $$('.research-years-pills .research-chip, .activity button').forEach(b => {
         const selected = b.dataset.year === activeResearchYear;
         b.classList.toggle('active', selected);
         b.setAttribute('aria-pressed', String(selected));

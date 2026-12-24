@@ -1,4 +1,7 @@
 import './project.css';
+import './case-art.css';
+import { companyName, caseArt, teamKey } from './cases.js';
+import { caseMedia, decisionPanel, bindDecisions } from './sections/case-art.js';
 import { loadNamespace, getLang, setLang } from './i18n/index.js';
 import { DOMAIN_META, enrichProject, projectUrl } from './project-data.js';
 import { trackProjectLinkClick, trackProjectView, trackThemeSwitch } from './analytics.js';
@@ -143,8 +146,9 @@ async function render() {
 
   const next = all[(all.indexOf(p) + 1) % all.length];
   const links = externalLinks(p, l);
+  const apps = teamKey(p) === 'Dimalina' ? all.filter(item => teamKey(item) === 'Dimalina') : [];
   $('#project-root').innerHTML = `
-    <article class="project-page">
+    <article class="project-page" style="--case:${caseArt(p).color}">
       <header class="project-hero">
         <div class="project-overview">
           <div class="project-domains">
@@ -153,15 +157,14 @@ async function render() {
           <h1>${safe(p.title)}</h1>
           <p class="project-lead">${safe(p.summary || p.description)}</p>
         </div>
-        <div class="project-media" data-id="${p.id}">
-          ${p.banner ? `<img src="/${p.banner}" alt="" fetchpriority="high">` : `<div class="fallback" style="background:${p.imageColor}">${safe(p.title)}</div>`}
-        </div>
+        ${caseMedia(p,uk)}
+        ${decisionPanel(p,uk)}
         <div class="project-facts">
           <div class="project-fact"><span>${l.role}</span><strong>${safe(p.role)}</strong></div>
           <div class="project-fact"><span>${l.period}</span><strong>${safe(p.date)}</strong></div>
           <div class="project-fact">
             <span>${uk ? 'Команда' : 'Team'}</span>
-            <strong>${p.company === 'Solo Project' && uk ? 'Власний проєкт' : safe(p.company)}</strong>
+            <strong>${safe(companyName(p,uk))}</strong>
           </div>
         </div>
       </header>
@@ -179,13 +182,18 @@ async function render() {
             <h2>${l.context}</h2>
             <p>${safe(p.description)}</p>
           </section>
-          <section class="project-section">
-            <p class="eyebrow">02</p>
-            <h2>${l.work}</h2>
+          <details class="project-section all-decisions">
+            <summary>${l.work} · ${p.tasks.length}</summary>
             <ul>${p.tasks.map(t => `<li>${safe(t)}</li>`).join('')}</ul>
-          </section>
+          </details>
         </div>
       </div>
+      ${apps.length ? `<nav class="app-family" aria-label="Dimalina Studio">
+        <h2>Dimalina Studio</h2>
+        <div>${apps.map(app=>`<a href="${projectUrl(app)}" ${app.id===p.id?'aria-current="page"':''}>
+          <img src="/${app.icon}" loading="lazy" alt="">${safe(app.title)}
+        </a>`).join('')}</div>
+      </nav>` : ''}
       <aside class="project-next">
         <a href="${projectUrl(next)}">
           <div><p class="eyebrow">${l.next}</p><h2>${safe(next.title)} ↗</h2></div>
@@ -195,6 +203,7 @@ async function render() {
     </article>
   `;
 
+  bindDecisions(p);
   $$('[data-external]').forEach(a => a.addEventListener('click', () => trackProjectLinkClick(p.title, a.href)));
 
   updateScrollState();

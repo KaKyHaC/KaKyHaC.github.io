@@ -62,7 +62,7 @@ export default [
     "skill": "Spec-Driven Prompting",
     "category": "ai_orchestration_and_agentic_engineering",
     "description": "Software engineering practice of defining machine-readable, unambiguous technical specifications and interface contracts for AI agents.",
-    "usage": "Formulating atomic task scopes, architectural interfaces, and invariant constraints before delegating execution to eliminate drift and hallucinations."
+    "usage": "Formulating atomic task scopes, architectural interfaces, and invariant constraints before delegating execution to catch deviations from the specification."
   },
   {
     "skill": "Tech Lead Code Verification",
@@ -296,7 +296,7 @@ export default [
     "skill": "Redux",
     "category": "architecture_and_design",
     "description": "A unidirectional data flow architecture featuring a single source of truth (the Store).",
-    "usage": "Included in your profile as one of your mastered approaches for managing highly complex application states."
+    "usage": "I use a single store to trace how actions change the state of an application."
   },
   {
     "skill": "SOLID",

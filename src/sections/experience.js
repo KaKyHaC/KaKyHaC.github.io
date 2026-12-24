@@ -1,6 +1,9 @@
-import { $, $$, safe } from '../utils/dom.js';
+import { $, safe } from '../utils/dom.js';
 import { copy } from '../modules/copy.js';
 import { getLang } from '../i18n/index.js';
+import { getProjects, team } from './projects.js';
+import { teamKey } from '../cases.js';
+import { projectUrl } from '../project-data.js';
 import { getCompanyConfig } from '../companies.js';
 
 export const toMonthIndex = value => {
@@ -33,9 +36,6 @@ export function renderTimelineIntro(experience) {
 export function renderExperience(data) {
   const c = copy();
   const uk = getLang() === 'uk';
-  const labels = uk
-    ? { time: 'Час', present: 'Зараз', hint: 'Оберіть смугу, щоб переглянути роль і період', details: 'Деталі кар’єрних етапів' }
-    : { time: 'Time', present: 'Present', hint: 'Select a bar to view its role and period', details: 'Career chapter details' };
 
   const now = new Date();
   const currentMonth = now.getFullYear() * 12 + now.getMonth();
@@ -52,37 +52,37 @@ export function renderExperience(data) {
   const plotted = entries.filter(item => item.start !== null && item.endBoundary !== null);
   const firstMonth = Math.min(...plotted.map(item => item.start));
   const lastBoundary = Math.max(currentBoundary, ...plotted.map(item => item.endBoundary));
-  const range = Math.max(1, lastBoundary - firstMonth);
+
   const laneOrder = ['DᎥᗰᗩᒪᎥᑎᗩ', 'IT Co.', 'Nitrix', 'CHI', 'MEGOGO', 'MITI', 'KhNUIA'];
   plotted.sort((a, b) => laneOrder.indexOf(a.company.shortName) - laneOrder.indexOf(b.company.shortName));
 
   const firstYear = Math.floor(firstMonth / 12);
   const lastYear = Math.floor((lastBoundary - 1) / 12);
-  const ticks = [];
-  for (let year = lastYear; year >= firstYear; year--) {
-    const boundary = year === firstYear ? firstMonth : year * 12;
-    if (boundary > lastBoundary) continue;
-    const top = (lastBoundary - boundary) / range * 100;
-    const minor = year !== firstYear && year !== lastYear && (year - firstYear) % 2 !== 0;
-    ticks.push({ year, top, minor });
-  }
-
-  const barLabel = item => `${item.exp.company_name}, ${item.exp.role}, ${item.exp.start_date} — ${item.exp.end_date}`;
-  const bars = plotted.map(item => {
-    const top = (lastBoundary - item.endBoundary) / range * 100;
-    const height = (item.endBoundary - item.start) / range * 100;
-    return `
-      <div class="career-lane" style="--company-color:${safe(item.company.color || 'var(--accent)')}">
-        <button type="button" class="career-bar${item.exp.is_current ? ' is-current' : ''}" data-experience-index="${item.index}" style="--bar-top:${top.toFixed(3)}%;--bar-height:${height.toFixed(3)}%" aria-label="${safe(barLabel(item))}">
-          <span class="career-bar-core"></span>
-          <span class="career-bar-end" aria-hidden="true"></span>
-        </button>
+  const start = firstYear * 12;
+  const span = (lastYear + 1) * 12 - start;
+  const years = Array.from({length: span/12}, (_,i)=>firstYear+i);
+  const related = exp => getProjects().filter(p=>teamKey(p) === team(exp.company_name));
+  const expanded = new Set(Array.from(document.querySelectorAll('.career-row[open]'), row => row.dataset.index));
+  const bars = plotted.map(({exp,company,index,start:from,endBoundary}) => {
+    const name = company.shortName === 'DᎥᗰᗩᒪᎥᑎᗩ' ? 'Dimalina' : company.shortName;
+    const work = related(exp);
+    return `<details class="career-row" data-company-key="${safe(exp.company_name)}" data-index="${index}" style="--company-color:${company.color}" ${expanded.has(String(index))?'open':''}>
+      <summary class="tenure" data-experience-index="${index}">
+        <span class="tenure-team">${companyMark(company)}${safe(name)}</span>
+        <span class="tenure-scale"><i style="left:${(from-start)/span*100}%;width:${(endBoundary-from)/span*100}%"></i></span>
+        <span class="tenure-date">${safe(exp.start_date)} – ${safe(exp.end_date)}</span>
+        <span class="tenure-arrow" aria-hidden="true"></span>
+      </summary>
+      <div class="career-role">
+        <h3>${safe(exp.role)} <span>· ${safe(exp.company_name)}</span></h3>
+        <ul>${exp.tasks.map(t => `<li>${safe(t)}</li>`).join('')}</ul>
+        <div class="work-links">${work.length ? work.map(p =>
+          `<a href="${projectUrl(p)}" data-project="${safe(p.title)}">${safe(p.title)} ↗</a>`).join('') +
+          `<button data-company="${safe(exp.company_name)}">${safe(c.companyProjects)} →</button>` :
+          `<a href="#research">${safe(c.nav.research)} ↓</a>`}</div>
       </div>
-    `;
+    </details>`;
   }).join('');
-
-  const axisTicks = ticks.map(tick => `<span class="career-axis-tick${tick.minor ? ' is-minor' : ''}" style="--tick-top:${tick.top.toFixed(3)}%">${tick.year}</span>`).join('');
-  const gridTicks = ticks.map(tick => `<span class="career-grid-line${tick.minor ? ' is-minor' : ''}" style="--tick-top:${tick.top.toFixed(3)}%"></span>`).join('');
 
   const strip = $('#approach-strip');
   if (strip) {
@@ -102,81 +102,9 @@ export function renderExperience(data) {
 
   const chart = $('#career-chart');
   if (chart) {
-    chart.innerHTML = `
-      <section class="career-visual reveal" aria-label="${uk ? 'Візуальна кар’єрна хронологія' : 'Visual career timeline'}">
-        <div class="career-chart-grid">
-          <div class="career-axis" aria-hidden="true"><strong>${labels.present}</strong>${axisTicks}</div>
-          <div class="career-plot">
-            <span class="career-now-line"></span>
-            ${gridTicks}
-            <div class="career-lanes" style="--lane-count:${plotted.length}">${bars}</div>
-          </div>
-        </div>
-        <div id="career-readout" class="career-readout" aria-live="polite">
-          <i class="fas fa-arrow-up" aria-hidden="true"></i><span>${labels.hint}</span>
-        </div>
-      </section>
-    `;
+    chart.innerHTML = `<div class="gantt" style="--years:${years.length}">
+      <div class="years" aria-hidden="true">${years.map(y=>`<span>${y}</span>`).join('')}</div>
+      ${bars}
+    </div>`;
   }
-
-  const detailsLabel = $('#career-details-label');
-  if (detailsLabel) detailsLabel.textContent = labels.details;
-
-  const timeline = $('#experience-timeline');
-  if (timeline) {
-    timeline.innerHTML = data.map((exp, index) => {
-      const company = getCompanyConfig(exp.company_name);
-      const period = `${exp.start_date} — ${exp.end_date}`;
-      return `
-        <details class="experience-item reveal" data-experience-index="${index}" style="--company-color:${safe(company.color || 'var(--accent)')}">
-          <summary class="experience-summary">
-            <span class="experience-logo">${companyMark(company)}</span>
-            <span class="experience-position">
-              <span class="experience-company">${safe(exp.company_name)}${exp.is_current ? `<span class="current-badge">${c.current}</span>` : ''}</span>
-              <span class="experience-role">${safe(exp.role)}</span>
-              <span class="sr-only">${safe(period)}</span>
-            </span>
-            <i class="fas fa-chevron-down experience-chevron"></i>
-          </summary>
-          <div class="experience-body">
-            <p class="experience-period">${safe(period)}</p>
-            <ul>${(exp.tasks || []).map(t => `<li>${safe(t)}</li>`).join('')}</ul>
-            <button class="company-projects" data-company="${safe(exp.company_name)}">${c.companyProjects} →</button>
-          </div>
-        </details>
-      `;
-    }).join('');
-  }
-
-  const setActive = index => {
-    const item = entries.find(entry => entry.index === Number(index));
-    if (!item) return;
-    $$('[data-experience-index]').forEach(node => node.classList.toggle('is-active', Number(node.dataset.experienceIndex) === item.index));
-    const readout = $('#career-readout');
-    if (readout) {
-      readout.innerHTML = `<span class="career-readout-swatch" style="--company-color:${safe(item.company.color || 'var(--accent)')}"></span><strong>${safe(item.exp.company_name)}</strong><span>${safe(item.exp.role)}</span><small>${safe(item.exp.start_date)} — ${safe(item.exp.end_date)}</small>`;
-    }
-  };
-
-  $$('.career-bar').forEach(trigger => {
-    trigger.addEventListener('mouseenter', () => setActive(trigger.dataset.experienceIndex));
-    trigger.addEventListener('focus', () => setActive(trigger.dataset.experienceIndex));
-    trigger.addEventListener('click', () => {
-      const item = $(`.experience-item[data-experience-index="${trigger.dataset.experienceIndex}"]`);
-      setActive(trigger.dataset.experienceIndex);
-      if (item) {
-        item.open = true;
-        item.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
-      }
-    });
-  });
-
-  $$('.experience-item').forEach(item => {
-    const activate = () => setActive(item.dataset.experienceIndex);
-    item.addEventListener('mouseenter', activate);
-    item.querySelector('summary')?.addEventListener('focus', activate);
-    item.addEventListener('toggle', () => {
-      if (item.open) activate();
-    });
-  });
 }

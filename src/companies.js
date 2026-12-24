@@ -71,3 +71,8 @@ export const getCompanyConfig = (companyName) => {
         cssVar: '#FFFFFF'
     };
 };
+
+export function teamLogo(team) {
+    const key = team === 'Dimalina' ? 'DᎥᗰᗩᒪᎥᑎᗩ' : team;
+    return getCompanyConfig(key).logoImg;
+}

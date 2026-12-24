@@ -24,10 +24,10 @@ export const COPY = {
     sections: {
       projects: ['Engineering portfolio', 'Projects'],
       experience: ['Experience & approach', 'Career & leadership', 'I led Android development at CHI Software, worked on streaming at MEGOGO and published my own apps through Dimalina Studio.'],
-      skills: ['Competencies', 'Technical skills', 'Select a competency to see its practical use and the projects where it appears.'],
+      skills: ['Competencies', 'Engineering expertise', 'Choose a skill to explore how I use it.'],
       research: ['Applied science', 'Research & patents'],
       education: ['Academic background', 'Education'],
-      contact: ['Let’s work together', 'A team role, a product idea or a research challenge?', 'Tell me what you are building and what makes it difficult. I will be glad to discuss where my experience can help.']
+      contact: ['Let’s work together', 'Let’s build something exceptional.', 'Tell me what you are building and what makes it difficult. I will be glad to discuss where my experience can help.']
     },
     filters: {
       all: 'All',
@@ -114,10 +114,10 @@ export const COPY = {
     sections: {
       projects: ['Інженерне портфоліо', 'Проєкти'],
       experience: ['Досвід і підхід', 'Кар’єра та лідерство', 'Керував Android-розробкою у CHI Software, працював над стримінгом у MEGOGO та публікував власні застосунки в Dimalina Studio.'],
-      skills: ['Компетенції', 'Технічні навички', 'Оберіть компетенцію, щоб побачити практичне застосування та пов’язані проєкти.'],
+      skills: ['Компетенції', 'Інженерні навички', 'Оберіть навичку, щоб побачити, як я її застосовую.'],
       research: ['Прикладна наука', 'Дослідження й патенти'],
       education: ['Академічний шлях', 'Освіта'],
-      contact: ['Поговорімо про співпрацю', 'Роль у команді, продуктова ідея чи дослідницький виклик?', 'Розкажіть, що ви створюєте і в чому складність. Обговоримо, як мій досвід може допомогти.']
+      contact: ['Поговорімо про співпрацю', 'Створімо щось особливе.', 'Розкажіть, що ви створюєте і в чому складність. Обговоримо, як мій досвід може допомогти.']
     },
     filters: {
       all: 'Усі',
