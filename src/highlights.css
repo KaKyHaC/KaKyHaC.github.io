@@ -90,3 +90,39 @@
   .career-axis time { left:min(var(--cursor),100% - 12px); font-size:11px; padding-inline:6px }
   .career-periods .tenure-date { position:relative; z-index:1; width:fit-content; background:var(--bg-soft) }
 }
+
+/* Hero proof points share the portrait ribbon's scroll interval. */
+.hero-sticky > .hero-pin { position:sticky; top:var(--hero-inset) }
+.hero-sticky::after { content:""; display:block; height:var(--hero-travel) }
+/* Keep each progress track inside its column, clear of the dividers. */
+.hero-sticky .evidence {
+  --proof-gap:clamp(24px, 4vw, 68px);
+  column-gap:var(--proof-gap);
+  padding-block:24px;
+}
+.hero-sticky .evidence a {
+  align-content:start;
+  position:relative;
+  padding:0 0 14px;
+  border:0;
+}
+.hero-sticky .evidence a + a::before {
+  content:""; position:absolute; inset-block:4px 14px;
+  left:calc(var(--proof-gap) / -2); width:1px; background:var(--line);
+}
+.hero-sticky .evidence a::after {
+  content:""; position:absolute; inset:auto 0 0; height:2px; border-radius:2px;
+  background:linear-gradient(var(--accent-copy) 0 0) left / var(--proof-fill,0%) 100% no-repeat var(--line);
+  transition:background-size .12s ease-out;
+}
+@media(max-width:768px) {
+  .hero-sticky .evidence { --proof-gap:24px; padding-block:16px; row-gap:16px }
+  .hero-sticky .evidence a { padding-bottom:10px }
+  .hero-sticky .evidence a:nth-child(odd)::before { display:none }
+}
+.evidence a:is(.proof-active,:focus-visible,:hover) strong { color:var(--accent-copy) }
+.evidence a:is(.proof-active,:focus-visible,:hover) small { color:var(--text) }
+@media(prefers-reduced-motion:no-preference) {
+  .evidence :is(strong,small) { transition:color .2s }
+  .evidence .proof-active i { transform:translateY(-3px) scale(1.1) }
+}

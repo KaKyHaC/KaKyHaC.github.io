@@ -74,8 +74,51 @@ export function connectRibbon(svg, motion, signal) {
 export function initHeroRibbon(svg) {
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const rotate = connectRibbon(svg, motion);
-  const sync = () => rotate(2 * Math.min(1, Math.max(0, scrollY / innerHeight)));
+  const hero = svg.closest('#about');
+  const pin = hero.querySelector('.hero-pin');
+  const evidence = pin.querySelector('.evidence');
+  const links = [...evidence.querySelectorAll('a')];
+  const header = document.querySelector('.masthead');
+  let inset, travel, active, lastProgress;
+
+  function sync() {
+    const offset = inset - hero.getBoundingClientRect().top;
+    const progress = travel ? Math.max(0, Math.min(1, offset/travel)) : 0;
+    const step = progress * links.length;
+    if (progress !== lastProgress) {
+      links.forEach((link,i) => {
+        const fill = Math.max(0, Math.min(1, step-i));
+        link.style.setProperty('--proof-fill', fill*100+'%');
+      });
+      lastProgress = progress;
+    }
+    const index = Math.min(links.length-1, Math.floor(step));
+    const next = travel && offset >= -1 && offset <= travel+1 ? links[index] : null;
+    if (next !== active) {
+      active?.classList.remove('proof-active');
+      active = next;
+      active?.classList.add('proof-active');
+    }
+    rotate(progress + Math.min(1, Math.max(0, scrollY / innerHeight)));
+  }
+
+  function measure() {
+    // Let a tall portrait scroll up far enough to expose every metric first.
+    const bottom = evidence.getBoundingClientRect().bottom - pin.getBoundingClientRect().top;
+    inset = Math.min(header.offsetHeight, Math.floor(innerHeight-bottom-12));
+    travel = motion.matches && innerHeight-header.offsetHeight > evidence.offsetHeight+100
+      ? Math.min(420, Math.round(innerHeight*.48)) : 0;
+    hero.style.setProperty('--hero-inset',inset+'px');
+    hero.style.setProperty('--hero-travel',travel+'px');
+    hero.classList.toggle('hero-sticky',!!travel);
+    sync();
+  }
+
+  const resize = new ResizeObserver(measure);
+  resize.observe(pin);
+  resize.observe(header);
   window.addEventListener('scroll', sync, {passive:true});
-  window.addEventListener('resize', sync);
-  sync();
+  window.addEventListener('resize', measure);
+  motion.addEventListener('change', measure);
+  measure();
 }
