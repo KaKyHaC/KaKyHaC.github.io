@@ -132,18 +132,32 @@
         <p class="eyebrow" id="projects-kicker"></p>
         <h2 id="projects-title"></h2>
       </header>
-      <div id="directions"><div id="directions-grid" class="directions-grid"></div></div>
-      <div class="project-toolbar">
-        <button id="refine" aria-expanded="false" aria-controls="facets"><i class="fas fa-sliders-h" aria-hidden="true"></i><span></span></button>
-        <label class="project-search"><i class="fas fa-search" aria-hidden="true"></i><span class="sr-only" id="search-label"></span><input id="project-search" type="search" autocomplete="off"></label>
-        <div class="toolbar-meta"><span id="project-count" aria-live="polite"></span><button id="clear-filter-btn" class="clear-filter hidden"><i class="fas fa-times" aria-hidden="true"></i><span></span></button></div>
-        <div class="view-switch">
-          <button id="grid-view" aria-pressed="true"><i class="fas fa-th-large" aria-hidden="true"></i></button>
-          <button id="list-view" aria-pressed="false"><i class="fas fa-list" aria-hidden="true"></i></button>
+      <div id="catalogue">
+        <div id="catalogue-pin">
+          <div class="catalogue-controls">
+            <div id="directions"><div id="directions-grid" class="directions-grid"></div></div>
+            <div class="project-toolbar">
+              <button id="refine" aria-expanded="false" aria-controls="facets"><i class="fas fa-sliders-h" aria-hidden="true"></i><span></span></button>
+              <label class="project-search"><i class="fas fa-search" aria-hidden="true"></i><span class="sr-only" id="search-label"></span><input id="project-search" type="search" autocomplete="off"></label>
+              <div class="toolbar-meta"><span id="project-count" aria-live="polite"></span><button id="clear-filter-btn" class="clear-filter hidden"><i class="fas fa-times" aria-hidden="true"></i><span></span></button></div>
+              <div class="view-switch">
+                <button id="gallery-view" aria-pressed="false"><i class="fas fa-columns" aria-hidden="true"></i></button>
+                <button id="grid-view" aria-pressed="true"><i class="fas fa-th-large" aria-hidden="true"></i></button>
+                <button id="list-view" aria-pressed="false"><i class="fas fa-list" aria-hidden="true"></i></button>
+              </div>
+              <div id="facets" hidden></div>
+            </div>
+          </div>
+          <div id="projects-container" class="projects-grid"></div>
+          <div id="gallery-nav" hidden>
+            <span id="gallery-range"></span>
+            <button id="gallery-prev" type="button" aria-controls="projects-container">←</button>
+            <div id="gallery-track"></div>
+            <button id="gallery-next" type="button" aria-controls="projects-container">→</button>
+            <a href="#experience" id="gallery-skip"></a>
+          </div>
         </div>
-        <div id="facets" hidden></div>
       </div>
-      <div id="projects-container" class="projects-grid"></div>
     </section>
     <section id="experience" class="section-block"><header class="section-heading reveal"><p class="eyebrow" id="experience-kicker">Experience</p><h2 id="experience-title">From problem framing to long-term support.</h2><p id="experience-intro">Commercial work, independent products, technical leadership and teaching form one continuous engineering practice.</p></header>
       <div id="timeline-intro" class="timeline-intro reveal"></div><div class="career-layout"><div id="career-chart"></div></div>

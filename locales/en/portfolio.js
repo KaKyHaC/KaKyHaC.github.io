@@ -1,4 +1,5 @@
 export default {
+  gallery: 'Gallery view', previous: 'Previous project', next: 'Next project', skipProjects: 'Skip to experience',
   first: 'Dmytro', last: 'Barannik',
   kicker: 'Senior / Staff Software Engineer · Tech Lead',
   lead: 'I lead teams and build software for streaming apps, medical websites, LoRa sensor networks and C++ compression libraries.',

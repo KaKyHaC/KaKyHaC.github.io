@@ -177,8 +177,14 @@ export function applyCopy() {
   $('.skip-link').textContent = c.hero.skip;
   $('#menu-toggle').setAttribute('aria-label', c.hero.menu);
   $('#navigation').setAttribute('aria-label', c.hero.menu);
-  $('#grid-view').setAttribute('aria-label', c.hero.grid);
-  $('#list-view').setAttribute('aria-label', c.hero.list);
+  for (const mode of ['gallery','grid','list']) {
+    const button = $('#' + mode + '-view');
+    button.title = c.hero[mode];
+    button.setAttribute('aria-label', button.title);
+  }
+  $('#gallery-prev').setAttribute('aria-label',c.hero.previous);
+  $('#gallery-next').setAttribute('aria-label',c.hero.next);
+  $('#gallery-skip').textContent = c.hero.skipProjects + ' ↓';
   $('#search-label').textContent = c.filters.search;
   $('#skill-dialog button').setAttribute('aria-label', c.hero.close);
   Object.entries(c.nav).forEach(([k, v]) => {

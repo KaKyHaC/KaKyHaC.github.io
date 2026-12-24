@@ -16,6 +16,7 @@ import { renderApproach } from './sections/profile.js';
 import { renderDirections } from './sections/directions.js';
 import {
   initProjectsState,
+  restoreGallery,
   setProjects,
   renderProjects,
   syncUrl,
@@ -102,10 +103,21 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   await renderAll();
 
-  function restoreCatalogue() {
+  function restoreCatalogue(cached = false) {
     const { portfolioReturn, ...state } = history.state || {};
     if (!portfolioReturn) return false;
-    history.replaceState(state, '');
+    // A cached document may reload immediately after pageshow (e.g. Vite reconnecting).
+    // Keep the return position through that reload, until the next interaction.
+    if (cached && portfolioReturn.gallery) {
+      const controller = new AbortController();
+      const consume = () => {
+        controller.abort();
+        if (history.state?.portfolioReturn?.href === portfolioReturn.href) history.replaceState(state, '');
+      };
+      for (const type of ['pointerdown','keydown','wheel']) {
+        window.addEventListener(type, consume, {signal:controller.signal, passive:true});
+      }
+    } else history.replaceState(state, '');
     requestAnimationFrame(() => {
       if (portfolioReturn.skills) {
         const selector = portfolioReturn.skills.name ? '#tech-panel a' : '.expert-results a';
@@ -115,6 +127,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         link?.scrollIntoView({block:'nearest', behavior:'instant'});
         return;
       }
+      restoreGallery(portfolioReturn.gallery);
       const card = $$('.project-card').find(a => a.href === portfolioReturn.href);
       const control = portfolioReturn.preview ? card?.parentElement.querySelector('.quick') : card;
       scrollTo({ top: portfolioReturn.y, behavior: 'instant' });
@@ -123,7 +136,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     return true;
   }
   window.addEventListener('pageshow', event => {
-    if (event.persisted) restoreCatalogue();
+    if (event.persisted) restoreCatalogue(true);
   });
   if (!restoreCatalogue() && location.hash) {
     const target = document.getElementById(location.hash.slice(1));

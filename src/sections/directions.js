@@ -42,6 +42,7 @@ export function renderDirections() {
   const grid = $('#directions-grid');
   const keys = [...DOMAIN_ORDER];
   keys.splice(2, 0, 'kmp');
+  const short = {kmp:'KMP', web:'Web', embedded:'C++', research:'R&D'};
   grid.innerHTML = keys.map(key => {
     const all = key === 'all';
     const count = projects.filter(p => all || p.domains.includes(key)).length;
@@ -50,10 +51,12 @@ export function renderDirections() {
     const detail = overview ? c.hero.architecture : c.filters.found(count);
     return `<button type="button" class="discipline domain-${key}"
       ${overview ? 'aria-haspopup="dialog"' : `data-domain="${key}"`}
-      title="${safe(c.directionText[key] || c.sections.projects[1])}">
+      aria-label="${safe(label)} · ${safe(detail)}"
+      title="${safe(label)} · ${safe(c.directionText[key] || detail)}">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="${symbols[key]}"/></svg>
-      <span>${label}</span>
-      <small>${detail} ${overview ? '↗' : ''}</small>
+      <span class="domain-name">${safe(key === 'kmp' ? short.kmp : label)}</span>
+      <span class="domain-short">${safe(short[key] || label)}</span>
+      <small>${overview ? '↗' : count}</small>
     </button>`;
   }).join('');
   selectDomain(getActiveDomain());

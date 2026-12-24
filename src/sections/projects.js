@@ -7,7 +7,9 @@ import { trackProjectView } from '../analytics.js';
 import { DOMAIN_META, DOMAIN_ORDER, projectUrl } from '../project-data.js';
 import { observeReveals } from '../modules/reveals.js';
 import { getActiveDomain, setGlobalDomain, subscribeDomain, initDomain } from '../modules/domain.js';
+import { initGallery } from './project-gallery.js';
 
+let gallery;
 let projects = [];
 let activeCompany = null;
 let searchQuery = '';
@@ -104,7 +106,7 @@ export function initProjectsState() {
         name: panel?.dataset.name, origin: panel?.dataset.origin
       } : null;
       history.replaceState({ ...history.state, portfolioReturn: {
-        skills,
+        skills, gallery: link.closest('#projects-container,#preview') ? gallery.snapshot() : null,
         y: scrollY, href: link.href, preview: !!link.closest('#preview')
       } }, '');
       sessionStorage.setItem('portfolioFilters', JSON.stringify({
@@ -138,17 +140,7 @@ export function initProjectsState() {
   $('#preview').onclick = e => {
     if (e.target === $('#preview')) e.target.close();
   };
-  const container = $('#projects-container');
-  const setView = mode => {
-    container.classList.toggle('compact', mode === 'list');
-    for (const view of ['list', 'grid']) {
-      $('#' + view + '-view').setAttribute('aria-pressed', String(view === mode));
-    }
-    localStorage.setItem('projectView', mode);
-  };
-  $('#list-view').addEventListener('click', () => setView('list'));
-  $('#grid-view').addEventListener('click', () => setView('grid'));
-  setView(localStorage.getItem('projectView') === 'list' ? 'list' : 'grid');
+  gallery = initGallery();
 
   document.addEventListener('click', event => {
     const company = event.target.closest('button[data-company]');
@@ -160,6 +152,10 @@ export function initProjectsState() {
     syncUrl();
     $('#projects').scrollIntoView();
   });
+}
+
+export function restoreGallery(state) {
+  gallery.restore(state);
 }
 
 export function setProjects(list) {
@@ -239,8 +235,8 @@ export function renderProjects() {
   const before = new Map($$('.case-shell').map(el=>[el.dataset.id,el.getBoundingClientRect()]));
   const toolbar = $('.project-toolbar');
   if (container.getBoundingClientRect().top < toolbar.getBoundingClientRect().bottom - 12 &&
-      document.activeElement?.closest('.project-toolbar')) {
-    toolbar.scrollIntoView({behavior:'instant'});
+      document.activeElement?.closest('.catalogue-controls')) {
+    $('#catalogue').scrollIntoView({behavior:'instant'});
   }
   container.innerHTML = list.length ? list.map(p => {
     const logo = teamLogo(teamKey(p)) || p.icon;
@@ -275,7 +271,8 @@ export function renderProjects() {
     trackProjectView(a.dataset.project);
   }));
 
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && before.size) {
+  gallery.update(list);
+  if (!gallery.active && !matchMedia('(prefers-reduced-motion: reduce)').matches && before.size) {
     $$('.case-shell').forEach(el => {
       const old = before.get(el.dataset.id);
       const next = el.getBoundingClientRect();
