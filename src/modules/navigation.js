@@ -46,10 +46,4 @@ export function initNavigation() {
   new ResizeObserver(update).observe(document.body);
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
-
-  // A family of Bézier curves evokes a radio signal across the portrait.
-  $('.signal').innerHTML = Array.from({ length: 36 }, (_, i) =>
-    `<path d="M0 ${120+i} C160 ${-80+7*i} 260 ${310-6*i} 420 ${153+i}
-      S655 ${-40+6*i} 800 ${106-2*i}"/>`
-  ).join('');
 }

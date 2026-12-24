@@ -9,6 +9,7 @@ import { enrichProject } from './project-data.js';
 import { applyCopy } from './modules/copy.js';
 import { observeReveals } from './modules/reveals.js';
 import { initCvModal } from './modules/cv-modal.js';
+import { initHeroRibbon } from './modules/ribbon.js';
 import { initNavigation } from './modules/navigation.js';
 import { initTheme } from './modules/theme.js';
 import { renderContact } from './sections/contact.js';
@@ -74,6 +75,7 @@ async function renderAll() {
 document.addEventListener('DOMContentLoaded', async () => {
   initProjectsState();
   initNavigation();
+  initHeroRibbon($('.portrait .signal'));
   initTheme();
   initCvModal();
 
