@@ -12,7 +12,7 @@ import { initCvModal } from './modules/cv-modal.js';
 import { initNavigation } from './modules/navigation.js';
 import { initTheme } from './modules/theme.js';
 import { renderContact } from './sections/contact.js';
-import { renderProfile } from './sections/profile.js';
+import { renderApproach } from './sections/profile.js';
 import { renderDirections } from './sections/directions.js';
 import {
   initProjectsState,
@@ -49,7 +49,7 @@ async function renderAll() {
   const renderers = [
     ['copy', () => applyCopy()],
     ['contact', renderContact],
-    ['profile', () => data.ui && renderProfile(data.ui)],
+    ['approach', () => data.ui && renderApproach(data.ui.approach)],
     ['directions', () => renderDirections()],
     ['projects', () => renderProjects()],
     ['experience', () => data.experience && renderExperience(data.experience)],

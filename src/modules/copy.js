@@ -15,6 +15,7 @@ export const COPY = {
       directions: 'Directions',
       projects: 'Projects',
       experience: 'Experience',
+      approach: 'Approach',
       skills: 'Skills',
       research: 'Research & Education',
       contact: 'Contact'
@@ -22,7 +23,8 @@ export const COPY = {
     hero: enPortfolio,
     sections: {
       projects: ['Engineering portfolio', 'Projects'],
-      experience: ['Experience & approach', 'Career & leadership', 'I led Android development at CHI Software, worked on streaming at MEGOGO and published my own apps through Dimalina Studio.'],
+      approach: ['Engineering approach', 'How I engineer'],
+      experience: ['Experience', 'Career & leadership', 'I led Android development at CHI Software, worked on streaming at MEGOGO and published my own apps through Dimalina Studio.'],
       skills: ['Competencies', 'Engineering expertise', 'Choose a skill to explore how I use it.'],
       research: ['Applied science', 'Research & Education'],
       contact: ['Let’s work together', 'Let’s build something exceptional.', 'Tell me what you are building and what makes it difficult. I will be glad to discuss where my experience can help.']
@@ -43,13 +45,6 @@ export const COPY = {
       embedded: 'Native libraries, hardware integration, and resource-constrained systems.',
       research: 'Applied algorithms, publications, patents, grants and technical competitions.'
     },
-    approach: [
-      { num: '01', title: 'Understand', icon: 'fas fa-compass' },
-      { num: '02', title: 'Design', icon: 'fas fa-sitemap' },
-      { num: '03', title: 'Build', icon: 'fas fa-code' },
-      { num: '04', title: 'Verify', icon: 'fas fa-shield-alt' },
-      { num: '05', title: 'Support', icon: 'fas fa-sync-alt' }
-    ],
     project: 'View project',
     companyProjects: 'Related projects',
     skillProjects: 'Related projects',
@@ -95,6 +90,7 @@ export const COPY = {
       directions: 'Напрями',
       projects: 'Проєкти',
       experience: 'Досвід',
+      approach: 'Підхід',
       skills: 'Компетенції',
       research: 'Дослідження та освіта',
       contact: 'Контакти'
@@ -102,7 +98,8 @@ export const COPY = {
     hero: ukPortfolio,
     sections: {
       projects: ['Інженерне портфоліо', 'Проєкти'],
-      experience: ['Досвід і підхід', 'Кар’єра та лідерство', 'Керував Android-розробкою у CHI Software, працював над стримінгом у MEGOGO та публікував власні застосунки в Dimalina Studio.'],
+      approach: ['Інженерний підхід', 'Як я працюю'],
+      experience: ['Досвід', 'Кар’єра та лідерство', 'Керував Android-розробкою у CHI Software, працював над стримінгом у MEGOGO та публікував власні застосунки в Dimalina Studio.'],
       skills: ['Компетенції', 'Інженерні навички', 'Оберіть навичку, щоб побачити, як я її застосовую.'],
       research: ['Прикладна наука', 'Дослідження та освіта'],
       contact: ['Поговорімо про співпрацю', 'Створімо щось особливе.', 'Розкажіть, що ви створюєте і в чому складність. Обговоримо, як мій досвід може допомогти.']
@@ -123,13 +120,6 @@ export const COPY = {
       embedded: 'Нативні бібліотеки, інтеграція з апаратним забезпеченням та системи з обмеженими ресурсами.',
       research: 'Прикладні алгоритми, публікації, патенти, гранти й технічні конкурси.'
     },
-    approach: [
-      { num: '01', title: 'Зрозуміти', icon: 'fas fa-compass' },
-      { num: '02', title: 'Спроєктувати', icon: 'fas fa-sitemap' },
-      { num: '03', title: 'Створити', icon: 'fas fa-code' },
-      { num: '04', title: 'Перевірити', icon: 'fas fa-shield-alt' },
-      { num: '05', title: 'Підтримувати', icon: 'fas fa-sync-alt' }
-    ],
     project: 'Відкрити проєкт',
     companyProjects: 'Пов’язані проєкти',
     skillProjects: 'Пов’язані проєкти',
@@ -215,7 +205,7 @@ export function applyCopy() {
   
   $('#hero-cv').innerHTML = c.hero.cv + ' <i class="fas fa-download" aria-hidden="true"></i>';
 
-  ['projects', 'experience', 'skills', 'research'].forEach(section => {
+  ['projects', 'experience', 'approach', 'skills', 'research'].forEach(section => {
     const values = c.sections[section];
     if (!values) return;
     const kicker = $(`#${section}-kicker`);

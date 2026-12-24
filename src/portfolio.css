@@ -272,22 +272,10 @@ html { scroll-padding-top: 80px; }
 .career-layout { margin-bottom: 56px; }
 .timeline-intro { align-items: center; gap: 12px; }
 .timeline-intro .eyebrow { color: var(--accent-copy); }
-.front-flip-hint, .ledger-expand-icon {
+.ledger-expand-icon {
   cursor: pointer; background: none; border: none; padding: 0; font: inherit;
 }
-.front-flip-hint { min-height: 32px; text-align: left; }
 .ledger-expand-icon { font-size: 12px; }
-.profile-note-index { opacity: 1; }
-.profile-note-product .profile-note-metric-group { align-items: center; row-gap: 6px; }
-.profile-note-product .profile-note-metric { white-space: nowrap; }
-.profile-note-product .profile-note-metric-label { flex: 1 1 145px; line-height: 1.35; text-wrap: balance; }
-.profile-note-back { overflow-y: auto; }
-[data-theme=light] .profile-note-scope .profile-note-face { --card-color: #805200; }
-[data-theme=light] .profile-note-agentic .profile-note-face { --card-color: #155e75; }
-[data-theme=light] .profile-note-product .profile-note-face { --card-color: #056047; }
-[data-theme=light] .profile-note-research .profile-note-face { --card-color: #9f1239; }
-[data-theme=light] .profile-note:hover .profile-note-front-footer { color: var(--text); }
-[data-theme=light] .profile-back-action-btn:hover { color: white; }
 [data-theme=light] .pub-badge-journal { color: #6032a8; }
 [data-theme=light] .pub-badge-springer { color: #804400; }
 [data-theme=light] .pub-badge-ieee, [data-theme=light] .cv-card-badge.staff { color: #075985; }

@@ -57,329 +57,266 @@ export default {
         title3: 'Дослідження та академічна діяльність',
         research1: '<strong>Академічний статус:</strong> Кандидат наук за спеціальністю «Електронні комунікації та радіотехніка» (НУРЕ, 2025). Доцент кафедри протидії кіберзлочинності Харківського національного університету внутрішніх справ (ХНУВС).',
         research2: '<strong>Досягнення:</strong> Власник патенту на метод нерівноважного позиційного кодування для зменшення інтенсивності відеопотоку. Автор наукових публікацій у виданнях Scopus (Q3). Стипендіат Кабінету Міністрів України для молодих вчених (2025).',
-        bento: [
+    },
+    approach: {
+        "details": "Технічні деталі",
+        "choose": "Оберіть етап",
+        "scenes": [
             {
-                kind: 'scope',
-                index: '01',
-                isWide: true,
-                color: 'var(--accent)',
-                rgb: 'var(--accent-rgb)',
-                icon: 'fas fa-sitemap',
-                metric: '9+',
-                metricLabel: 'років у розробці',
-                title: 'Архітектура для різних платформ',
-                points: [
+                "kind": "scope",
+                "tab": "Архітектура",
+                "title": "Межі відповідальності",
+                "steps": [
                     {
-                        lead: 'Клієнтські застосунки',
-                        text: 'Використовую Jetpack Compose на Android, Compose Multiplatform для спільних інтерфейсів і MVI для передбачуваних змін стану.'
+                        "label": "Інтерфейс",
+                        "text": "Інтерфейс передає намір користувача сценарію і відображає результат. Наприклад, екран відтворення показує стан завантаження, не керуючи мережею."
                     },
                     {
-                        lead: 'Спільний код',
-                        text: 'Спільні бізнес-правила виношу в модулі Kotlin Multiplatform, а критичні для швидкодії обчислення в бібліотеки C++.'
+                        "label": "Сценарії",
+                        "text": "Сценарій запуску відео перевіряє умови відтворення й запитує потік через порт. Контракт порту належить цьому шару."
                     },
                     {
-                        lead: 'Дані та пристрої',
-                        text: 'Підключаю пристрої ESP32 та BLE до хмарних API. Для роботи без мережі використовую Room і SQLite.'
+                        "label": "Домен",
+                        "text": "Правила доступу до відео залежать від підписки та строку її дії. Їх можна перевірити звичайними тестами без програвача, мережі чи бази даних."
                     },
                     {
-                        lead: 'Якість релізів',
-                        text: 'Автоматизую збірку й тести в CI/CD та аналізую збої після релізу.'
+                        "label": "Інфраструктура",
+                        "text": "Адаптер реалізує порт застосунку й отримує дані через HTTP або з кешу. У тестах його замінюю локальною реалізацією."
                     }
                 ],
-                tags: ['Enterprise Architecture', 'Mobile · Desktop · Web', 'KMP & SDK Core', 'Cloud & IoT'],
-                back: {
-                    badge: 'АРХІТЕКТУРА СИСТЕМИ',
-                    flipLabel: '3D Екосистема',
-                    flipAria: 'Перевернути картку для перегляду 360-градусної карти архітектури цифрових продуктів',
-                    frontHint: 'Переглянути схему клієнтів, SDK та хмарних сервісів',
-                    icon: 'fas fa-network-wired',
-                    title: 'Від пристрою до хмари',
-                    subtitle: 'Від користувацьких інтерфейсів та спільного SDK-ядра до хмарних сервісів та IoT',
-                    callouts: [
-                        {
-                            lead: 'Єдине джерело правди (KMP & C++)',
-                            text: 'Оцінюю потенційну економію до 40% за умови повторного використання спільної логіки. Результат залежить від обсягу платформного коду.'
-                        },
-                        {
-                            lead: 'Offline-First надійність',
-                            text: 'Інтерфейс читає локальні дані з SQLite або Room, а фонові завдання синхронізують зміни.'
-                        },
-                        {
-                            lead: 'End-to-End масштабування',
-                            text: 'Єдина звʼязка від апаратних датчиків (ESP32/BLE) до високонавантажених хмарних API та мікросервісів.'
-                        }
-                    ],
-                    diagramLabels: {
-                        title: '360° Архітектурна карта цифрових продуктів',
-                        swipeHint: 'Свайпайте схему по горизонталі для деталей',
-                        mobileHeader: '📱 МОБІЛЬНІ (ANDROID & iOS)',
-                        mobileTech: 'Jetpack Compose · Flutter',
-                        mobileSub1: '60/120 FPS Плавні інтерфейси',
-                        mobileSub2: 'Offline-First та реактивний стан',
-                        desktopHeader: '💻 ДЕСКТОП (macOS & WIN)',
-                        desktopTech: 'Compose Multiplatform · C++',
-                        desktopSub1: 'Високопродуктивний нативний софт',
-                        desktopSub2: 'Прямий доступ до OS та памʼяті',
-                        webHeader: '🌐 СУЧАСНИЙ ВЕБ ТА ПОРТАЛИ',
-                        webTech: 'React · Astro · Edge SSR',
-                        webSub1: 'SaaS-дашборди та B2B-портали',
-                        webSub2: 'Миттєвий LCP · Нульовий CLS',
-                        flowMvi: '▲▼ ЄДИНИЙ MVI-СТАН ТА РЕАКТИВНИЙ ПОТІК ДАНИХ',
-                        coreHeader: '⚡ СПІЛЬНЕ БІЗНЕС-ЯДРО ТА REUSABLE SDKs',
-                        coreTruth: '✓ 100% ЄДИНЕ ДЖЕРЕЛО ПРАВДИ',
-                        kmpTitle: 'Чистий KMP Domain Engine',
-                        kmpSub1: 'Повна ізоляція від платформ',
-                        kmpSub2: 'Детермінована бізнес-логіка',
-                        sdkTitle: 'Кросплатформні Client SDKs',
-                        sdkSub1: 'Спільні для всіх фронтендів',
-                        sdkSub2: 'Вдвічі швидший Time-to-Market',
-                        cppTitle: 'Алгоритмічне C++20 ядро',
-                        cppSub1: 'SIMD та Zero-Alloc пули памʼяті',
-                        cppSub2: 'Максимальна швидкість обробки',
-                        flowTransport: '🔒 ЗАХИЩЕНИЙ REST · WEBSOCKETS · GRPC · EVENT BUS · HAL',
-                        cloudHeader: '☁️ ХМАРНИЙ BACKEND ТА APIs',
-                        cloudTech: 'Serverless · Ktor · Microservices',
-                        cloudSub1: 'Високонавантажена архітектура',
-                        cloudSub2: 'Розподілена Auth та Edge Gateways',
-                        dataHeader: '🗄️ OFFLINE-FIRST СИНХРОНІЗАЦІЯ',
-                        dataTech: 'Room · SQLite · Realtime DB',
-                        dataSub1: 'Гарантія збереження даних',
-                        dataSub2: 'Автоматичне вирішення конфліктів',
-                        iotHeader: '📡 ПІДКЛЮЧЕНИЙ IOT ТА EDGE',
-                        iotTech: 'ESP32 · BLE 5.0 · LoRaWAN',
-                        iotSub1: 'Сенсори телеметрії та мікроцикли',
-                        iotSub2: 'Hardware Abstraction Layer (HAL)'
+                "details": [
+                    {
+                        "lead": "Якість релізів",
+                        "text": "Автоматизую збірку й тести в CI/CD та аналізую збої після релізу."
+                    },
+                    {
+                        "lead": "Єдине джерело правди (KMP & C++)",
+                        "text": "Оцінюю потенційну економію до 40% за умови повторного використання спільної логіки. Результат залежить від обсягу платформного коду."
+                    },
+                    {
+                        "lead": "Offline-First надійність",
+                        "text": "Інтерфейс читає локальні дані з SQLite або Room, а фонові завдання синхронізують зміни."
+                    },
+                    {
+                        "lead": "End-to-End масштабування",
+                        "text": "Єдина звʼязка від апаратних датчиків (ESP32/BLE) до високонавантажених хмарних API та мікросервісів."
+                    },
+                    {
+                        "lead": "Клієнтські платформи",
+                        "text": "Android · iOS · 60/120 FPS · Compose Multiplatform · macOS · Windows · React · Astro · Edge SSR"
+                    },
+                    {
+                        "lead": "Обмін даними",
+                        "text": "REST · WebSockets · gRPC · Event Bus · HAL · BLE 5.0 · LoRaWAN"
+                    },
+                    {
+                        "lead": "Клієнти",
+                        "text": "Використовую Jetpack Compose на Android, Compose Multiplatform для спільних інтерфейсів і MVI для передбачуваних змін стану."
+                    },
+                    {
+                        "lead": "Спільна логіка",
+                        "text": "Бізнес-правила зберігаю у модулях Kotlin Multiplatform. Інтерфейси платформ можуть змінюватися незалежно від цих правил."
+                    },
+                    {
+                        "lead": "Нативний SDK",
+                        "text": "Для обробки відео виношу критичні за швидкістю операції у C++ і використовую SIMD на ARM та x86."
+                    },
+                    {
+                        "lead": "Інфраструктура",
+                        "text": "Підключаю пристрої ESP32 та BLE до хмарних API. Для роботи без мережі використовую Room і SQLite."
                     }
-                }
+                ],
+                "caption": "Стрілки показують залежності коду",
+                "principles": "SOLID · Інверсія залежностей · Модульність · Тестованість",
+                "example": "Приклад · Відтворення відео"
             },
             {
-                kind: 'agentic',
-                index: '02',
-                isWide: false,
-                color: 'var(--domain-iot)',
-                rgb: 'var(--domain-iot-rgb)',
-                icon: 'fas fa-robot',
-                metric: '4',
-                metricLabel: 'паралельні завдання',
-                title: 'Керування розробкою з ШІ',
-                points: [
+                "kind": "agentic",
+                "tab": "ШІ-агенти",
+                "title": "Як я координую ШІ-агентів",
+                "steps": [
                     {
-                        lead: 'Розподіл роботи',
-                        text: 'Ділю зміни на незалежні завдання й визначаю межі відповідальності для Codex, Claude, Gemini та Antigravity.'
+                        "label": "Специфікація",
+                        "text": "Перед генерацією коду описую контракти API, можливі помилки та критерії приймання."
                     },
                     {
-                        lead: 'Перед реалізацією',
-                        text: 'Перед генерацією коду описую контракти API, можливі помилки та критерії приймання.'
+                        "label": "Розподіл задач",
+                        "text": "Ділю зміни на незалежні завдання й визначаю межі відповідальності для Codex, Claude, Gemini та Antigravity."
                     },
                     {
-                        lead: 'Перевірка',
-                        text: 'Зіставляю зміни зі специфікацією, запускаю статичний аналіз та контрактні тести й особисто перевіряю фінальну версію коду.'
+                        "label": "Перевірка",
+                        "text": "Запускаю статичний аналіз і контрактні тести. Перевіряю, чи сумісні зміни, зроблені паралельно."
+                    },
+                    {
+                        "label": "Моє рев’ю",
+                        "text": "Перед злиттям коду перевіряю причини невдалих тестів, граничні випадки й зміни архітектури."
                     }
                 ],
-                tags: ['Codex · Claude · Gemini', 'AST', 'TDD', 'CI/CD'],
-                back: {
-                    badge: 'ПРОЦЕС РОЗРОБКИ',
-                    flipLabel: 'Процес',
-                    flipAria: 'Показати схему паралельної роботи',
-                    frontHint: 'Як я перевіряю паралельні зміни',
-                    icon: 'fas fa-network-wired',
-                    title: 'Одна специфікація, чотири завдання',
-                    subtitle: 'Реалізацію, тести, аналіз AST та безперервну інтеграцію перевіряю разом.',
-                    callouts: [
-                        {
-                            lead: 'Межі завдань',
-                            text: 'Кожне завдання має контракт типів і критерії приймання.'
-                        },
-                        {
-                            lead: 'Паралельне виконання',
-                            text: 'Моя оцінка прискорення у 8 разів стосується паралельних завдань. За нею не можна прогнозувати строк розробки всього продукту.'
-                        },
-                        {
-                            lead: 'Перевірка інженером',
-                            text: 'Перед злиттям коду перевіряю причини невдалих тестів, граничні випадки й зміни архітектури.'
-                        }
-                    ],
-                    diagramLabels: {
-                        title: 'Паралельні перевірки',
-                        verified: 'Перевірка коду'
+                "details": [
+                    {
+                        "lead": "Перевірка",
+                        "text": "Зіставляю зміни зі специфікацією, запускаю статичний аналіз та контрактні тести й особисто перевіряю фінальну версію коду."
+                    },
+                    {
+                        "lead": "Паралельне виконання",
+                        "text": "Моя оцінка прискорення у 8 разів стосується паралельних завдань. За нею не можна прогнозувати строк розробки всього продукту."
                     }
-                }
+                ],
+                "diagram": [
+                    "API · Тести",
+                    "CI · Контрактні тести",
+                    "Дмитро · Рев’ю коду"
+                ]
             },
             {
-                kind: 'product',
-                index: '03',
-                isWide: false,
-                color: 'var(--domain-android)',
-                rgb: 'var(--domain-android-rgb)',
-                icon: 'fas fa-rocket',
-                metric: '25 000+',
-                metricLabel: 'завантажень 6 застосунків',
-                title: 'Продуктовий цикл & Інді-масштаб',
-                points: [
+                "kind": "product",
+                "tab": "Продукт",
+                "title": "Від ідеї до підтримки",
+                "steps": [
                     {
-                        lead: 'Студія DᎥᗰᗩᒪᎥᑎᗩ',
-                        text: 'Створення та реліз 6 комерційних Android-додатків із 25,000+ сумарних завантажень у Google Play з повним володінням архітектурою та релізом.'
+                        "label": "Задача",
+                        "text": "Спочатку визначаю, яку дію має виконати користувач. У People Notes це пошук потрібної інформації про людину серед власних нотаток."
                     },
                     {
-                        lead: 'Повний життєвий цикл',
-                        text: 'Повний цикл solo-розробки: дизайн інтерфейсів у Figma, нативна Android-архітектура, публікація в Google Play Console та ASO-оптимізація.'
+                        "label": "Дизайн",
+                        "text": "У Figma опрацьовую основний сценарій і стани екрана, зокрема поведінку без мережі."
                     },
                     {
-                        lead: 'Хмара & Монетизація',
-                        text: 'Інтеграція бекенду реального часу (Firestore), офлайн-синхронізації, платіжних систем Google Play (IAP) та оптимізації монетизації AdMob.'
+                        "label": "Розробка",
+                        "text": "Інтеграція бекенду реального часу (Firestore), офлайн-синхронізації, платіжних систем Google Play (IAP) та оптимізації монетизації AdMob."
+                    },
+                    {
+                        "label": "Перевірка",
+                        "text": "Тестую зміни перед публікацією в Google Play. Після релізу перевіряю звіти про збої."
+                    },
+                    {
+                        "label": "Підтримка",
+                        "text": "Випускаю оновлення, виправляю помилки й працюю над видимістю застосунків у Google Play. Шість моїх продуктів мають понад 25 000 завантажень."
                     }
                 ],
-                tags: ['DᎥᗰᗩᒪᎥᑎᗩ Studio', '6 додатків Google Play', '25,000+ завантажень'],
-                back: {
-                    badge: 'ПОРТФОЛІО GOOGLE PLAY (6 ДОДАТКІВ)',
-                    flipLabel: '3D Додатки',
-                    flipAria: 'Перевернути картку для перегляду опублікованих додатків Google Play',
-                    frontHint: '3D-вітрина: 6 комерційних додатків Google Play',
-                    icon: 'fab fa-google-play',
-                    title: 'DᎥᗰᗩᒪᎥᑎᗩ Studio: Опубліковані додатки',
-                    subtitle: 'Повний solo-цикл: від UI/UX концепту у Figma до релізу в Google Play',
-                    apps: [
-                        {
-                            id: 'tictactoe',
-                            name: 'Tic-Tac-Toe 3P',
-                            tag: '10K+ DL · Мультиплеєр',
-                            icon: 'images/projects/tictactoe_icon.png',
-                            playUrl: 'https://play.google.com/store/apps/details?id=com.dvbarannik.tictactoy'
-                        },
-                        {
-                            id: 'peoplenotes',
-                            name: 'People Notes AI',
-                            tag: 'Gemini AI · Офлайн CRM',
-                            icon: 'images/projects/peoplenotes_icon.png',
-                            playUrl: 'https://play.google.com/store/apps/details?id=com.dvbarannik.peoplenotes'
-                        },
-                        {
-                            id: 'lucky',
-                            name: 'Lucky Loot Boxes',
-                            tag: 'Симулятор лутбоксів',
-                            icon: 'images/projects/lucky_icon.png',
-                            playUrl: 'https://play.google.com/store/apps/details?id=com.dvbarannik.luckylootbox'
-                        },
-                        {
-                            id: 'brainrot',
-                            name: 'Brainrot Clicker',
-                            tag: 'Аркадний клікер',
-                            icon: 'images/projects/brainrotclicker_icon.png',
-                            playUrl: 'https://play.google.com/store/apps/details?id=com.dvbarannik.brainrotclicker2'
-                        },
-                        {
-                            id: 'nightfall',
-                            name: 'Operation Nightfall',
-                            tag: 'Тактичний екшен',
-                            icon: 'images/projects/resistance_multiplayer_icon.png',
-                            playUrl: 'https://play.google.com/store/apps/details?id=com.dvbarannik.operation.nightfall'
-                        },
-                        {
-                            id: 'resistance',
-                            name: 'The Resistance',
-                            tag: 'Соціальна дедукція',
-                            icon: 'images/projects/resistance_icon.png',
-                            playUrl: 'https://play.google.com/store/apps/details?id=com.divan.theresistance'
-                        }
-                    ],
-                    callouts: [
-                        {
-                            lead: 'Solo-розробка',
-                            text: 'UI/UX дизайн у Figma, нативна архітектура, Firestore та Google Play IAP.'
-                        },
-                        {
-                            lead: 'Стабільність & ASO',
-                            text: '0% крашів, регулярні OTA-оновлення та високий рейтинг у сторі.'
-                        }
-                    ],
-                    primaryAction: {
-                        label: 'Профіль розробника у Google Play',
-                        href: 'https://play.google.com/store/apps/dev?id=7572188664286438813',
-                        icon: 'fab fa-google-play',
-                        external: true
+                "details": [
+                    {
+                        "lead": "Студія DᎥᗰᗩᒪᎥᑎᗩ",
+                        "text": "Створення та реліз 6 комерційних Android-додатків із 25,000+ сумарних завантажень у Google Play з повним володінням архітектурою та релізом."
+                    },
+                    {
+                        "lead": "Повний життєвий цикл",
+                        "text": "Повний цикл solo-розробки: дизайн інтерфейсів у Figma, нативна Android-архітектура, публікація в Google Play Console та ASO-оптимізація."
+                    },
+                    {
+                        "lead": "Стабільність & ASO",
+                        "text": "0% крашів, регулярні OTA-оновлення та високий рейтинг у сторі."
                     }
-                }
+                ],
+                "apps": [
+                    {
+                        "id": "tictactoe",
+                        "name": "Tic-Tac-Toe 3P",
+                        "tag": "10K+ DL · Мультиплеєр",
+                        "icon": "images/projects/tictactoe_icon.png",
+                        "playUrl": "https://play.google.com/store/apps/details?id=com.dvbarannik.tictactoy"
+                    },
+                    {
+                        "id": "peoplenotes",
+                        "name": "People Notes AI",
+                        "tag": "Gemini AI · Офлайн CRM",
+                        "icon": "images/projects/peoplenotes_icon.png",
+                        "playUrl": "https://play.google.com/store/apps/details?id=com.dvbarannik.peoplenotes"
+                    },
+                    {
+                        "id": "lucky",
+                        "name": "Lucky Loot Boxes",
+                        "tag": "Симулятор лутбоксів",
+                        "icon": "images/projects/lucky_icon.png",
+                        "playUrl": "https://play.google.com/store/apps/details?id=com.dvbarannik.luckylootbox"
+                    },
+                    {
+                        "id": "brainrot",
+                        "name": "Brainrot Clicker",
+                        "tag": "Аркадний клікер",
+                        "icon": "images/projects/brainrotclicker_icon.png",
+                        "playUrl": "https://play.google.com/store/apps/details?id=com.dvbarannik.brainrotclicker2"
+                    },
+                    {
+                        "id": "nightfall",
+                        "name": "Operation Nightfall",
+                        "tag": "Тактичний екшен",
+                        "icon": "images/projects/resistance_multiplayer_icon.png",
+                        "playUrl": "https://play.google.com/store/apps/details?id=com.dvbarannik.operation.nightfall"
+                    },
+                    {
+                        "id": "resistance",
+                        "name": "The Resistance",
+                        "tag": "Соціальна дедукція",
+                        "icon": "images/projects/resistance_icon.png",
+                        "playUrl": "https://play.google.com/store/apps/details?id=com.divan.theresistance"
+                    }
+                ],
+                "store": "https://play.google.com/store/apps/dev?id=7572188664286438813"
             },
             {
-                kind: 'research',
-                index: '04',
-                isWide: true,
-                color: 'var(--domain-research)',
-                rgb: 'var(--domain-research-rgb)',
-                icon: 'fas fa-microscope',
-                metric: 'PhD',
-                metricLabel: '1 патент · 68 публікацій',
-                title: 'Прикладні дослідження й викладання',
-                points: [
+                "kind": "research",
+                "tab": "Дослідження",
+                "title": "Від гіпотези до LibPolyCodec",
+                "steps": [
                     {
-                        lead: 'Викладання',
-                        text: 'У 2025 році здобув ступінь доктора філософії в ХНУРЕ. Викладаю кібербезпеку на посаді доцента ХНУВС.'
+                        "label": "Гіпотеза",
+                        "text": "Чи можна зменшити обсяг відеопотоку, якщо адаптувати кодування до структури кожного сегмента?"
                     },
                     {
-                        lead: 'Стиснення відео',
-                        text: 'Я співавтор патенту України на корисну модель UA 144599 щодо способу кодування відеопотоків.'
+                        "label": "Модель",
+                        "text": "Для перетворених відеосегментів використовую нерівновагове позиційне кодування з адаптивним визначенням основи."
                     },
                     {
-                        lead: 'Публікації',
-                        text: 'В архіві 68 праць зі стиснення даних, інформаційної безпеки та потокових протоколів, зокрема статті в журналах Scopus Q3.'
+                        "label": "Експеримент",
+                        "text": "Порівнюю обсяг стиснених даних, швидкість обробки та використання пам’яті. Для потокового відео важливі всі три показники."
                     },
                     {
-                        lead: 'Відзнаки',
-                        text: 'У 2025 році отримав стипендію Кабінету Міністрів України для молодих вчених.'
+                        "label": "Патент",
+                        "text": "Я співавтор патенту України на корисну модель UA 144599. Він описує метод зменшення інформаційної інтенсивності відеопотоку."
+                    },
+                    {
+                        "label": "Бібліотека",
+                        "text": "У LibPolyCodec реалізую метод на C++20 з AVX2 та ARM NEON. У критичному циклі використовую статичний пул пам’яті замість виділень у купі."
                     }
                 ],
-                tags: ['PhD у телекомі', 'Патент на відеокодек', 'Scopus Q3', 'Кафедра кіберзлочинності'],
-                back: {
-                    badge: 'ПАТЕНТ ТА БЕНЧМАРК ПРОДУКТИВНОСТІ',
-                    flipLabel: '3D Радар',
-                    flipAria: 'Перевернути картку для перегляду радарної діаграми бенчмарку LibPolyCodec',
-                    frontHint: '3D-радар: бенчмарк продуктивності та надійності LibPolyCodec',
-                    icon: 'fas fa-certificate',
-                    title: 'LibPolyCodec vs. Графічні кодеки',
-                    subtitle: 'Показники проєкту для окремих конфігурацій. Швидкодія залежить від процесора, даних і політики керування пам’яттю.',
-                    callouts: [
-                        {
-                            lead: 'Апаратне прискорення SIMD',
-                            text: '4.2x прискорення обробки завдяки AVX2 та ARM NEON для 60+ FPS потоків'
-                        },
-                        {
-                            lead: 'Абсолютний Zero-Allocation',
-                            text: '0 байт динамічного heap на гарячому шляху, 64KB статичний пул для БПЛА'
-                        },
-                        {
-                            lead: 'Патент та Надійність',
-                            text: 'Державний патент України, нуль C++ exceptions (poly::Status), захищений .BAR'
-                        }
-                    ],
-                    primaryAction: {
-                        label: 'Кейс дослідження та репозиторій LibPolyCodec',
-                        href: '/projects/libpolycodec/',
-                        icon: 'fas fa-arrow-right',
-                        external: false
+                "details": [
+                    {
+                        "lead": "Апаратне прискорення SIMD",
+                        "text": "4.2x прискорення обробки завдяки AVX2 та ARM NEON для 60+ FPS потоків"
                     },
-                    radarLabels: {
-                        title: 'LibPolyCodec проти стандартних кодеків (5-осьовий радар)',
-                        legendLib: 'LibPolyCodec (C++20)',
-                        legendGen: 'Стандартні (JPEG / HEVC Intra)',
-                        axis1: 'Швидкість (SIMD)',
-                        axis2: 'Стиснення',
-                        axis3: 'Zero-Alloc',
-                        axis4: 'БПЛА / Авіоніка',
-                        axis5: 'Надійність',
-                        metric1Label: '⚡ Пропускна здатність',
-                        metric1Val: '4.2x (60+ FPS)',
-                        metric2Label: '📦 Коефіцієнт стиснення',
-                        metric2Val: '+28% (Радіоканал)',
-                        metric3Label: '🧠 Детермінізм пам\'яті',
-                        metric3Val: '0B Heap (Zero-Alloc)',
-                        metric4Label: '🛸 Авіоніка та БПЛА',
-                        metric4Val: '64KB Статичний пул',
-                        metric5Label: '🔒 Надійність та Захист',
-                        metric5Val: 'poly::Status / .BAR'
+                    {
+                        "lead": "Абсолютний Zero-Allocation",
+                        "text": "0 байт динамічного heap на гарячому шляху, 64KB статичний пул для БПЛА"
+                    },
+                    {
+                        "lead": "Патент та Надійність",
+                        "text": "Державний патент України, нуль C++ exceptions (poly::Status), захищений .BAR"
+                    },
+                    {
+                        "lead": "Викладання",
+                        "text": "У 2025 році здобув ступінь доктора філософії в ХНУРЕ. Викладаю кібербезпеку на посаді доцента ХНУВС."
+                    },
+                    {
+                        "lead": "Публікації",
+                        "text": "В архіві 68 праць зі стиснення даних, інформаційної безпеки та потокових протоколів, зокрема статті в журналах Scopus Q3."
+                    },
+                    {
+                        "lead": "Відзнаки",
+                        "text": "У 2025 році отримав стипендію Кабінету Міністрів України для молодих вчених."
+                    },
+                    {
+                        "lead": "Стиснення в радіоканалі",
+                        "text": "Заявлене покращення коефіцієнта стиснення на 28%."
                     }
-                }
+                ],
+                "diagram": [
+                    "Відео",
+                    "Модель",
+                    "Тести"
+                ]
             }
-        ],
+        ]
     },
     skills: {
         programming_languages: 'Мови',

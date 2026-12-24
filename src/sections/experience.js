@@ -84,22 +84,6 @@ export function renderExperience(data) {
     </details>`;
   }).join('');
 
-  const strip = $('#approach-strip');
-  if (strip) {
-    strip.innerHTML = c.approach.map((item, i) => `
-      <div class="approach-step" data-step="${item.num}">
-        <div class="approach-step-top">
-          <div class="approach-step-icon"><i class="${item.icon}" aria-hidden="true"></i></div>
-          <span class="approach-step-num">${item.num}</span>
-        </div>
-        <div class="approach-step-bottom">
-          <strong class="approach-step-title">${safe(item.title)}</strong>
-          ${i < c.approach.length - 1 ? `<span class="approach-step-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>` : `<span class="approach-step-loop" aria-hidden="true" title="${uk ? 'Безперервний цикл' : 'Continuous cycle'}"><i class="fas fa-redo-alt"></i></span>`}
-        </div>
-      </div>
-    `).join('');
-  }
-
   const chart = $('#career-chart');
   if (chart) {
     chart.innerHTML = `<div class="gantt" style="--years:${years.length}">
