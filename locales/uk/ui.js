@@ -36,16 +36,14 @@ export default {
         skills: 'Компетенції',
         experience: 'Досвід',
         projects: 'Проєкти',
-        education: 'Освіта',
-        research: 'Дослідження та R&D',
+        research: 'Дослідження та освіта',
     },
     sections: {
         about: 'Про мене',
         skills: 'Компетенції',
         experience: 'Досвід',
         projects: 'Проєкти',
-        education: 'Освіта',
-        research: 'Дослідження та R&D',
+        research: 'Дослідження та освіта',
     },
     about: {
         title1: 'Senior / Staff інженер-програміст · Техлід · PhD',

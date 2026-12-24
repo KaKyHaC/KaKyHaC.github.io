@@ -26,7 +26,6 @@ import {
 import { renderExperience, renderTimelineIntro } from './sections/experience.js';
 import { renderSkillMap } from './sections/skill-map.js';
 import { renderResearch } from './sections/research.js';
-import { renderEducation } from './sections/education.js';
 
 async function renderAll() {
   const names = ['ui', 'projects', 'experience', 'education', 'research', 'skills', 'skillsDetails'];
@@ -57,8 +56,7 @@ async function renderAll() {
     ['timeline intro', () => data.experience && renderTimelineIntro(data.experience)],
     ['skills', () => data.skills && data.skillsDetails && data.ui &&
       renderSkillMap(data.skillsDetails, data.skills.skills_profile.categories, data.ui.skills, data.ui.expertise)],
-    ['research', () => data.research && renderResearch(data.research)],
-    ['education', () => data.education && renderEducation(data.education)]
+    ['research', () => data.research && renderResearch(data.research, data.education)]
   ];
 
   renderers.forEach(([name, render]) => {

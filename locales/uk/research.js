@@ -1,6 +1,7 @@
 /** Research & Publications — Ukrainian */
 export default {
   "timeline": {
+    "defense": "Захист PhD",
     "book": "Монографія",
     "patent": "Патент",
     "thesisTopic": "Структурна стеганографія · ХНУРЕ",

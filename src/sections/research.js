@@ -1,6 +1,7 @@
 import { $, $$, safe } from '../utils/dom.js';
 import { copy } from '../modules/copy.js';
 import { getLang } from '../i18n/index.js';
+import { degreeTrack, degreeDetails, secondaryEducation } from './education.js';
 import '../research.css';
 
 export function getApaCitation(p) {
@@ -11,7 +12,7 @@ export function getApaCitation(p) {
   return `${authorsStr} (${p.year}). ${titleStr} ${sourceStr}${doiStr}`.trim();
 }
 
-export function renderResearch(data) {
+export function renderResearch(data, education) {
   let activeResearchYear = 'all';
   let activeResearchPublisher = 'all';
   let researchSearchQuery = '';
@@ -39,8 +40,10 @@ export function renderResearch(data) {
   const allPubs = data.publications || [];
   const awards = data.awards_and_honors || [];
 
-  const first = Math.min(...allPubs.map(p => p.year));
-  const latest = Math.max(...allPubs.map(p => p.year));
+  const degrees = education?.higher_education?.degrees || [];
+  const certificates = education?.secondary_education?.certificates || [];
+  const first = Math.min(...allPubs.map(p => p.year), ...degrees.map(d => d.start_year));
+  const latest = Math.max(...allPubs.map(p => p.year), ...degrees.map(d => d.end_year));
   const activity = Array.from({length: latest-first+1},(_,i)=>({
     year: first+i, count: allPubs.filter(p=>Number(p.year)===first+i).length
   }));
@@ -217,9 +220,9 @@ export function renderResearch(data) {
     });
   };
 
-  const milestones = [
-    { work: diss, tone: 'thesis', label: 'PhD', topic: t.thesisTopic,
-      meta: [diss.type, diss.author, diss.institution, diss.specialty],
+  const research = [
+    { work: diss, tone: 'thesis', label: 'PhD', marker: t.defense, topic: t.thesisTopic, degree: degrees.find(d => d.key === 'thesis'),
+      meta: [diss.type, diss.author, diss.specialty],
       project: 'image-compression', link: t.images },
     { work: patent, tone: 'patent', label: t.patent, topic: t.patentTopic,
       meta: [patent.type, patent.patent_number, patent.issue_date, patent.bulletin, patent.authors.join(', ')],
@@ -228,17 +231,27 @@ export function renderResearch(data) {
       meta: [monograph.publisher, monograph.authors.join(', ')] }
   ];
 
-  const entry = ({ work, tone, label, topic, meta, project, link }) => `
-    <details class="study ${tone}" name="research-entries">
+  const milestones = [
+    ...research,
+    ...degrees.filter(d => d.key !== 'thesis').map(degree => ({
+      degree, tone: degree.key, label: degree.label, topic: degree.specialty,
+      work: { year: Number(degree.end_year) }
+    }))
+  ].sort((a,b) => b.work.year - a.work.year);
+
+  const entry = ({ work, tone, label, topic, meta, project, link, degree }) => `
+    <details class="study ${tone}" ${degree ? `id="study-${tone}"` : ''} name="research-entries">
       <summary>
         <time>${work.year}</time>
         <strong>${safe(label)}${work === patent ? ` <small>${safe(work.patent_number)}</small>` : ''}</strong>
         <span>${safe(topic)}</span>
+        ${degree?.honours ? `<b class="honours">★ ${safe(c.educationHonours)}</b>` : ''}
         ${project ? `<a href="/projects/${project}/">${safe(link)} ↗</a>` : ''}
       </summary>
       <div class="study-body">
-        ${meta.length ? `<h4>${safe(work.title)}</h4><p>${safe(meta.join(' · '))}</p>` : ''}
-        <p>${safe(work.description)}</p>
+        ${meta?.length ? `<h4>${safe(work.title)}</h4><p>${safe(meta.join(' · '))}</p>` : ''}
+        ${work.description ? `<p>${safe(work.description)}</p>` : ''}
+        ${degree ? degreeDetails(degree,c) : ''}
       </div>
     </details>`;
 
@@ -249,16 +262,21 @@ export function renderResearch(data) {
       </div>
       <div class="activity" role="group" aria-label="${uk?'Публікації за роками':'Publications by year'}">
         ${activity.map(({year,count}, i) => {
-          const milestone = milestones.find(m => m.work.year === year);
+          const milestone = research.find(m => m.work.year === year);
+          const marker = milestone?.marker || milestone?.label;
+          const caption = milestone?.marker
+            ? `<span class="defense-label">${safe(marker)}</span><span class="defense-short">${safe(milestone.label)}</span>`
+            : safe(marker || '');
           return `<button type="button" data-year="${year}" aria-controls="publication-archive" aria-pressed="false"
             class="${milestone?.tone || ''}" style="--share:${100*count/peak}%;--step:${i}"
-            aria-label="${year} · ${safe(t.total)} — ${count}${milestone ? ' · '+safe(milestone.label) : ''}" ${count?'':'disabled'}>
-            ${milestone ? `<span class="trend-marker">${safe(milestone.label)}</span>` : ''}
+            aria-label="${year} · ${safe(t.total)} — ${count}${milestone ? ' · '+safe(marker) : ''}" ${count?'':'disabled'}>
+            ${milestone ? `<span class="trend-marker">${caption}</span>` : ''}
             <span class="trend-bar"><b>${count}</b></span>
             <time><span>${String(year).slice(0,2)}</span>${String(year).slice(2)}</time>
           </button>`;
         }).join('')}
       </div>
+      ${degreeTrack(degrees, first, activity.length, c)}
     </div>
     <div class="studies" role="group" aria-label="${safe(rl.coreMilestones)}">
       ${milestones.map(entry).join('')}
@@ -266,6 +284,7 @@ export function renderResearch(data) {
     ${awards.length ? `<h3 class="eyebrow study-honors">${safe(rl.awardsTitle)}</h3>
       ${awards.map(work => entry({work, tone:'honor', label:work.role,
         topic:work.title, meta:[]})).join('')}` : ''}
+    ${secondaryEducation(certificates,c)}
     <details id="publication-archive">
       <summary><span>${safe(t.explore.replace('{n}',allPubs.length))} →</span><span>${safe(t.close)} ↑</span></summary>
     <div class="research-archive-block">
@@ -307,6 +326,17 @@ export function renderResearch(data) {
     </div>
     </details>
   `;
+
+  $$('.degree-track button').forEach(button => {
+    const row = document.getElementById(button.getAttribute('aria-controls'));
+    row.addEventListener('toggle', () => button.setAttribute('aria-expanded', String(row.open)));
+    button.addEventListener('click', () => {
+      row.open = !row.open;
+      if (!row.open) return;
+      row.querySelector('summary').focus({preventScroll:true});
+      row.scrollIntoView({block:'nearest'});
+    });
+  });
 
   const archive = $('#publication-archive');
   const yearSelect = $('#archive-year');

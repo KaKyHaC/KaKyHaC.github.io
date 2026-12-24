@@ -36,16 +36,14 @@ export default {
         skills: 'Skills',
         experience: 'Experience',
         projects: 'Projects',
-        education: 'Education',
-        research: 'Research & Publications',
+        research: 'Research & Education',
     },
     sections: {
         about: 'About Me',
         skills: 'Skills',
         experience: 'Experience',
         projects: 'Projects',
-        education: 'Education',
-        research: 'Research & Publications',
+        research: 'Research & Education',
     },
     about: {
         title1: 'Senior / Staff Software Engineer | Tech Lead | PhD',

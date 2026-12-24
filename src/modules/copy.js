@@ -16,8 +16,7 @@ export const COPY = {
       projects: 'Projects',
       experience: 'Experience',
       skills: 'Skills',
-      research: 'Research',
-      education: 'Education',
+      research: 'Research & Education',
       contact: 'Contact'
     },
     hero: enPortfolio,
@@ -25,8 +24,7 @@ export const COPY = {
       projects: ['Engineering portfolio', 'Projects'],
       experience: ['Experience & approach', 'Career & leadership', 'I led Android development at CHI Software, worked on streaming at MEGOGO and published my own apps through Dimalina Studio.'],
       skills: ['Competencies', 'Engineering expertise', 'Choose a skill to explore how I use it.'],
-      research: ['Applied science', 'Research & patents'],
-      education: ['Academic background', 'Education'],
+      research: ['Applied science', 'Research & Education'],
       contact: ['Let’s work together', 'Let’s build something exceptional.', 'Tell me what you are building and what makes it difficult. I will be glad to discuss where my experience can help.']
     },
     filters: {
@@ -58,18 +56,10 @@ export const COPY = {
     current: 'Current',
     educationHigher: 'Higher education',
     educationFoundation: 'Secondary education',
-    educationFoundationIntro: 'Earlier milestones that established the academic foundation for engineering study.',
-    educationDetails: 'Degree details',
     educationProgram: 'Programme',
     educationDiploma: 'Diploma',
-    educationYears: 'yrs',
-    educationFlip: 'Flip to view diploma',
-    educationFlipBack: 'Back to overview',
     educationHonours: 'With honours',
-    educationDegreeBadge: 'Academic degree',
-    educationVerified: 'Verified credential',
     educationCertificate: 'Certificate',
-    educationUniShort: 'NURE · Kharkiv',
     researchLabels: {
       patents: 'Patents',
       publications: 'Scientific publications',
@@ -106,8 +96,7 @@ export const COPY = {
       projects: 'Проєкти',
       experience: 'Досвід',
       skills: 'Компетенції',
-      research: 'Дослідження',
-      education: 'Освіта',
+      research: 'Дослідження та освіта',
       contact: 'Контакти'
     },
     hero: ukPortfolio,
@@ -115,8 +104,7 @@ export const COPY = {
       projects: ['Інженерне портфоліо', 'Проєкти'],
       experience: ['Досвід і підхід', 'Кар’єра та лідерство', 'Керував Android-розробкою у CHI Software, працював над стримінгом у MEGOGO та публікував власні застосунки в Dimalina Studio.'],
       skills: ['Компетенції', 'Інженерні навички', 'Оберіть навичку, щоб побачити, як я її застосовую.'],
-      research: ['Прикладна наука', 'Дослідження й патенти'],
-      education: ['Академічний шлях', 'Освіта'],
+      research: ['Прикладна наука', 'Дослідження та освіта'],
       contact: ['Поговорімо про співпрацю', 'Створімо щось особливе.', 'Розкажіть, що ви створюєте і в чому складність. Обговоримо, як мій досвід може допомогти.']
     },
     filters: {
@@ -148,18 +136,10 @@ export const COPY = {
     current: 'Зараз',
     educationHigher: 'Вища освіта',
     educationFoundation: 'Середня освіта',
-    educationFoundationIntro: 'Ранні освітні етапи, що заклали академічну основу для подальшого інженерного навчання.',
-    educationDetails: 'Деталі диплома',
     educationProgram: 'Освітня програма',
     educationDiploma: 'Диплом',
-    educationYears: 'р.',
-    educationFlip: 'Перевернути, щоб побачити диплом',
-    educationFlipBack: 'Повернутися до огляду',
     educationHonours: 'З відзнакою',
-    educationDegreeBadge: 'Науковий ступінь',
-    educationVerified: 'Підтверджений документ',
     educationCertificate: 'Атестат',
-    educationUniShort: 'ХНУРЕ · Харків',
     researchLabels: {
       patents: 'Патенти',
       publications: 'Наукові публікації',
@@ -235,7 +215,7 @@ export function applyCopy() {
   
   $('#hero-cv').innerHTML = c.hero.cv + ' <i class="fas fa-download" aria-hidden="true"></i>';
 
-  ['projects', 'experience', 'skills', 'research', 'education'].forEach(section => {
+  ['projects', 'experience', 'skills', 'research'].forEach(section => {
     const values = c.sections[section];
     if (!values) return;
     const kicker = $(`#${section}-kicker`);

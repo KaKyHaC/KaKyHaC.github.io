@@ -3,6 +3,8 @@ export default {
     higher_education: {
         degrees: [
             {
+                key: "thesis",
+                label: "PhD",
                 level: "PhD (Doctor of Philosophy)",
                 institution: "Kharkiv National University of Radio Electronics (NURE)",
                 specialty: "Electronic Communications and Radio Engineering",
@@ -14,6 +16,9 @@ export default {
                 research_focus: "Development of steganographic and compression methods for secure video streams in infocommunication systems."
             },
             {
+                key: "master",
+                honours: true,
+                label: "Master’s",
                 level: "Master's Degree (With Honours)",
                 institution: "Kharkiv National University of Radio Electronics (NURE)",
                 specialty: "Computer Engineering",
@@ -24,6 +29,8 @@ export default {
                 graduation_details: "Diploma with honours issued on December 31, 2019."
             },
             {
+                key: "bachelor",
+                label: "Bachelor’s",
                 level: "Bachelor's Degree",
                 institution: "Kharkiv National University of Radio Electronics (NURE)",
                 specialty: "Computer Engineering",

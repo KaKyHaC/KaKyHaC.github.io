@@ -1,6 +1,7 @@
 /** Research & Publications data — English */
 export default {
   "timeline": {
+    "defense": "PhD defense",
     "book": "Monograph",
     "patent": "Patent",
     "thesisTopic": "Structural steganography · NURE",

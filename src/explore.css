@@ -109,13 +109,6 @@ body:has(#preview[open]) { overflow:hidden; }
   .tenure-team { font-size:11px; gap:4px; }
 }
 
-.edu-title { font:800 clamp(22px,2vw,32px)/1.15 Manrope,sans-serif; }
-.edu-card .edu-back { border:5px double color-mix(in srgb,var(--accent-copy) 46%,var(--line)); padding:24px 22px 56px; }
-.edu-back-title { font:600 21px/1.25 Georgia,serif; letter-spacing:-.02em; }
-.edu-id { font:600 14px ui-monospace,monospace; letter-spacing:.08em; }
-.edu-hint { color:var(--accent-copy); }
-.edu-card .edu-back .edu-hint { margin:0; }
-.edu-back .edu-seal { width:55px; height:55px; bottom:7px; }
 .contact { position:relative; isolation:isolate; }
 .contact .reprise { z-index:-1; left:auto; right:-18%; top:8%; width:70%; opacity:.72; }
 .contact h2 { max-width:13ch; font-size:clamp(40px,6.4vw,98px); letter-spacing:-.065em; line-height:1.04; margin:20px 0 36px; }
