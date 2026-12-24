@@ -2,6 +2,7 @@ import './style.css';
 import './portfolio.css';
 import './explore.css';
 import './expertise.css';
+import { connectHighlights } from './sections/highlights.js';
 import { loadNamespace, getLang, setLang } from './i18n/index.js';
 import { $, $$ } from './utils/dom.js';
 import { trackSocialClick } from './analytics.js';
@@ -69,6 +70,7 @@ async function renderAll() {
     }
   });
 
+  connectHighlights();
   observeReveals();
 }
 

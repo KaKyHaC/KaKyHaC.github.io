@@ -8,7 +8,7 @@ export function degreeTrack(degrees, first, years, c) {
     ${periods.map(d => {
       const start = 2 * (d.start_year - first) + 2;
       const end = 2 * (d.end_year - first) + 2;
-      return `<button type="button" class="${d.key}" style="grid-column:${start}/${end}"
+      return `<button type="button" class="${d.key}" data-start="${d.start_year}" data-end="${d.end_year}" style="grid-column:${start}/${end}"
         aria-label="${safe(d.level)} · ${d.start_year}–${d.end_year}"
         aria-controls="study-${d.key}" aria-expanded="false">
         <span>${safe(d.label)}</span>

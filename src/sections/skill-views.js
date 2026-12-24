@@ -20,7 +20,7 @@ export function skillViews(groups, categories, labels, work, icon, ui) {
   });
   return `<div id="spectrum" class="skill-view">
     <p class="spectrum-help">${ui.lineHelp}</p>
-    <div class="spectrum-lines">${rows.slice(0,8).map((r,i)=>`<div class="spectrum-pair">${r}${rows[i+8]}</div>`).join('')}</div>
+    <div class="spectrum-scroll"><div class="spectrum-lines">${rows.slice(0,8).map((r,i)=>`<div class="spectrum-pair">${r}${rows[i+8]}</div>`).join('')}</div></div>
   </div>
   <div class="skill-tip" hidden></div>`;
 }

@@ -256,6 +256,7 @@ export function renderResearch(data, education) {
     </details>`;
 
   container.innerHTML = `
+    <div class="trend-scroll"><div class="trend-panel">
     <div class="publication-trend reveal">
       <div class="trend-total"><strong>${allPubs.length}</strong> ${safe(t.total)}
         <small>${safe(t.browse)}</small>
@@ -281,6 +282,7 @@ export function renderResearch(data, education) {
     <div class="studies" role="group" aria-label="${safe(rl.coreMilestones)}">
       ${milestones.map(entry).join('')}
     </div>
+    </div></div>
     ${awards.length ? `<h3 class="eyebrow study-honors">${safe(rl.awardsTitle)}</h3>
       ${awards.map(work => entry({work, tone:'honor', label:work.role,
         topic:work.title, meta:[]})).join('')}` : ''}
