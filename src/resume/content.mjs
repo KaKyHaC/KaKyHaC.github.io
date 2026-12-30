@@ -15,10 +15,10 @@ export const verifiedMetrics = {
         checkedAt: '2026-10-24'
     },
     aiQuotasDownloads: {
-        display: '11,000+',
+        display: '15,000+',
         label: 'Open VSX downloads',
         source: 'https://open-vsx.org/extension/kakyhac/ai-quota-monitor',
-        checkedAt: '2026-12-22'
+        checkedAt: '2026-12-30'
     }
 };
 

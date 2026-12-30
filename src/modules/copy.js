@@ -259,6 +259,10 @@ export function applyCopy() {
     $('#cv-staff-title').textContent = c.cvModal.staffTitle;
     $('#cv-staff-desc').textContent = c.cvModal.staffDesc;
     $('#cv-staff-btn').textContent = c.cvModal.staffBtn;
+    if ($('#cv-ai-badge')) $('#cv-ai-badge').textContent = c.cvModal.aiBadge;
+    if ($('#cv-ai-title')) $('#cv-ai-title').textContent = c.cvModal.aiTitle;
+    if ($('#cv-ai-desc')) $('#cv-ai-desc').textContent = c.cvModal.aiDesc;
+    if ($('#cv-ai-btn')) $('#cv-ai-btn').textContent = c.cvModal.aiBtn;
     $('#cv-android-badge').textContent = c.cvModal.androidBadge;
     $('#cv-android-title').textContent = c.cvModal.androidTitle;
     $('#cv-android-desc').textContent = c.cvModal.androidDesc;
@@ -273,6 +277,7 @@ export function applyCopy() {
       directLink.title = c.cvModal.directLabel;
     }
     $$('[data-cv-format]').forEach(el => el.textContent = c.cvModal.format);
+    $$('[data-cv-format-1p]').forEach(el => el.textContent = c.cvModal.format1p);
     $$('[data-cv-text-format]').forEach(el => el.textContent = c.cvModal.textFormat);
   }
 
