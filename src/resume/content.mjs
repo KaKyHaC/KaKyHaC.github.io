@@ -1,4 +1,4 @@
-// Editorial content for the two role-specific CVs. Historical employers, roles,
+// Editorial content for the four role-specific CVs. Historical employers, roles,
 // dates, degree records and project links are resolved from the portfolio data.
 
 export const verifiedMetrics = {
@@ -23,82 +23,108 @@ export const verifiedMetrics = {
 };
 
 export const summaries = {
-    android: 'Android developer delivering Kotlin and Java applications since 2017 across streaming, healthcare, connected devices and independently published products. Combines hands-on feature development with legacy modernization, release ownership, code review and mentoring.',
-    software: 'Software engineer delivering production applications since 2017, with commercial depth in Android and Flutter and hands-on work across web, C++ and IoT. Turns product requirements and research ideas into maintained software, from architecture and implementation to review, release and support.',
-    ai: 'Software and product engineer delivering production mobile and web applications since 2017, now building 0-to-1 products with AI coding agents daily. Combines spec-driven prompting, custom skills and MCP workflows with hands-on architecture, security-minded code review and release ownership.'
-};
-
-export const focusLines = {
-    android: 'Kotlin · Jetpack Compose · Coroutines & Flow · Android TV · Media · Device integration',
-    software: 'Android & Flutter · Web & Edge · Modern C++ · IoT · Applied research',
-    ai: 'AI Coding Agents (Antigravity, Codex, Cursor) · MCP & Skills · Next.js / Astro / TypeScript · Android (Kotlin)'
+    ai: 'Software and product engineer delivering production mobile and web applications since 2017, now shipping 0-to-1 production web platforms and AI tools daily. Combines spec-driven prompting, custom skills and MCP workflows with hands-on architecture, security-minded code review and release ownership.',
+    androidMiddle: 'Android developer delivering Kotlin and Java applications since 2017 across streaming, healthcare, smart home and Google Play releases. Focused on steady hands-on feature development, Jetpack Compose UI, clean architecture and practical AI-assisted delivery.',
+    android: 'Senior Android developer delivering Kotlin and Java applications since 2017 across high-traffic OTT streaming, healthcare, smart home and consumer mobile products. Combines hands-on architecture and Jetpack Compose modernization with code review, mentoring and release ownership.',
+    software: 'Software engineer delivering production applications since 2017, with commercial depth in Android and Flutter alongside shipped web platforms, C++20 and IoT. Turns product requirements and research ideas into maintained software from architecture and implementation to review and release.'
 };
 
 export const proofPoints = {
+    ai: [
+        [verifiedMetrics.googlePlayDownloads.display, 'Google Play downloads'],
+        [verifiedMetrics.aiQuotasDownloads.display, 'Open VSX installs'],
+        ['8+ yrs · PhD', 'Production & security']
+    ],
+    androidMiddle: [
+        [verifiedMetrics.googlePlayDownloads.display, 'Google Play downloads'],
+        ['Kotlin · Compose', 'Coroutines · Flow · Room'],
+        ['8+ yrs · Remote', 'Hands-on delivery']
+    ],
     android: [
         [verifiedMetrics.googlePlayDownloads.display, 'Google Play downloads'],
-        ['2017-present', 'Android delivery'],
-        ['Mobile · TV · Devices', 'Production contexts']
+        ['2017–Present', 'Android delivery'],
+        ['Mobile · TV · Devices', 'OTT & hardware scale']
     ],
     software: [
         [verifiedMetrics.googlePlayDownloads.display, 'Google Play downloads'],
-        ['PhD + patent', 'Applied research'],
+        [verifiedMetrics.aiQuotasDownloads.display, 'Open VSX · PhD + patent'],
         ['Mobile · Web · C++ · IoT', 'Engineering range']
-    ],
-    ai: [
-        [verifiedMetrics.googlePlayDownloads.display, 'Google Play downloads'],
-        ['Web · Mobile · AI', 'Shipped 0-to-1 products'],
-        ['PhD + B2 EN', 'Research & security']
     ]
 };
 
-export const independentWork = {
-    company: 'DᎥᗰᗩᒪᎥᑎᗩ',
-    displayCompany: 'Dimalina Studio',
+export const recentIndependent = {
+    company: 'Dimalina Studio',
+    period: 'Nov 2025 – Present',
+    roles: {
+        ai: 'Product & AI Engineer',
+        androidMiddle: 'Android Developer',
+        android: 'Founder & Mobile Engineer',
+        software: 'Founder & Software Engineer'
+    },
+    aiBullets: [
+        { lead: 'Delivered production web platforms from spec to launch', text: 'including ESMEE (Next.js medical platform), ProKlimat (Astro HVAC portal) and Klinik Bangsar South (WCAG 2.1 AA medical portal) on Cloudflare Pages.' },
+        { lead: 'Shipped People Notes (AI Agent CRM) and AI Quotas', text: `built an offline-capable Android CRM with Gemini structured updates & Play Billing, plus an Open VSX IDE extension (${verifiedMetrics.aiQuotasDownloads.display} downloads, MIT, 15 languages).` },
+        { lead: 'Built daily AI-first engineering workflows', text: 'using Google Antigravity IDE, OpenAI Codex and Cursor with custom SKILL.md modules, subagents, MCP integrations and build/test review gates.' }
+    ],
+    androidMiddleBullets: [
+        { lead: 'Built and maintained native Android apps in Kotlin & Jetpack Compose', text: `across Dimalina Studio (${verifiedMetrics.googlePlayDownloads.display} cumulative Google Play downloads, including Tic-Tac-Toe ${verifiedMetrics.ticTacToeDownloads.display} and People Notes CRM with Room/Firestore offline sync & Play Billing).` },
+        { lead: 'Used AI coding tools in daily feature work', text: 'applying OpenAI Codex, Cursor and Antigravity IDE for task breakdown, test drafting and careful code review before Play Store releases.' }
+    ],
     androidBullets: [
-        { lead: 'Published and maintained a portfolio of Android products', text: `with ${verifiedMetrics.googlePlayDownloads.display} cumulative Google Play downloads, owning product design, implementation, monetization and release support.` },
-        { lead: 'Tic-Tac-Toe: 3 Player Game', text: `reached ${verifiedMetrics.ticTacToeDownloads.display} downloads; built local, online and ranked play, Firestore synchronization, configurable AI opponents and a Jetpack Compose UI.` },
-        { lead: 'People Notes: AI Agent CRM', text: 'shipped an offline-capable personal CRM with cloud sync, reminders and Play Billing; integrated Gemini to interpret requests and propose contact or event changes for user review before saving.' }
+        { lead: 'Dimalina Studio product ownership', text: `built and maintained a portfolio of Android products (${verifiedMetrics.googlePlayDownloads.display} cumulative Google Play downloads, Tic-Tac-Toe ${verifiedMetrics.ticTacToeDownloads.display}), owning architecture, UI/UX, Play Billing, AdMob and releases.` },
+        { lead: 'Shipped People Notes: AI Agent CRM', text: 'an offline-first Android CRM (Kotlin, Compose, Room, Firestore sync, Play Billing) integrating Gemini to propose structured contact and event updates for user confirmation.' },
+        { lead: 'Applied spec-driven AI-assisted delivery', text: `using Antigravity IDE, OpenAI Codex and Cursor for feature work and test drafting, and released AI Quotas (${verifiedMetrics.aiQuotasDownloads.display} Open VSX downloads).` }
     ],
     softwareBullets: [
-        { lead: 'Built and published a multi-product Android portfolio', text: `with ${verifiedMetrics.googlePlayDownloads.display} cumulative downloads, covering product design, implementation, Firebase services, monetization and Google Play delivery.` },
-        { lead: 'Released consumer products with real-time and AI features', text: 'including online multiplayer and a Gemini-powered personal CRM that proposes structured contact and event updates for explicit user confirmation.' },
-        { lead: 'Applied AI-assisted development in daily delivery', text: 'for task decomposition, implementation and test drafting; reviewed generated changes and validated them through builds, automated tests and manual checks.' }
-    ],
-    aiBullets: [
-        { lead: 'Shipped People Notes: AI Agent CRM', text: 'with offline-first sync, Play Billing and Gemini integration that parses user requests into structured contact and event updates for review before saving.' },
-        { lead: 'Published a portfolio of indie mobile products', text: `reaching ${verifiedMetrics.googlePlayDownloads.display} cumulative Google Play downloads, owning UI/UX, Firebase backends, monetization and store releases.` },
-        { lead: 'Built daily AI-first engineering workflows', text: 'using Google Antigravity IDE, OpenAI Codex, Cursor and Gemini with custom SKILL.md modules, subagents, MCP integrations and build/test verification.' }
+        { lead: 'Delivered production web platforms', text: 'architecting ESMEE (Next.js), ProKlimat (Astro) and Klinik Bangsar South (Vite, WCAG 2.1 AA) from specification to Cloudflare Pages production.' },
+        { lead: 'Shipped mobile and AI developer products', text: `including Dimalina Studio apps (${verifiedMetrics.googlePlayDownloads.display} Google Play downloads), People Notes (Gemini AI CRM) and AI Quotas (${verifiedMetrics.aiQuotasDownloads.display} Open VSX downloads, MIT).` },
+        { lead: 'Integrated daily AI-assisted engineering', text: 'combining Antigravity IDE, OpenAI Codex and Cursor with custom SKILL.md modules, MCP workflows and build/test verification.' }
     ]
 };
 
 export const career = {
     MEGOGO: {
         company: 'MEGOGO',
+        compact: [
+            { lead: 'Modernized a large OTT streaming service (millions of users)', text: 'by migrating legacy XML screens to Jetpack Compose across mobile and Android TV applications.' },
+            { lead: 'Implemented playback, access and deep-link flows', text: 'covering channel availability, in-app purchases, parental controls, Install Referrer and custom URI navigation.' }
+        ],
         android: [
-            { lead: 'Modernized production UI', text: 'by migrating legacy XML screens to Jetpack Compose across the mobile and Android TV streaming application.' },
-            { lead: 'Implemented playback and access flows', text: 'for channel availability, purchase handling and parental controls in a large streaming product.' },
-            { lead: 'Built acquisition and navigation paths', text: 'with Install Referrer, custom URI schemes, improved error handling and multi-module navigation fixes.' }
+            { lead: 'Modernized production UI for a large OTT streaming service (millions of users)', text: 'by migrating legacy XML screens to Jetpack Compose across mobile and Android TV.' },
+            { lead: 'Implemented playback entry and access-control flows', text: 'handling channel availability, in-app purchases and parental controls in a high-traffic streaming product.' },
+            { lead: 'Built acquisition and multi-module navigation paths', text: 'using Install Referrer, custom URI schemes and strengthened error handling across modules.' }
         ],
         software: [
-            { lead: 'Modernized the Android streaming client', text: 'by migrating legacy XML UI to Jetpack Compose and improving navigation and error handling across modules.' },
-            { lead: 'Delivered playback entry, access-control and deep-link flows', text: 'for mobile and Android TV using ExoPlayer-related product workflows, Install Referrer and custom URI schemes.' }
+            { lead: 'Modernized the Android streaming client (millions of users)', text: 'by migrating legacy XML UI to Jetpack Compose and strengthening multi-module navigation and error handling.' },
+            { lead: 'Delivered playback entry, purchase and deep-link flows', text: 'for mobile and Android TV using ExoPlayer-related workflows, Install Referrer and custom URI schemes.' }
         ]
     },
     'CHI Software': {
         company: 'CHI Software',
+        middleRole: 'Android Developer',
+        compactMiddle: [
+            { lead: 'Developed Android apps for healthcare, smart home and security products', text: 'using Kotlin, MVVM, Clean Architecture, Coroutines, Flow and Room.' },
+            { lead: 'Integrated hardware, media and native modules', text: 'working with CameraX/Camera2, BLE, geotagged media and a C++ OCR engine via JNI/NDK.' }
+        ],
+        compactAi: [
+            { lead: 'Delivered production mobile systems in cross-functional teams', text: 'across healthcare, smart home and security using Kotlin, Clean Architecture, BLE, CameraX and JNI/NDK.' },
+            { lead: 'Led technical delivery and quality practices', text: 'conducting code reviews, mentoring developers, running technical interviews and maintaining CI/CD pipelines.' }
+        ],
         android: [
-            { lead: 'Delivered Android applications', text: 'for healthcare, smart home and field inspection products using Kotlin, MVVM, Clean Architecture, Coroutines and Flow.' },
-            { lead: 'Integrated camera and native processing', text: 'with CameraX/Camera2, geotagged media, Room and a C++ OCR engine connected through JNI/NDK.' },
-            { lead: 'Led Android delivery on Smart Home', text: 'reviewing code, mentoring developers and establishing build and deployment pipelines.' }
+            { lead: 'Delivered Android systems across cross-functional product teams', text: 'building healthcare, smart home and field inspection apps with Kotlin, MVVM, Clean Architecture, Coroutines and Flow.' },
+            { lead: 'Integrated camera, hardware and native processing', text: 'combining CameraX/Camera2, BLE, geotagged media, Room and a C++ OCR engine through JNI/NDK.' },
+            { lead: 'Led Android delivery on Smart Home', text: 'conducting code reviews, mentoring developers, running technical interviews and establishing CI/CD pipelines.' }
         ],
         software: [
-            { lead: 'Delivered mobile systems across healthcare, smart home and security', text: 'combining Kotlin architectures with camera, map, authentication, local data and hardware integrations.' },
-            { lead: 'Led technical delivery', text: 'through architecture decisions, code review, developer mentoring, technical interviews and CI/CD practices.' }
+            { lead: 'Delivered mobile systems across healthcare, smart home and security', text: 'combining Kotlin architectures with camera, map, authentication, local storage and BLE/hardware integrations.' },
+            { lead: 'Led technical delivery in cross-functional teams', text: 'through architecture decisions, code reviews, developer mentoring, technical interviews and CI/CD practices.' }
         ]
     },
     'Nitrix Studio': {
         company: 'Nitrix Studio',
+        compactMiddle: [
+            { lead: 'Built native Android and Flutter apps', text: 'using Kotlin, Java, Dart, MVVM/MVP and BLoC with ExoPlayer playback, offline downloads, Android Auto and Android TV.' }
+        ],
         shared: [
             { lead: 'Built native Android and Flutter applications', text: 'using Kotlin, Java, Dart, MVVM/MVP and BLoC with REST APIs, WebSockets and local persistence.' },
             { lead: 'Delivered media experiences', text: 'with ExoPlayer playback, offline downloads, Android Auto integration and Android TV adaptation.' }
@@ -113,51 +139,46 @@ export const career = {
     }
 };
 
-export const androidSkills = [
-    ['Android & UI', 'Kotlin, Java, Android SDK, Jetpack Compose, XML Views, Material 3, Android TV'],
-    ['Architecture & async', 'MVVM, MVI, Clean Architecture, Coroutines, Flow, RxJava, Dagger/Hilt, Koin'],
-    ['Data & integration', 'Room, Retrofit, OkHttp, REST, WebSockets, Firebase, WorkManager, Play Billing'],
-    ['Media & devices', 'ExoPlayer, Android Auto, CameraX/Camera2, BLE, Wi-Fi Direct, NDK/JNI'],
-    ['Quality & delivery', 'JUnit, Mockito, Robolectric, debugging, code review, CI/CD, Google Play releases'],
-    ['AI-assisted delivery', 'Google Antigravity IDE, OpenAI Codex, Cursor, Gemini, spec-driven decomposition, code review and test verification']
-];
-
-export const softwareSkills = [
-    ['Mobile', 'Kotlin, Java, Jetpack Compose, Android SDK, KMP, Flutter/Dart, Coroutines, Flow'],
-    ['Web & edge', 'Next.js, React, Astro, JavaScript, CSS, Cloudflare Pages, accessibility, structured data'],
-    ['Systems & IoT', 'C++20, CMake, Android NDK/JNI, SIMD, ESP32, LoRa, MQTT, BLE, Wi-Fi Direct'],
-    ['Architecture & data', 'Clean Architecture, MVVM/MVI, REST, WebSockets, Room, Firebase, SQLite'],
-    ['Quality & delivery', 'JUnit, Mockito, Robolectric, code review, CI/CD, release ownership, technical mentoring'],
-    ['AI-assisted delivery', 'Task decomposition, implementation and test drafting, code review, build and behavior validation']
-];
-
 export const aiSkills = [
-    ['AI & agentic SDLC', 'Google Antigravity IDE, OpenAI Codex, Cursor, Gemini, MCP servers, custom skills (SKILL.md), subagents, spec-driven delivery, evals'],
-    ['Web & full-stack', 'TypeScript, JavaScript, Next.js, React, Astro, Node.js, REST, PostgreSQL, Firestore, Cloudflare Pages, Tailwind/CSS'],
+    ['AI & agentic SDLC', 'Google Antigravity IDE, OpenAI Codex, Cursor, Gemini, MCP servers, custom skills (SKILL.md), subagents, spec-driven delivery'],
+    ['Web & full-stack', 'TypeScript, JavaScript, Next.js, React, Astro, Node.js, REST, PostgreSQL, Firestore, Cloudflare Pages, CSS3'],
     ['Mobile & releases', 'Kotlin, Jetpack Compose, Android SDK, Flutter/Dart, Firebase, Room, Google Play Console & Billing'],
     ['Security & quality', 'Human-in-the-loop AI code review, prompt-injection awareness, PhD in info security, JUnit, CI/CD, Git Flow']
 ];
 
+export const androidMiddleSkills = [
+    ['Android & UI', 'Kotlin, Java, Android SDK, Jetpack Compose, XML Views, Material 3, Android TV'],
+    ['Architecture & async', 'MVVM, MVI, Clean Architecture, Coroutines, Flow, Hilt, Koin, Dagger 2'],
+    ['Data & integrations', 'Room, Retrofit, OkHttp, REST, WebSockets, WorkManager, Firebase, Play Billing, ExoPlayer'],
+    ['Quality & AI tools', 'JUnit, Mockito, Git Flow, CI/CD, Google Play releases, OpenAI Codex, Cursor, Antigravity IDE']
+];
+
+export const androidSkills = [
+    ['Android & UI', 'Kotlin, Java, Android SDK, Jetpack Compose, XML Views, Material 3, Android TV'],
+    ['Architecture & async', 'MVVM, MVI, Clean Architecture, Coroutines, Flow, RxJava, Dagger/Hilt, Koin'],
+    ['Data & media', 'Room, Retrofit, OkHttp, REST, WebSockets, Firebase, WorkManager, Play Billing, ExoPlayer'],
+    ['Devices & quality', 'CameraX/Camera2, BLE, Wi-Fi Direct, NDK/JNI, JUnit, Mockito, Robolectric, CI/CD, Play Console'],
+    ['AI-assisted delivery', 'Google Antigravity IDE, OpenAI Codex, Cursor, Gemini, spec-driven decomposition, code review']
+];
+
+export const softwareSkills = [
+    ['Mobile', 'Kotlin, Java, Jetpack Compose, Android SDK, KMP, Flutter/Dart, Coroutines, Flow'],
+    ['Web & edge', 'Next.js, React, Astro, TypeScript, JavaScript, CSS3, Cloudflare Pages, accessibility, JSON-LD'],
+    ['Systems & IoT', 'C++20, CMake, Android NDK/JNI, SIMD, ESP32, LoRa, MQTT, BLE, Wi-Fi Direct'],
+    ['Architecture & quality', 'Clean Architecture, MVVM/MVI, REST, WebSockets, Room, Firebase, JUnit, CI/CD, mentoring'],
+    ['AI-assisted delivery', 'Google Antigravity IDE, OpenAI Codex, Cursor, Gemini, MCP, custom skills, build & test review']
+];
+
 export const projects = {
     androidSecondary: [
-        { id: 'epic-clicker', lead: 'Built an offline-capable idle game', text: 'with modular characters, progression systems, Firebase Analytics, Remote Config, Crashlytics and automated localization support.' },
-        { id: 'lucky-loot-boxes', lead: 'Implemented a collection and probability-driven game', text: 'with Compose animations, Play Games cloud sync, achievements, leaderboards, AdMob and Play Billing.' }
-    ],
-    softwarePrimary: [
-        { id: 'esmee-bionics', lead: 'Built a modular medical product platform', text: 'in Next.js and React with accessible product pathways, patient inquiry flows, structured medical metadata and Cloudflare Pages delivery.' },
-        { id: 'libpolycodec', lead: 'Developed a cross-platform C++20 compression library', text: 'with modular encode/decode pipelines, explicit allocation policies, CMake toolchains and SIMD implementations for desktop and mobile.' }
+        { id: 'tic-tac-toe', roleOverride: 'Android Developer', lead: `Reached ${verifiedMetrics.ticTacToeDownloads.display} Google Play downloads`, text: 'with local, online and ranked play, Firestore synchronization, AI opponents and a Jetpack Compose UI.' },
+        { id: 'people-notes', roleOverride: 'Android Developer', lead: 'Shipped an offline-first AI Agent CRM', text: 'in Kotlin and Jetpack Compose with Room, Cloud Firestore sync, Play Billing and Gemini structured contact/event proposals.' },
+        { id: 'lucky-loot-boxes', roleOverride: 'Android Developer', lead: 'Implemented a collection and probability-driven game', text: 'with Compose animations, Play Games cloud sync, achievements, leaderboards, AdMob and Play Billing.' }
     ],
     softwareSecondary: [
-        { id: 'pro-klimat', lead: 'Built an Astro-based commercial HVAC platform', text: 'with service configuration, quote calculators, persistent theming, structured search metadata and edge deployment.' },
-        { id: 'lora-iot-network', lead: 'Developed ESP32/LoRa telemetry firmware', text: 'with sensor acquisition, radio communication, MQTT integration and embedded C++ components.' }
-    ],
-    aiPrimary: [
-        { id: 'esmee-bionics', lead: 'Built a modular medical product platform', text: 'in Next.js and React with accessible product pathways, patient inquiry flows, structured metadata and Cloudflare Pages delivery.' },
-        { id: 'pro-klimat', lead: 'Shipped an Astro-based commercial HVAC platform', text: 'with interactive service configuration, quote calculators, persistent theming, structured SEO and edge deployment.' }
-    ],
-    aiSecondary: [
-        { id: 'klinik-bangsar-south', lead: 'Delivered a multilingual clinic web platform', text: 'with WCAG 2.1 AA accessibility, appointment workflows, structured healthcare metadata and responsive performance.' },
-        { id: 'ai-quota-monitor', lead: 'Published a compact IDE extension for Codex & Antigravity quota tracking', text: `reaching ${verifiedMetrics.aiQuotasDownloads.display} Open VSX downloads (MIT, 15 languages) with sidebar cards, status bar pins and daily budget carry-over.` }
+        { id: 'libpolycodec', lead: 'Developed a cross-platform C++20 compression library', text: 'with modular encode/decode pipelines, explicit allocation policies, CMake toolchains and SIMD implementations.' },
+        { id: 'lora-iot-network', lead: 'Developed ESP32/LoRa telemetry firmware', text: 'with sensor acquisition, radio communication, MQTT integration and embedded C++ components.' },
+        { id: 'ai-quota-monitor', roleOverride: 'Creator & Engineer', lead: `Published an open-source IDE extension (${verifiedMetrics.aiQuotasDownloads.display} Open VSX downloads)`, text: 'tracking Codex and Antigravity quotas in TypeScript with zero runtime dependencies and 15 languages.' }
     ]
 };
 

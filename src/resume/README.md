@@ -12,9 +12,9 @@ Chromium or Brave (or `CHROME_PATH`). No remote fonts or services are needed.
 - Keep changed source facts consistent in both `locales/en` and `locales/uk`.
   CV PDFs are English; the website download interface supports both languages.
 
-Canonical outputs are `Dmytro_Barannik_Android_Developer_CV.pdf` and
-`Dmytro_Barannik_Software_Engineer_CV.pdf`. `Dmytro_Barannik_CV.pdf` mirrors Android.
-The historical Staff filename mirrors Software Engineer for existing links.
+Canonical outputs are `Dmytro_Barannik_AI_Product_Engineer_CV.pdf`,
+`Dmytro_Barannik_Android_Middle_CV.pdf`, `Dmytro_Barannik_Android_Developer_CV.pdf`,
+and `Dmytro_Barannik_Software_Engineer_CV.pdf`.
 
 The generator rejects page overflow and browser console errors. After changing
 content or styles, inspect all four rendered PDF pages, confirm two pages per

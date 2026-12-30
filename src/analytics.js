@@ -58,7 +58,13 @@ export const trackProjectLinkClick = (projectName, linkUrl) => {
 };
 
 export const trackResumeDownload = (cvType = 'android') => {
-    const files = { android: 'Dmytro_Barannik_Android_Developer_CV.pdf', software: 'Dmytro_Barannik_Software_Engineer_CV.pdf', staff: 'Dmytro_Barannik_Staff_Engineer_CV.pdf', default: 'Dmytro_Barannik_CV.pdf' };
+    const files = {
+        android: 'Dmytro_Barannik_Android_Developer_CV.pdf',
+        androidMiddle: 'Dmytro_Barannik_Android_Middle_CV.pdf',
+        ai: 'Dmytro_Barannik_AI_Product_Engineer_CV.pdf',
+        software: 'Dmytro_Barannik_Software_Engineer_CV.pdf',
+        default: 'Dmytro_Barannik_Android_Developer_CV.pdf'
+    };
     const fileName = files[cvType] || files.android;
     trackEvent('resume_download', { file_name: fileName, cv_type: cvType });
 };

@@ -6,8 +6,9 @@ import education from '../locales/en/education.js';
 import research from '../locales/en/research.js';
 import projectData from '../locales/en/projects.js';
 import {
-    summaries, focusLines, proofPoints, independentWork, career,
-    androidSkills, softwareSkills, aiSkills, projects, additionalEngineering, languages
+    summaries, proofPoints, recentIndependent, career,
+    aiSkills, androidMiddleSkills, androidSkills, softwareSkills,
+    projects, additionalEngineering, languages
 } from '../src/resume/content.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -32,19 +33,18 @@ const getProject = id => {
 
 const richBullets = items => `<ul>${items.map(item => `<li><strong>${esc(item.lead)}</strong> ${esc(item.text)}</li>`).join('')}</ul>`;
 
-function jobArticle(company, items, compact = false) {
+function jobArticle(company, items, { compact = false, roleOverride = null, companyOverride = null } = {}) {
     const job = getJob(company);
     return `<article class="experience-item${compact ? ' compact' : ''}">
-        <div class="article-heading"><h3>${esc(job.company_name)}</h3><p class="job-title">${esc(job.role)}</p></div>
+        <div class="article-heading"><h3>${esc(companyOverride || job.company_name)}</h3><p class="job-title">${esc(roleOverride || job.role)}</p></div>
         <p class="meta">${esc(period(job))}</p>${richBullets(items)}
     </article>`;
 }
 
-function independentArticle(items) {
-    const job = getJob(independentWork.company);
+function recentArticle(variantKey, items) {
     return `<article class="experience-item current-work">
-        <div class="article-heading"><h3>${esc(independentWork.displayCompany)}</h3><p class="job-title">Independent Product Developer & Publisher</p></div>
-        <p class="meta">${esc(period(job))} · Current independent product work</p>${richBullets(items)}
+        <div class="article-heading"><h3>${esc(recentIndependent.company)}</h3><p class="job-title">${esc(recentIndependent.roles[variantKey])}</p></div>
+        <p class="meta">${esc(recentIndependent.period)}</p>${richBullets(items)}
     </article>`;
 }
 
@@ -52,8 +52,9 @@ function projectArticles(items) {
     return items.map(item => {
         const project = getProject(item.id);
         const url = project.playStoreLink || project.liveLink || project.githubLink || `https://dvbarannik.github.io/projects/${project.id}/`;
+        const cleanRole = item.roleOverride || String(project.role || '').replace(/^Solo\s+/i, '');
         return `<article class="project-item">
-            <div class="article-heading"><h3>${link(url, project.title.replaceAll('—', '-'))}</h3><p class="job-title">${esc(project.role)}</p></div>
+            <div class="article-heading"><h3>${link(url, project.title.replaceAll('—', '-'))}</h3><p class="job-title">${esc(cleanRole)}</p></div>
             <p class="meta">${esc(project.date.replaceAll('–', '-'))}</p>
             <p><strong>${esc(item.lead)}</strong> ${esc(item.text)}</p>
         </article>`;
@@ -70,86 +71,106 @@ const teachingHtml = `<p class="credential"><strong>${esc(currentAcademic.compan
 const patent = research.patents[0];
 const researchHtml = `<p class="research-copy">PhD research in steganographic coding and secure video transmission. Co-inventor of utility model patent <strong>${esc(patent.patent_number)}</strong> (${esc(patent.year)}): ${esc(patent.title)}.</p>`;
 
-const contact = `<p class="availability">Ukraine · Available for full-time remote work · B2B</p>
-<p class="contacts">${link('mailto:d.v.barannik@gmail.com','d.v.barannik@gmail.com')} · ${link('tel:+380661748228','+380 66 174 82 28')} · ${link('https://t.me/dima_barannik','t.me/dima_barannik')}<br>${link('https://dvbarannik.github.io/','dvbarannik.github.io')} · ${link('https://www.linkedin.com/in/dmitry-barannik','linkedin.com/in/dmitry-barannik')} · ${link('https://github.com/KaKyHaC','github.com/KaKyHaC')} · ${link('https://play.google.com/store/apps/dev?id=7572188664286438813','Google Play portfolio')}</p>`;
+const contact = `<p class="availability">Ukraine · Remote (EU / Worldwide) · B2B</p>
+<p class="contacts">${link('mailto:d.v.barannik@gmail.com','d.v.barannik@gmail.com')} · ${link('tel:+380661748228','+380 66 174 82 28')} · ${link('https://t.me/dima_barannik','t.me/dima_barannik')}<br>${link('https://dvbarannik.github.io/','dvbarannik.github.io')} · ${link('https://www.linkedin.com/in/dmitry-barannik','linkedin.com/in/dmitry-barannik')} · ${link('https://github.com/KaKyHaC','github.com/KaKyHaC')} · ${link('https://play.google.com/store/apps/dev?id=7572188664286438813','Google Play')}</p>`;
 
-function header(variant, title) {
-    const proofs = proofPoints[variant].map(([value, label]) => `<div><strong>${esc(value)}</strong><span>${esc(label)}</span></div>`).join('');
-    return `<header><p class="document-label">Curriculum Vitae · ${esc(title)}</p><h1>Dmytro Barannik</h1><p class="role">${esc(title)}</p>${contact}</header>
-        ${section('Profile', `<p class="summary">${esc(summaries[variant])}</p><p class="focus-line">${esc(focusLines[variant])}</p>`, 'profile-section')}
+function header(variantKey, title) {
+    const proofs = proofPoints[variantKey].map(([value, label]) => `<div><strong>${esc(value)}</strong><span>${esc(label)}</span></div>`).join('');
+    return `<header>
+            <div class="header-row">
+                <div class="header-main">
+                    <h1>Dmytro Barannik</h1>
+                    <p class="role">${esc(title)}</p>
+                    ${contact}
+                </div>
+                <img class="header-avatar" src="avatar.jpg" alt="Dmytro Barannik">
+            </div>
+        </header>
+        ${section('Profile', `<p class="summary">${esc(summaries[variantKey])}</p>`, 'profile-section')}
         <div class="proof-strip" aria-label="Selected evidence">${proofs}</div>`;
 }
 
-function page(body, number, title) {
-    return `<div class="resume-page"><div class="page-content">${body}</div><footer><span>Dmytro Barannik · ${esc(title)}</span><span>Page ${number} of 2</span></footer></div>`;
-}
-
-function androidPages() {
-    const title = 'Android Developer';
-    const pageOne = header('android', title)
-        + section('Current product work', independentArticle(independentWork.androidBullets), 'featured-section')
-        + section('Commercial Android experience',
-            jobArticle('MEGOGO', career.MEGOGO.android)
-            + jobArticle('CHI Software', career['CHI Software'].android)
-            + jobArticle('Nitrix Studio', career['Nitrix Studio'].shared, true));
-
-    const pageTwo = section('Earlier commercial experience',
-            jobArticle('IT Company', career['IT Company'].shared, true))
-        + section('Technical capabilities', skillsHtml(androidSkills), 'skills-section')
-        + section('Additional published products', projectArticles(projects.androidSecondary), 'projects-section')
-        + section('Education', educationHtml, 'education-section')
-        + section('Teaching & applied research', teachingHtml + researchHtml, 'credentials-section')
-        + section('Additional engineering & languages', `<p>${esc(additionalEngineering)}</p><p><strong>Languages:</strong> ${esc(languages)}</p>`, 'closing-section');
-    return page(pageOne, 1, title) + page(pageTwo, 2, title);
-}
-
-function softwarePages() {
-    const title = 'Software Engineer';
-    const pageOne = header('software', title)
-        + section('Current product work', independentArticle(independentWork.softwareBullets), 'featured-section')
-        + section('Selected engineering work', projectArticles(projects.softwarePrimary), 'projects-section')
-        + section('Relevant commercial experience',
-            jobArticle('MEGOGO', career.MEGOGO.software, true)
-            + jobArticle('CHI Software', career['CHI Software'].software, true));
-
-    const pageTwo = section('Additional commercial experience',
-            jobArticle('Nitrix Studio', career['Nitrix Studio'].shared, true)
-            + jobArticle('IT Company', career['IT Company'].shared, true))
-        + section('Selected systems, web & IoT work', projectArticles(projects.softwareSecondary), 'projects-section')
-        + section('Technical capabilities', skillsHtml(softwareSkills), 'skills-section')
-        + section('Education', educationHtml, 'education-section')
-        + section('Teaching & applied research', teachingHtml + researchHtml, 'credentials-section')
-        + section('Languages', `<p>${esc(languages)}</p>`, 'closing-section');
-    return page(pageOne, 1, title) + page(pageTwo, 2, title);
+function page(body, number, total, title) {
+    const right = total === 1 ? 'dvbarannik.github.io' : `Page ${number} of ${total}`;
+    return `<div class="resume-page"><div class="page-content">${body}</div><footer><span>Dmytro Barannik · ${esc(title)}</span><span>${esc(right)}</span></footer></div>`;
 }
 
 function aiPages() {
     const title = 'AI-First Product Engineer';
     const pageOne = header('ai', title)
-        + section('Current AI & indie product work', independentArticle(independentWork.aiBullets), 'featured-section')
-        + section('Shipped web & AI platforms', projectArticles(projects.aiPrimary), 'projects-section')
-        + section('Commercial engineering',
-            jobArticle('MEGOGO', career.MEGOGO.software, true)
-            + jobArticle('CHI Software', career['CHI Software'].software, true));
+        + section('Core skills', skillsHtml(aiSkills), 'skills-compact')
+        + section('Experience',
+            recentArticle('ai', recentIndependent.aiBullets)
+            + jobArticle('MEGOGO', career.MEGOGO.compact, { compact: true })
+            + jobArticle('CHI Software', career['CHI Software'].compactAi, { compact: true }))
+        + section('Education & languages',
+            `<p class="compact-footer-line"><strong>PhD in Electronic Communications & Radio Engineering</strong> · NURE (2020-2025) · Associate Professor, KhNUIA.<br><strong>Languages:</strong> ${esc(languages)}</p>`,
+            'closing-section');
+    return page(pageOne, 1, 1, title);
+}
+
+function androidMiddlePages() {
+    const title = 'Android Developer';
+    const pageOne = header('androidMiddle', title)
+        + section('Core skills', skillsHtml(androidMiddleSkills), 'skills-compact')
+        + section('Experience',
+            recentArticle('androidMiddle', recentIndependent.androidMiddleBullets)
+            + jobArticle('MEGOGO', career.MEGOGO.compact, { compact: true })
+            + jobArticle('CHI Software', career['CHI Software'].compactMiddle, { compact: true, roleOverride: career['CHI Software'].middleRole })
+            + jobArticle('Nitrix Studio', career['Nitrix Studio'].compactMiddle, { compact: true }))
+        + section('Education & languages',
+            `<p class="compact-footer-line"><strong>Master's Degree in Computer Engineering (With Honours)</strong> · NURE (2018-2019).<br><strong>Languages:</strong> ${esc(languages)}</p>`,
+            'closing-section');
+    return page(pageOne, 1, 1, title);
+}
+
+function androidSeniorPages() {
+    const title = 'Senior Android Developer';
+    const pageOne = header('android', title)
+        + section('Core skills', skillsHtml(androidSkills), 'skills-compact')
+        + section('Experience',
+            recentArticle('android', recentIndependent.androidBullets)
+            + jobArticle('MEGOGO', career.MEGOGO.android)
+            + jobArticle('CHI Software', career['CHI Software'].android));
 
     const pageTwo = section('Earlier commercial experience',
-            jobArticle('Nitrix Studio', career['Nitrix Studio'].shared, true))
-        + section('Additional shipped web work', projectArticles(projects.aiSecondary), 'projects-section')
-        + section('Technical capabilities', skillsHtml(aiSkills), 'skills-section')
+            jobArticle('Nitrix Studio', career['Nitrix Studio'].shared, { compact: true })
+            + jobArticle('IT Company', career['IT Company'].shared, { compact: true, companyOverride: 'Software Engineering Company (NDA)' }))
+        + section('Additional published products', projectArticles(projects.androidSecondary), 'projects-section')
+        + section('Education', educationHtml, 'education-section')
+        + section('Teaching & applied research', teachingHtml + researchHtml, 'credentials-section')
+        + section('Additional engineering & languages', `<p>${esc(additionalEngineering)}</p><p><strong>Languages:</strong> ${esc(languages)}</p>`, 'closing-section');
+    return page(pageOne, 1, 2, title) + page(pageTwo, 2, 2, title);
+}
+
+function softwarePages() {
+    const title = 'Software Engineer';
+    const pageOne = header('software', title)
+        + section('Core skills', skillsHtml(softwareSkills), 'skills-compact')
+        + section('Experience',
+            recentArticle('software', recentIndependent.softwareBullets)
+            + jobArticle('MEGOGO', career.MEGOGO.software, { compact: true })
+            + jobArticle('CHI Software', career['CHI Software'].software, { compact: true }));
+
+    const pageTwo = section('Earlier commercial experience',
+            jobArticle('Nitrix Studio', career['Nitrix Studio'].shared, { compact: true })
+            + jobArticle('IT Company', career['IT Company'].shared, { compact: true, companyOverride: 'Software Engineering Company (NDA)' }))
+        + section('Selected systems, IoT & tooling', projectArticles(projects.softwareSecondary), 'projects-section')
         + section('Education', educationHtml, 'education-section')
         + section('Teaching & applied research', teachingHtml + researchHtml, 'credentials-section')
         + section('Languages', `<p>${esc(languages)}</p>`, 'closing-section');
-    return page(pageOne, 1, title) + page(pageTwo, 2, title);
+    return page(pageOne, 1, 2, title) + page(pageTwo, 2, 2, title);
 }
 
 export function renderResumeHtml() {
     const variants = [
-        ['android', 'android.html', 'Android Developer', androidPages()],
-        ['software', 'staff.html', 'Software Engineer', softwarePages()],
-        ['ai', 'ai.html', 'AI-First Product Engineer', aiPages()]
+        ['ai one-page', 'ai.html', 'AI-First Product Engineer', aiPages()],
+        ['android-middle one-page', 'android-middle.html', 'Android Developer', androidMiddlePages()],
+        ['android', 'android.html', 'Senior Android Developer', androidSeniorPages()],
+        ['software', 'staff.html', 'Software Engineer', softwarePages()]
     ];
-    for (const [variant, filename, title, pages] of variants) {
-        const html = `<!doctype html>\n<!-- Generated by scripts/render-resume-html.mjs; edit content.mjs or source locale data. -->\n<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dmytro Barannik - ${title} CV</title><link rel="stylesheet" href="resume-common.css"></head><body class="${variant}"><main>${pages}</main></body></html>\n`;
+    for (const [bodyClass, filename, title, pages] of variants) {
+        const html = `<!doctype html>\n<!-- Generated by scripts/render-resume-html.mjs; edit content.mjs or source locale data. -->\n<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dmytro Barannik - ${title} CV</title><link rel="stylesheet" href="resume-common.css"></head><body class="${bodyClass}"><main>${pages}</main></body></html>\n`;
         fs.writeFileSync(path.join(root, 'src/resume', filename), html);
     }
 }

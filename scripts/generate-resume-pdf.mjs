@@ -25,14 +25,13 @@ function findChromePath() {
             return p;
         }
     }
-    // Also check env var CHROME_PATH
     if (process.env.CHROME_PATH && fs.existsSync(process.env.CHROME_PATH)) {
         return process.env.CHROME_PATH;
     }
     throw new Error('Could not find Google Chrome executable. Please set CHROME_PATH environment variable.');
 }
 
-async function renderResumeToPdf(browser, htmlRelativePath, outputPdfRelativePath) {
+async function renderResumeToPdf(browser, htmlRelativePath, outputPdfRelativePath, expectedPages) {
     const htmlPath = path.resolve(rootDir, htmlRelativePath);
     const outputPath = path.resolve(rootDir, outputPdfRelativePath);
 
@@ -54,29 +53,33 @@ async function renderResumeToPdf(browser, htmlRelativePath, outputPdfRelativePat
         timeout: 30000
     });
 
-    // Ensure fonts and styles are fully loaded
     await page.evaluateHandle('document.fonts.ready');
 
-    const overflow = await page.evaluate(() => [...document.querySelectorAll('.resume-page')].flatMap((sheet, index) => {
-        const content = sheet.querySelector('.page-content').getBoundingClientRect();
-        const footer = sheet.querySelector('footer').getBoundingClientRect();
-        const bounds = sheet.getBoundingClientRect();
-        return content.bottom + 8 > footer.top || footer.bottom > bounds.bottom - 20 || sheet.scrollWidth > sheet.clientWidth ? [index + 1] : [];
-    }));
-    if (errors.length || overflow.length) throw new Error(JSON.stringify({ htmlRelativePath, errors, overflowingPages: overflow }));
+    const check = await page.evaluate(() => {
+        const sheets = [...document.querySelectorAll('.resume-page')];
+        const brokenImages = [...document.querySelectorAll('img')]
+            .filter(img => !img.complete || img.naturalWidth === 0)
+            .map(img => img.getAttribute('src'));
+        const overflow = sheets.flatMap((sheet, index) => {
+            const content = sheet.querySelector('.page-content').getBoundingClientRect();
+            const footer = sheet.querySelector('footer').getBoundingClientRect();
+            const bounds = sheet.getBoundingClientRect();
+            return content.bottom + 6 > footer.top || footer.bottom > bounds.bottom - 18 || sheet.scrollWidth > sheet.clientWidth ? [index + 1] : [];
+        });
+        return { pageCount: sheets.length, brokenImages, overflow };
+    });
 
-    console.log(`Generating PDF -> ${outputPdfRelativePath}...`);
+    if (errors.length || check.brokenImages.length || check.overflow.length || check.pageCount !== expectedPages) {
+        throw new Error(JSON.stringify({ htmlRelativePath, expectedPages, errors, ...check }));
+    }
+
+    console.log(`Generating PDF (${expectedPages}p) -> ${outputPdfRelativePath}...`);
     await page.pdf({
         path: outputPath,
         format: 'A4',
         printBackground: true,
         preferCSSPageSize: true,
-        margin: {
-            top: 0,
-            bottom: 0,
-            left: 0,
-            right: 0
-        }
+        margin: { top: 0, bottom: 0, left: 0, right: 0 }
     });
 
     await page.close();
@@ -108,33 +111,12 @@ async function main() {
     });
 
     try {
-        // 1. Broader Software Engineer CV
-        await renderResumeToPdf(
-            browser,
-            'src/resume/staff.html',
-            'public/Dmytro_Barannik_Software_Engineer_CV.pdf'
-        );
+        await renderResumeToPdf(browser, 'src/resume/ai.html', 'public/Dmytro_Barannik_AI_Product_Engineer_CV.pdf', 1);
+        await renderResumeToPdf(browser, 'src/resume/android-middle.html', 'public/Dmytro_Barannik_Android_Middle_CV.pdf', 1);
+        await renderResumeToPdf(browser, 'src/resume/android.html', 'public/Dmytro_Barannik_Android_Developer_CV.pdf', 2);
+        await renderResumeToPdf(browser, 'src/resume/staff.html', 'public/Dmytro_Barannik_Software_Engineer_CV.pdf', 2);
 
-        // 2. Android Developer CV
-        await renderResumeToPdf(
-            browser,
-            'src/resume/android.html',
-            'public/Dmytro_Barannik_Android_Developer_CV.pdf'
-        );
-
-        // 3. AI-First Product Engineer CV
-        await renderResumeToPdf(
-            browser,
-            'src/resume/ai.html',
-            'public/Dmytro_Barannik_AI_Product_Engineer_CV.pdf'
-        );
-
-        // Keep the old Staff URL working; the canonical broad CV has a neutral title.
-        fs.copyFileSync(path.join(publicDir, 'Dmytro_Barannik_Software_Engineer_CV.pdf'), path.join(publicDir, 'Dmytro_Barannik_Staff_Engineer_CV.pdf'));
-        fs.copyFileSync(path.join(publicDir, 'Dmytro_Barannik_Android_Developer_CV.pdf'), path.join(publicDir, 'Dmytro_Barannik_CV.pdf'));
-        console.log('Updated default download (Android) and legacy Staff URL.');
-
-        console.log('\n🎉 All resume PDFs successfully generated!');
+        console.log('\n🎉 All 4 resume PDFs successfully generated!');
     } finally {
         await browser.close();
     }
