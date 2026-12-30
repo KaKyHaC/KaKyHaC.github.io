@@ -114,7 +114,8 @@ function aiPages() {
         + section('Experience',
             recentArticle('ai', recentIndependent.aiBullets)
             + jobArticle('MEGOGO', career.MEGOGO.compact, { compact: true })
-            + jobArticle('CHI Software', career['CHI Software'].compactAi, { compact: true }))
+            + jobArticle('CHI Software', career['CHI Software'].compactAi, { compact: true })
+            + `<p class="compact-footer-line"><strong>Earlier experience:</strong> Nitrix Studio — Android / Flutter Developer (Aug 2018 - Aug 2020) · Software Engineering Company (NDA) — Android Developer (Sep 2017 - Jun 2018).</p>`)
         + section('Education & languages',
             `<p class="compact-footer-line"><strong>PhD in Electronic Communications & Radio Engineering</strong> · NURE (2020-2025) · Associate Professor, KhNUIA.<br><strong>Languages:</strong> ${esc(languages)}</p>`,
             'closing-section');
