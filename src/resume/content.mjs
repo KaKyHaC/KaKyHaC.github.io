@@ -38,7 +38,7 @@ export const proofPoints = {
     androidMiddle: [
         [verifiedMetrics.googlePlayDownloads.display, 'Google Play downloads'],
         ['Kotlin · Compose', 'Coroutines · Flow · Room'],
-        ['8+ yrs · Remote', 'Hands-on delivery']
+        ['Mobile · Android TV', 'OTT, devices & Play Store']
     ],
     android: [
         [verifiedMetrics.googlePlayDownloads.display, 'Google Play downloads'],
@@ -62,23 +62,24 @@ export const recentIndependent = {
         software: 'Founder & Software Engineer'
     },
     aiBullets: [
-        { lead: 'Delivered production web platforms from spec to launch', text: 'building ESMEE (React, Next.js), ProKlimat (Astro, JavaScript) and Klinik Bangsar South (REST APIs, WCAG 2.1 AA) on Cloudflare Pages.' },
-        { lead: 'Shipped People Notes (AI Agent CRM) and AI Quotas', text: `built an offline-first Android CRM (Room, Firebase Firestore, Gemini LLM APIs, Play Billing) plus a TypeScript Open VSX extension (${verifiedMetrics.aiQuotasDownloads.display} downloads, MIT).` },
-        { lead: 'Built daily AI-first engineering workflows', text: 'orchestrating AI Agents in Antigravity IDE, OpenAI Codex and Cursor with custom SKILL.md modules, MCP servers, unit testing, CI/CD and Git Flow.' }
+        { lead: 'Delivered production web platforms from spec to launch:', text: 'built ESMEE (React, Next.js), ProKlimat (Astro, JavaScript) and Klinik Bangsar South (REST APIs, WCAG 2.1 AA) on Cloudflare Pages.' },
+        { lead: 'Shipped People Notes (AI Agent CRM):', text: 'built an offline-first Android CRM (Kotlin, Compose, Room, Cloud Firestore, Gemini LLM APIs, Play Billing) parsing natural language into structured updates.' },
+        { lead: `Released AI Quotas (${verifiedMetrics.aiQuotasDownloads.display} Open VSX downloads):`, text: 'engineered a zero-dependency TypeScript IDE extension tracking Codex and Antigravity usage budgets across 15 languages (MIT).' },
+        { lead: 'Built daily AI-first engineering workflows:', text: 'orchestrated AI Agents in Antigravity IDE, OpenAI Codex and Cursor with custom SKILL.md modules, MCP servers, prompt evals, CI/CD and Git Flow.' }
     ],
     androidMiddleBullets: [
         { lead: 'Built and maintained native Android apps in Kotlin & Jetpack Compose', text: `across Dimalina Studio (${verifiedMetrics.googlePlayDownloads.display} Google Play downloads, Tic-Tac-Toe ${verifiedMetrics.ticTacToeDownloads.display}, People Notes CRM with Room, Firebase Firestore, WorkManager, Hilt & Play Billing).` },
-        { lead: 'Used AI coding tools in daily feature work', text: 'applying OpenAI Codex, Cursor and Antigravity IDE for task breakdown, JUnit test drafting and code review before Play Store releases.' }
+        { lead: 'Applied AI coding tools in daily feature work:', text: 'used OpenAI Codex, Cursor and Antigravity IDE for task breakdown, JUnit test drafting and code review before Play Store releases.' }
     ],
     androidBullets: [
-        { lead: 'Dimalina Studio product ownership', text: `built and maintained consumer Android products (${verifiedMetrics.googlePlayDownloads.display} Google Play downloads, Tic-Tac-Toe ${verifiedMetrics.ticTacToeDownloads.display}) using Kotlin, Compose, Firebase, Hilt, AdMob and Play Billing.` },
-        { lead: 'Shipped People Notes: AI Agent CRM', text: 'an offline-first Android CRM (Kotlin, Compose, Room, Firestore, WorkManager, Play Billing) using Gemini LLM APIs to propose structured updates.' },
-        { lead: 'Applied spec-driven AI-assisted delivery', text: `using Antigravity IDE, OpenAI Codex and Cursor for feature work, JUnit testing and released AI Quotas (${verifiedMetrics.aiQuotasDownloads.display} Open VSX downloads).` }
+        { lead: 'Dimalina Studio product ownership:', text: `built and maintained consumer Android products (${verifiedMetrics.googlePlayDownloads.display} Google Play downloads, Tic-Tac-Toe ${verifiedMetrics.ticTacToeDownloads.display}) using Kotlin, Compose, Firebase, Hilt, AdMob and Play Billing.` },
+        { lead: 'Shipped People Notes (AI Agent CRM):', text: 'built an offline-first Android CRM (Kotlin, Compose, Room, Firestore, WorkManager, Play Billing) using Gemini LLM APIs for structured updates.' },
+        { lead: 'Applied spec-driven AI-assisted delivery:', text: `used Antigravity IDE, OpenAI Codex and Cursor for feature work and JUnit testing, and released AI Quotas (${verifiedMetrics.aiQuotasDownloads.display} Open VSX downloads).` }
     ],
     softwareBullets: [
-        { lead: 'Delivered production web platforms', text: 'architecting ESMEE (Next.js), ProKlimat (Astro) and Klinik Bangsar South (Vite, WCAG 2.1 AA) from specification to Cloudflare Pages production.' },
+        { lead: 'Delivered production web platforms:', text: 'architected ESMEE (Next.js), ProKlimat (Astro) and Klinik Bangsar South (Vite, WCAG 2.1 AA) from specification to Cloudflare Pages production.' },
         { lead: 'Shipped mobile and AI developer products', text: `including Dimalina Studio apps (${verifiedMetrics.googlePlayDownloads.display} Google Play downloads), People Notes (Gemini AI CRM) and AI Quotas (${verifiedMetrics.aiQuotasDownloads.display} Open VSX downloads, MIT).` },
-        { lead: 'Integrated daily AI-assisted engineering', text: 'combining Antigravity IDE, OpenAI Codex and Cursor with custom SKILL.md modules, MCP workflows and build/test verification.' }
+        { lead: 'Integrated daily AI-assisted engineering:', text: 'combined Antigravity IDE, OpenAI Codex and Cursor with custom SKILL.md modules, MCP workflows and build/test verification.' }
     ]
 };
 
@@ -102,7 +103,7 @@ export const career = {
         ],
         software: [
             { lead: 'Modernized the Android streaming client (millions of users)', text: 'by migrating legacy XML UI to Jetpack Compose across mobile and Android TV applications.' },
-            { lead: 'Delivered playback entry, purchase and parental-control flows', text: 'for mobile and Android TV using ExoPlayer-related product workflows.' },
+            { lead: 'Delivered playback entry, purchase and parental-control flows', text: 'for mobile and Android TV using ExoPlayer playback workflows.' },
             { lead: 'Built acquisition and multi-module navigation paths', text: 'with Install Referrer, custom URI schemes and improved error handling across modules.' }
         ]
     },
@@ -162,24 +163,24 @@ export const career = {
 };
 
 export const aiSkills = [
-    ['AI & agentic SDLC', 'Google Antigravity IDE, OpenAI Codex, Cursor, Gemini, LLM APIs, AI Agents, MCP servers, custom skills (SKILL.md), spec-driven delivery'],
-    ['Web & full-stack', 'TypeScript, JavaScript, Next.js, React, Astro, REST APIs, Firestore, Firebase, Cloudflare Pages, CSS3'],
-    ['Mobile & releases', 'Kotlin, Jetpack Compose, Android SDK, Flutter/Dart, Firebase, Room, Google Play Console & Billing'],
+    ['AI & agentic SDLC', 'Google Antigravity IDE, OpenAI Codex, Cursor, OpenAI API, Claude API, Gemini API, Prompt Engineering, Evals, AI Agents, MCP servers, custom skills (SKILL.md)'],
+    ['Web & backend', 'TypeScript, JavaScript, Node.js, Next.js, React, Astro, REST APIs, SQL, PostgreSQL, Firebase/Firestore, Cloudflare Pages, CSS3'],
+    ['Mobile & releases', 'Kotlin, Jetpack Compose, Android SDK, Flutter/Dart, Room, Google Play Console & Billing'],
     ['Security & quality', 'Human-in-the-loop AI code review, prompt-injection awareness, PhD in info security, JUnit, CI/CD, Git Flow']
 ];
 
 export const androidMiddleSkills = [
-    ['Android & UI', 'Kotlin, Java, Android SDK, Jetpack Compose, XML Views, Material 3, Android TV'],
-    ['Architecture & async', 'MVVM, MVI, Clean Architecture, Coroutines, Flow, Hilt, Koin, Dagger 2'],
-    ['Data & integrations', 'Room, Retrofit, OkHttp, REST, WebSockets, WorkManager, Firebase, Play Billing, ExoPlayer'],
-    ['Quality & AI tools', 'JUnit, Mockito, Git Flow, CI/CD, Google Play releases, OpenAI Codex, Cursor, Antigravity IDE']
+    ['Android & UI', 'Kotlin, Java, Android SDK, Jetpack Compose, Navigation Compose, XML Views, Material 3, Android TV'],
+    ['Architecture & async', 'MVVM, MVI, Clean Architecture, Multi-module, Coroutines, Flow, Hilt, Koin, Dagger 2'],
+    ['Data & integrations', 'Room, DataStore, Retrofit, OkHttp, REST, WebSockets, WorkManager, Firebase, Crashlytics, Play Billing, ExoPlayer'],
+    ['Quality & AI tools', 'Gradle, JUnit, Mockito, MockK, Git Flow, CI/CD, Play Console, OpenAI Codex, Cursor, Antigravity IDE']
 ];
 
 export const androidSkills = [
-    ['Android & UI', 'Kotlin, Java, Android SDK, Jetpack Compose, XML Views, Material 3, Android TV'],
-    ['Architecture & async', 'MVVM, MVI, Clean Architecture, Coroutines, Flow, RxJava, Dagger/Hilt, Koin'],
-    ['Data & media', 'Room, Retrofit, OkHttp, REST, WebSockets, Firebase, WorkManager, Play Billing, ExoPlayer'],
-    ['Devices & quality', 'CameraX/Camera2, BLE, Wi-Fi Direct, NDK/JNI, JUnit, Mockito, Robolectric, CI/CD, Play Console'],
+    ['Android & UI', 'Kotlin, Java, Android SDK, Jetpack Compose, Navigation Compose, XML Views, Material 3, Android TV, KMP'],
+    ['Architecture & async', 'MVVM, MVI, Clean Architecture, Multi-module, Coroutines, Flow, RxJava, Dagger/Hilt, Koin'],
+    ['Data & media', 'Room, DataStore, Retrofit, OkHttp, REST, WebSockets, Firebase, Crashlytics, WorkManager, Play Billing, ExoPlayer'],
+    ['Devices & quality', 'Gradle, CameraX/Camera2, BLE, Wi-Fi Direct, NDK/JNI, JUnit, Mockito, MockK, Robolectric, CI/CD, Play Console'],
     ['AI-assisted delivery', 'Google Antigravity IDE, OpenAI Codex, Cursor, Gemini, spec-driven decomposition, code review']
 ];
 
@@ -196,6 +197,7 @@ export const projects = {
         {
             id: 'tic-tac-toe',
             roleOverride: 'Android Developer',
+            dateOverride: '2025',
             bullets: [
                 `Reached ${verifiedMetrics.ticTacToeDownloads.display} Google Play downloads with local, online and ranked multiplayer modes.`,
                 'Built real-time Cloud Firestore synchronization, configurable AI opponents and a Jetpack Compose UI.'
@@ -205,6 +207,7 @@ export const projects = {
         {
             id: 'people-notes',
             roleOverride: 'Android Developer',
+            dateOverride: '2025',
             bullets: [
                 'Shipped an offline-first personal CRM with cloud sync, reminders and Google Play Billing.',
                 'Integrated Gemini to parse natural-language requests into structured contact/event updates for user confirmation.'
@@ -214,6 +217,7 @@ export const projects = {
         {
             id: 'lucky-loot-boxes',
             roleOverride: 'Android Developer',
+            dateOverride: '2026',
             bullets: [
                 'Implemented a collection and probability-driven mobile game with custom Compose animations.',
                 'Integrated Google Play Games cloud sync, achievements, leaderboards, AdMob and Play Billing.'

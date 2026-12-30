@@ -17,7 +17,7 @@ const link = (url, label) => `<a href="${esc(url)}">${esc(label)}</a>`;
 const section = (title, body, className = '') => `<section class="${esc(className)}"><h2>${esc(title)}</h2>${body}</section>`;
 const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const date = value => value === 'Present' ? value : `${months[Number(value.split('.')[0]) - 1]} ${value.split('.')[1]}`;
-const period = item => `${date(item.start_date)} - ${date(item.end_date)}`;
+const period = item => `${date(item.start_date)} – ${date(item.end_date)}`;
 
 const getJob = company => {
     const found = experience.find(item => item.company_name === company);
@@ -58,7 +58,7 @@ function projectArticles(items) {
         return `<article class="project-item">
             <div class="project-header">
                 <div class="project-header-left"><h3>${link(url, project.title.replaceAll('—', '-'))}</h3><p class="job-title">${esc(cleanRole)}</p></div>
-                <span class="project-date">${esc(project.date.replaceAll('–', '-'))}</span>
+                <span class="project-date">${esc(item.dateOverride || project.date.replaceAll(' - ', ' – '))}</span>
             </div>
             ${bulletsHtml}${stackHtml}
         </article>`;
@@ -67,7 +67,7 @@ function projectArticles(items) {
 
 const skillsHtml = skills => `<dl class="skills-list">${skills.map(([name, value]) => `<div><dt>${esc(name)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`;
 const degrees = education.higher_education.degrees;
-const educationHtml = degrees.map(degree => `<p class="degree"><strong>${esc(degree.level)} · ${esc(degree.specialty)}</strong><br><span>${esc(degree.institution)} · ${esc(degree.start_year)}-${esc(degree.end_year)}</span></p>`).join('');
+const educationHtml = degrees.map(degree => `<p class="degree"><strong>${esc(degree.level)} · ${esc(degree.specialty)}</strong><br><span>${esc(degree.institution)} · ${esc(degree.start_year)}–${esc(degree.end_year)}</span></p>`).join('');
 const currentAcademic = getJob('KhNUIA');
 const formerAcademic = getJob('MITI');
 const teachingHtml = `<p class="credential"><strong>${esc(currentAcademic.company_name)} · ${esc(currentAcademic.role)}</strong><br><span>${esc(period(currentAcademic))}</span></p>
@@ -115,10 +115,9 @@ function aiPages() {
             recentArticle('ai', recentIndependent.aiBullets)
             + jobArticle('MEGOGO', career.MEGOGO.compact, { compact: true })
             + jobArticle('CHI Software', career['CHI Software'].compactAi, { compact: true })
-            + jobArticle('Nitrix Studio', career['Nitrix Studio'].compactAi, { compact: true })
-            + jobArticle('IT Company', career['IT Company'].compact, { compact: true, companyOverride: 'Software Engineering Company (NDA)' }))
+            + '<p class="compact-footer-line"><strong>Earlier Commercial Engineering (2017–2020):</strong> Android &amp; Flutter applications at Nitrix Studio and embedded Android/Java systems (Software Engineering Company, NDA).</p>')
         + section('Education & languages',
-            `<p class="compact-footer-line"><strong>PhD in Electronic Communications & Radio Engineering</strong> · NURE (2020-2025) · Associate Professor, KhNUIA.<br><strong>Languages:</strong> ${esc(languages)}</p>`,
+            `<p class="compact-footer-line"><strong>PhD in Electronic Communications & Radio Engineering</strong> · NURE (2020–2025) · Associate Professor, KhNUIA.<br><strong>Languages:</strong> ${esc(languages)}</p>`,
             'closing-section');
     return page(pageOne, 1, 1, title);
 }
@@ -131,10 +130,9 @@ function androidMiddlePages() {
             recentArticle('androidMiddle', recentIndependent.androidMiddleBullets)
             + jobArticle('MEGOGO', career.MEGOGO.middle, { compact: true })
             + jobArticle('CHI Software', career['CHI Software'].middle, { compact: true, roleOverride: career['CHI Software'].middleRole })
-            + jobArticle('Nitrix Studio', career['Nitrix Studio'].shared, { compact: true })
-            + jobArticle('IT Company', career['IT Company'].compact, { compact: true, companyOverride: 'Software Engineering Company (NDA)' }))
+            + '<p class="compact-footer-line"><strong>Earlier Commercial Experience (2017–2020):</strong> Native Android &amp; Flutter apps (ExoPlayer, Android Auto/TV) at Nitrix Studio and embedded Android/Java dashboards.</p>')
         + section('Education & languages',
-            `<p class="compact-footer-line"><strong>Master's Degree in Computer Engineering (With Honours)</strong> · NURE (2018-2019).<br><strong>Languages:</strong> ${esc(languages)}</p>`,
+            `<p class="compact-footer-line"><strong>Master's Degree in Computer Engineering (With Honours)</strong> · NURE (2018–2019).<br><strong>Languages:</strong> ${esc(languages)}</p>`,
             'closing-section');
     return page(pageOne, 1, 1, title);
 }
