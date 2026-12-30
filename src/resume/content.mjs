@@ -89,6 +89,11 @@ export const career = {
             { lead: 'Modernized a large OTT streaming service (millions of users)', text: 'migrating legacy XML screens to Jetpack Compose with Kotlin, Coroutines, Flow, Koin/Dagger DI and CI/CD.' },
             { lead: 'Implemented playback, REST APIs and deep-link flows', text: 'using Retrofit/OkHttp, in-app purchases, parental controls, Install Referrer, custom URIs and JUnit/Mockito unit testing.' }
         ],
+        middle: [
+            { lead: 'Modernized a large OTT streaming service (millions of users)', text: 'migrating legacy XML screens to Jetpack Compose with Kotlin, Coroutines, Flow, Koin/Dagger DI and Android TV support.' },
+            { lead: 'Implemented playback, REST APIs and monetization flows', text: 'using Retrofit/OkHttp, in-app purchases, parental controls, Install Referrer and custom URI deep-link routing.' },
+            { lead: 'Improved release stability and test coverage', text: 'writing JUnit/Mockito unit tests, maintaining CI/CD pipelines and resolving edge cases with product, QA and backend teams.' }
+        ],
         android: [
             { lead: 'Modernized production UI for a large OTT streaming service (millions of users)', text: 'by migrating legacy XML screens to Jetpack Compose with Kotlin, Coroutines and Flow across mobile and Android TV.' },
             { lead: 'Implemented playback entry, REST APIs and access-control flows', text: 'using Retrofit, OkHttp, Koin/Dagger dependency injection, in-app purchases and parental controls.' },
@@ -107,6 +112,11 @@ export const career = {
         compactMiddle: [
             { lead: 'Developed Android apps for healthcare, smart home and security products', text: 'using Kotlin, MVVM, Clean Architecture, Coroutines, Flow, Hilt/Dagger 2 DI, Retrofit/OkHttp, Room and Firebase.' },
             { lead: 'Integrated hardware, background sync and testing', text: 'working with CameraX/Camera2, BLE, WorkManager, C++ OCR via JNI/NDK, JUnit/Mockito unit testing, Git Flow and CI/CD.' }
+        ],
+        middle: [
+            { lead: 'Developed healthcare and clinical Android apps', text: 'in cross-functional teams using Kotlin, MVVM, Clean Architecture, Coroutines, Flow, Hilt/Dagger 2 DI, Room and Firebase.' },
+            { lead: 'Built Smart Home and security product features', text: 'integrating Retrofit/OkHttp REST APIs, BLE, WebSockets, WorkManager and custom UI flows.' },
+            { lead: 'Integrated device hardware and automated testing', text: 'working with CameraX/Camera2, C++ OCR via JNI/NDK, JUnit/Mockito unit tests, code reviews, Git Flow and CI/CD.' }
         ],
         compactAi: [
             { lead: 'Delivered production mobile systems in cross-functional teams', text: 'across healthcare, smart home and security using Kotlin, Clean Architecture, REST APIs, BLE, CameraX and JNI/NDK.' },
@@ -130,6 +140,10 @@ export const career = {
         compactMiddle: [
             { lead: 'Built native Android and Flutter apps', text: 'using Kotlin, Java, Dart, MVVM/MVP and BLoC with ExoPlayer playback, offline downloads, Android Auto and Android TV.' }
         ],
+        compactAi: [
+            { lead: 'Built native Android and Flutter applications', text: 'using Kotlin, Java, Dart, MVVM/MVP and BLoC with REST APIs, WebSockets and local persistence.' },
+            { lead: 'Delivered cross-platform media products', text: 'with ExoPlayer playback, offline downloads, Android Auto and Android TV adaptation.' }
+        ],
         shared: [
             { lead: 'Built native Android and Flutter applications', text: 'using Kotlin, Java, Dart, MVVM/MVP and BLoC with REST APIs, WebSockets and local persistence.' },
             { lead: 'Delivered media experiences', text: 'with ExoPlayer playback, offline downloads, Android Auto integration and Android TV adaptation.' }
@@ -137,6 +151,9 @@ export const career = {
     },
     'IT Company': {
         company: 'IT Company',
+        compact: [
+            { lead: 'Developed LiftApp embedded Android dashboards', text: 'in Java with a native C++ SerialPort library (FT232 hardware), Wi-Fi Direct remote configuration and automated tablet updates.' }
+        ],
         shared: [
             { lead: 'Developed LiftApp elevator dashboards', text: 'in Java with a native C++ SerialPort library for continuous FT232 hardware communication.' },
             { lead: 'Built device-management workflows', text: 'for Wi-Fi Direct remote configuration, boot handling and automated application updates on installed tablets.' }

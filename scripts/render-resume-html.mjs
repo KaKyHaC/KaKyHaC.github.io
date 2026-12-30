@@ -115,7 +115,8 @@ function aiPages() {
             recentArticle('ai', recentIndependent.aiBullets)
             + jobArticle('MEGOGO', career.MEGOGO.compact, { compact: true })
             + jobArticle('CHI Software', career['CHI Software'].compactAi, { compact: true })
-            + `<p class="compact-footer-line"><strong>Earlier experience:</strong> Nitrix Studio — Android / Flutter Developer (Aug 2018 - Aug 2020) · Software Engineering Company (NDA) — Android Developer (Sep 2017 - Jun 2018).</p>`)
+            + jobArticle('Nitrix Studio', career['Nitrix Studio'].compactAi, { compact: true })
+            + jobArticle('IT Company', career['IT Company'].compact, { compact: true, companyOverride: 'Software Engineering Company (NDA)' }))
         + section('Education & languages',
             `<p class="compact-footer-line"><strong>PhD in Electronic Communications & Radio Engineering</strong> · NURE (2020-2025) · Associate Professor, KhNUIA.<br><strong>Languages:</strong> ${esc(languages)}</p>`,
             'closing-section');
@@ -128,9 +129,10 @@ function androidMiddlePages() {
         + section('Core skills', skillsHtml(androidMiddleSkills), 'skills-compact')
         + section('Experience',
             recentArticle('androidMiddle', recentIndependent.androidMiddleBullets)
-            + jobArticle('MEGOGO', career.MEGOGO.compact, { compact: true })
-            + jobArticle('CHI Software', career['CHI Software'].compactMiddle, { compact: true, roleOverride: career['CHI Software'].middleRole })
-            + jobArticle('Nitrix Studio', career['Nitrix Studio'].compactMiddle, { compact: true }))
+            + jobArticle('MEGOGO', career.MEGOGO.middle, { compact: true })
+            + jobArticle('CHI Software', career['CHI Software'].middle, { compact: true, roleOverride: career['CHI Software'].middleRole })
+            + jobArticle('Nitrix Studio', career['Nitrix Studio'].shared, { compact: true })
+            + jobArticle('IT Company', career['IT Company'].compact, { compact: true, companyOverride: 'Software Engineering Company (NDA)' }))
         + section('Education & languages',
             `<p class="compact-footer-line"><strong>Master's Degree in Computer Engineering (With Honours)</strong> · NURE (2018-2019).<br><strong>Languages:</strong> ${esc(languages)}</p>`,
             'closing-section');

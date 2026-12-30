@@ -324,8 +324,8 @@ footer {
 
 /* One-page tight editorial density */
 body.one-page {
-    font-size: 8.95pt;
-    line-height: 1.28;
+    font-size: 9.2pt;
+    line-height: 1.31;
 }
 
 body.one-page .resume-page {
@@ -344,13 +344,13 @@ body.one-page .header-avatar {
 
 body.one-page h1 { font-size: 21pt; }
 body.one-page .role { font-size: 11pt; margin: 1.5px 0 3px; }
-body.one-page section { margin-bottom: 5.5px; }
+body.one-page section { margin-bottom: 6px; }
 body.one-page h2 { font-size: 8.8pt; margin-bottom: 3px; }
 body.one-page .proof-strip { margin-bottom: 6px; }
 body.one-page .proof-strip div { padding: 3.5px 8px; }
 body.one-page .skills-compact { padding: 4.5px 8px; margin-bottom: 6px; }
-body.one-page .skills-list > div { margin-bottom: 1.5px; font-size: 8.6pt; }
-body.one-page article { margin-bottom: 5px; }
+body.one-page .skills-list > div { margin-bottom: 1.5px; font-size: 8.8pt; }
+body.one-page article { margin-bottom: 5.5px; }
 body.one-page li { margin-bottom: 1.5px; }
 
 @page { size: A4; margin: 0; }
