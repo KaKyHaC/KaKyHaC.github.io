@@ -90,13 +90,15 @@ export const career = {
             { lead: 'Implemented playback, access and deep-link flows', text: 'covering channel availability, in-app purchases, parental controls, Install Referrer and custom URI navigation.' }
         ],
         android: [
-            { lead: 'Modernized production UI for a large OTT streaming service (millions of users)', text: 'by migrating legacy XML screens to Jetpack Compose across mobile and Android TV.' },
+            { lead: 'Modernized production UI for a large OTT streaming service (millions of users)', text: 'by migrating legacy XML screens to Jetpack Compose across mobile and Android TV applications.' },
             { lead: 'Implemented playback entry and access-control flows', text: 'handling channel availability, in-app purchases and parental controls in a high-traffic streaming product.' },
-            { lead: 'Built acquisition and multi-module navigation paths', text: 'using Install Referrer, custom URI schemes and strengthened error handling across modules.' }
+            { lead: 'Built acquisition and multi-module navigation paths', text: 'using Install Referrer, custom URI schemes and structured deep-link routing.' },
+            { lead: 'Strengthened navigation stability and error handling', text: 'resolving edge cases across modules in coordination with product, QA and backend teams.' }
         ],
         software: [
-            { lead: 'Modernized the Android streaming client (millions of users)', text: 'by migrating legacy XML UI to Jetpack Compose and strengthening multi-module navigation and error handling.' },
-            { lead: 'Delivered playback entry, purchase and deep-link flows', text: 'for mobile and Android TV using ExoPlayer-related workflows, Install Referrer and custom URI schemes.' }
+            { lead: 'Modernized the Android streaming client (millions of users)', text: 'by migrating legacy XML UI to Jetpack Compose across mobile and Android TV applications.' },
+            { lead: 'Delivered playback entry, purchase and parental-control flows', text: 'for mobile and Android TV using ExoPlayer-related product workflows.' },
+            { lead: 'Built acquisition and multi-module navigation paths', text: 'with Install Referrer, custom URI schemes and improved error handling across modules.' }
         ]
     },
     'CHI Software': {
@@ -111,13 +113,16 @@ export const career = {
             { lead: 'Led technical delivery and quality practices', text: 'conducting code reviews, mentoring developers, running technical interviews and maintaining CI/CD pipelines.' }
         ],
         android: [
-            { lead: 'Delivered Android systems across cross-functional product teams', text: 'building healthcare, smart home and field inspection apps with Kotlin, MVVM, Clean Architecture, Coroutines and Flow.' },
-            { lead: 'Integrated camera, hardware and native processing', text: 'combining CameraX/Camera2, BLE, geotagged media, Room and a C++ OCR engine through JNI/NDK.' },
-            { lead: 'Led Android delivery on Smart Home', text: 'conducting code reviews, mentoring developers, running technical interviews and establishing CI/CD pipelines.' }
+            { lead: 'Delivered healthcare and clinical Android systems', text: 'in cross-functional product teams using Kotlin, MVVM, Clean Architecture, Coroutines, Flow and Room.' },
+            { lead: 'Built Smart Home and connected-device applications', text: 'integrating hardware via BLE, WebSockets, custom protocols and tailored UI animations.' },
+            { lead: 'Engineered security and computer-vision field features', text: 'combining CameraX/Camera2, geotagged media and a C++ OCR engine connected through JNI/NDK.' },
+            { lead: 'Led Android delivery on Smart Home', text: 'driving architecture decisions, code reviews, developer mentoring, technical interviews and CI/CD pipelines.' }
         ],
         software: [
-            { lead: 'Delivered mobile systems across healthcare, smart home and security', text: 'combining Kotlin architectures with camera, map, authentication, local storage and BLE/hardware integrations.' },
-            { lead: 'Led technical delivery in cross-functional teams', text: 'through architecture decisions, code reviews, developer mentoring, technical interviews and CI/CD practices.' }
+            { lead: 'Delivered healthcare and clinical mobile systems', text: 'in cross-functional product teams using Kotlin, Clean Architecture, Coroutines, Flow and local persistence.' },
+            { lead: 'Built Smart Home and IoT companion applications', text: 'integrating connected hardware via BLE, WebSockets, custom device protocols and responsive UI.' },
+            { lead: 'Engineered camera and native C++ integrations', text: 'connecting CameraX/Camera2, maps and an OCR engine through JNI/NDK.' },
+            { lead: 'Led technical delivery across teams', text: 'through architecture decisions, code reviews, developer mentoring, technical interviews and CI/CD practices.' }
         ]
     },
     'Nitrix Studio': {
@@ -171,14 +176,71 @@ export const softwareSkills = [
 
 export const projects = {
     androidSecondary: [
-        { id: 'tic-tac-toe', roleOverride: 'Android Developer', lead: `Reached ${verifiedMetrics.ticTacToeDownloads.display} Google Play downloads`, text: 'with local, online and ranked play, Firestore synchronization, AI opponents and a Jetpack Compose UI.' },
-        { id: 'people-notes', roleOverride: 'Android Developer', lead: 'Shipped an offline-first AI Agent CRM', text: 'in Kotlin and Jetpack Compose with Room, Cloud Firestore sync, Play Billing and Gemini structured contact/event proposals.' },
-        { id: 'lucky-loot-boxes', roleOverride: 'Android Developer', lead: 'Implemented a collection and probability-driven game', text: 'with Compose animations, Play Games cloud sync, achievements, leaderboards, AdMob and Play Billing.' }
+        {
+            id: 'tic-tac-toe',
+            roleOverride: 'Android Developer',
+            bullets: [
+                `Reached ${verifiedMetrics.ticTacToeDownloads.display} Google Play downloads with local, online and ranked multiplayer modes.`,
+                'Built real-time Cloud Firestore synchronization, configurable AI opponents and a Jetpack Compose UI.'
+            ],
+            stack: 'Kotlin, Jetpack Compose, Cloud Firestore, Room, Play Billing'
+        },
+        {
+            id: 'people-notes',
+            roleOverride: 'Android Developer',
+            bullets: [
+                'Shipped an offline-first personal CRM with cloud sync, reminders and Google Play Billing.',
+                'Integrated Gemini to parse natural-language requests into structured contact/event updates for user confirmation.'
+            ],
+            stack: 'Kotlin, Jetpack Compose, Room, Firestore, Gemini API, Play Billing'
+        },
+        {
+            id: 'lucky-loot-boxes',
+            roleOverride: 'Android Developer',
+            bullets: [
+                'Implemented a collection and probability-driven mobile game with custom Compose animations.',
+                'Integrated Google Play Games cloud sync, achievements, leaderboards, AdMob and Play Billing.'
+            ],
+            stack: 'Kotlin, Jetpack Compose, Play Games Services, AdMob, Play Billing'
+        }
     ],
     softwareSecondary: [
-        { id: 'libpolycodec', lead: 'Developed a cross-platform C++20 compression library', text: 'with modular encode/decode pipelines, explicit allocation policies, CMake toolchains and SIMD implementations.' },
-        { id: 'lora-iot-network', lead: 'Developed ESP32/LoRa telemetry firmware', text: 'with sensor acquisition, radio communication, MQTT integration and embedded C++ components.' },
-        { id: 'ai-quota-monitor', roleOverride: 'Creator & Engineer', lead: `Published an open-source IDE extension (${verifiedMetrics.aiQuotasDownloads.display} Open VSX downloads)`, text: 'tracking Codex and Antigravity quotas in TypeScript with zero runtime dependencies and 15 languages.' }
+        {
+            id: 'esmee-bionics',
+            roleOverride: 'Lead Web Architect',
+            bullets: [
+                'Architected a modular Next.js medical product platform with interactive fitting pathways and co-funding flows.',
+                'Implemented WCAG 2.1 AA accessibility, JSON-LD medical schema and Cloudflare Pages edge delivery.'
+            ],
+            stack: 'Next.js, React, JavaScript, CSS3, Cloudflare Pages, JSON-LD, WCAG 2.1 AA'
+        },
+        {
+            id: 'libpolycodec',
+            roleOverride: 'C++ Software Architect',
+            bullets: [
+                'Architected a cross-platform C++20 compression library with zero-allocation static-pool and heap policies.',
+                'Implemented polyadic coding (OPC) pipelines with CMake toolchains and SIMD (AVX/NEON) acceleration.'
+            ],
+            stack: 'C++20, CMake, SIMD (AVX/NEON), Zero-Allocation Architecture, Android NDK'
+        },
+        {
+            id: 'lora-iot-network',
+            roleOverride: 'IoT Firmware Engineer',
+            bullets: [
+                'Developed ESP32/LoRa telemetry firmware for sensor acquisition and long-range packet transmission.',
+                'Integrated MQTT broker ingestion and embedded C++ processing components.'
+            ],
+            stack: 'ESP32, LoRa (SX1276), C++, MQTT, Node-RED'
+        },
+        {
+            id: 'ai-quota-monitor',
+            roleOverride: 'Creator & Engineer',
+            bullets: [
+                `Published an open-source IDE extension (${verifiedMetrics.aiQuotasDownloads.display} Open VSX downloads, MIT) for Codex and Antigravity quotas.`,
+                'Built a zero-dependency TypeScript architecture with status bar pins, budget carry-over and 15 languages.'
+            ],
+            stack: 'TypeScript, VS Code Extension API, OpenAI Codex CLI, Antigravity IDE, i18n'
+        }
     ]
 };
 

@@ -42,7 +42,7 @@ function jobArticle(company, items, { compact = false, roleOverride = null, comp
 }
 
 function recentArticle(variantKey, items) {
-    return `<article class="experience-item current-work">
+    return `<article class="experience-item">
         <div class="article-heading"><h3>${esc(recentIndependent.company)}</h3><p class="job-title">${esc(recentIndependent.roles[variantKey])}</p></div>
         <p class="meta">${esc(recentIndependent.period)}</p>${richBullets(items)}
     </article>`;
@@ -53,10 +53,14 @@ function projectArticles(items) {
         const project = getProject(item.id);
         const url = project.playStoreLink || project.liveLink || project.githubLink || `https://dvbarannik.github.io/projects/${project.id}/`;
         const cleanRole = item.roleOverride || String(project.role || '').replace(/^Solo\s+/i, '');
+        const bulletsHtml = `<ul>${item.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>`;
+        const stackHtml = item.stack ? `<p class="project-stack"><strong>Stack:</strong> ${esc(item.stack)}</p>` : '';
         return `<article class="project-item">
-            <div class="article-heading"><h3>${link(url, project.title.replaceAll('—', '-'))}</h3><p class="job-title">${esc(cleanRole)}</p></div>
-            <p class="meta">${esc(project.date.replaceAll('–', '-'))}</p>
-            <p><strong>${esc(item.lead)}</strong> ${esc(item.text)}</p>
+            <div class="project-header">
+                <div class="project-header-left"><h3>${link(url, project.title.replaceAll('—', '-'))}</h3><p class="job-title">${esc(cleanRole)}</p></div>
+                <span class="project-date">${esc(project.date.replaceAll('–', '-'))}</span>
+            </div>
+            ${bulletsHtml}${stackHtml}
         </article>`;
     }).join('');
 }
@@ -69,7 +73,15 @@ const formerAcademic = getJob('MITI');
 const teachingHtml = `<p class="credential"><strong>${esc(currentAcademic.company_name)} · ${esc(currentAcademic.role)}</strong><br><span>${esc(period(currentAcademic))}</span></p>
 <p class="credential"><strong>${esc(formerAcademic.company_name)} · ${esc(formerAcademic.role)}</strong><br><span>${esc(period(formerAcademic))}</span></p>`;
 const patent = research.patents[0];
-const researchHtml = `<p class="research-copy">PhD research in steganographic coding and secure video transmission. Co-inventor of utility model patent <strong>${esc(patent.patent_number)}</strong> (${esc(patent.year)}): ${esc(patent.title)}.</p>`;
+const pubCount = Array.isArray(research.publications) ? research.publications.length : 0;
+const monographCount = Array.isArray(research.monographs) ? research.monographs.length : 0;
+const scopusUrl = research.academic_profiles?.Scopus;
+const orcidUrl = research.academic_profiles?.ORCID;
+const profileLinks = [
+    scopusUrl ? link(scopusUrl, 'Scopus') : null,
+    orcidUrl ? link(orcidUrl, 'ORCID') : null
+].filter(Boolean).join(' · ');
+const researchHtml = `<p class="research-copy">PhD research in steganographic coding and secure video transmission (${pubCount} academic publications, ${monographCount} monograph${profileLinks ? ` · ${profileLinks}` : ''}). Co-inventor of utility model patent <strong>${esc(patent.patent_number)}</strong> (${esc(patent.year)}): ${esc(patent.title)}.</p>`;
 
 const contact = `<p class="availability">Ukraine · Remote (EU / Worldwide) · B2B</p>
 <p class="contacts">${link('mailto:d.v.barannik@gmail.com','d.v.barannik@gmail.com')} · ${link('tel:+380661748228','+380 66 174 82 28')} · ${link('https://t.me/dima_barannik','t.me/dima_barannik')}<br>${link('https://dvbarannik.github.io/','dvbarannik.github.io')} · ${link('https://www.linkedin.com/in/dmitry-barannik','linkedin.com/in/dmitry-barannik')} · ${link('https://github.com/KaKyHaC','github.com/KaKyHaC')} · ${link('https://play.google.com/store/apps/dev?id=7572188664286438813','Google Play')}</p>`;
@@ -155,7 +167,7 @@ function softwarePages() {
     const pageTwo = section('Earlier commercial experience',
             jobArticle('Nitrix Studio', career['Nitrix Studio'].shared, { compact: true })
             + jobArticle('IT Company', career['IT Company'].shared, { compact: true, companyOverride: 'Software Engineering Company (NDA)' }))
-        + section('Selected systems, IoT & tooling', projectArticles(projects.softwareSecondary), 'projects-section')
+        + section('Selected engineering projects', projectArticles(projects.softwareSecondary), 'projects-section')
         + section('Education', educationHtml, 'education-section')
         + section('Teaching & applied research', teachingHtml + researchHtml, 'credentials-section')
         + section('Languages', `<p>${esc(languages)}</p>`, 'closing-section');
